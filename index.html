@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Page title -->
+  <title>DZ Tour — Explorez l'Algérie</title>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Cursor glow effect -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-wrapper">
+
+      <!-- Logo -->
+      <a href="index.html" class="logo"></a>
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/>
+            <circle cx="12" cy="9" r="2.5" fill="white"/>
+          </svg>
+        </div>
+        <span class="logo-text">
+          <span class="dz">DZ</span><em class="tour"> Tour</em>
+        </span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav class="nav-menu">
+  <a href="index.html" class="nav-link active">Accueil</a>
+  <a href="destinations.html" class="nav-link">Destinations</a>
+  <a href="hotels.html" class="nav-link">Hôtels</a>
+  <a href="index.html#offres" class="nav-link">Offres</a>
+  <a href="about.html" class="nav-link">À propos</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+</nav>
+      <!-- Right side actions -->
+      <div class="header-actions">
+
+        <!-- Dark / Light toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <!-- Moon icon -->
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+
+          <!-- Sun icon -->
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <!-- Language dropdown -->
+        <div class="lang-wrapper" id="langWrapper">
+          <button class="lang-btn" id="langBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="langText">FR</span>
+            <svg class="chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <div class="lang-dropdown" id="langDropdown">
+            <button class="lang-option active">🇫🇷 Français</button>
+            <button class="lang-option">🇬🇧 English</button>
+            <button class="lang-option">🇩🇿 العربية</button>
+          </div>
+        </div>
+        <!-- Favorites -->
+        <button class="icon-btn fav-btn" aria-label="Favoris">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+
+        <!-- Login button -->
+        <a href="#" class="login-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Se connecter</span>
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-link active">Accueil</a>
+  <a href="index.html#destinations" class="mobile-link">Destinations</a>
+  <a href="index.html#hotels" class="mobile-link">Hôtels</a>
+  <a href="index.html#offres" class="mobile-link">Offres</a>
+  <a href="about.html" class="mobile-link">À propos</a>
+  <a href="contact.html" class="mobile-link">Contact</a>
+</div>
+  </header>
+
+  <!-- =========================
+       HERO SECTION
+  ========================== -->
+  <section class="hero" id="hero">
+
+    <!-- Hero background layers -->
+    <div class="hero-bg">
+      <div class="hero-img" id="heroBg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-grain"></div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+
+      <!-- Main title -->
+      <h1 class="hero-title">
+        <span class="line-1">Découvrez la beauté</span>
+        <span class="line-2">de <em>l'Algérie</em></span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="hero-sub">
+        Voyagez à travers les merveilles naturelles, culturelles<br>
+        et historiques de l'Algérie.
+      </p>
+
+      <!-- Primary hero button -->
+      <a href="#" class="btn-primary">
+        <span>Explorer maintenant</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+
+    </div>
+
+    <!-- SIMPLE SEARCH -->
+<div class="simple-search-wrapper">
+  <div class="simple-search-bar">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input
+      type="text"
+      id="homeSearchInput"
+      placeholder="Rechercher une destination ou un hôtel..."
+      autocomplete="off"
+    />
+    <button id="homeSearchBtn">Rechercher</button>
+  </div>
+</div>
+
+  </section>
+  <!-- ===== DESTINATIONS ===== -->
+<section class="destinations" id="destinations">
+
+  <!-- Header -->
+  <div class="dest-header">
+    <div class="dest-title-group">
+      <span class="dest-eyebrow">À explorer</span>
+      <h2 class="dest-title">
+        Destinations <em>Populaires</em>
+      </h2>
+      <p class="dest-sub">Découvrez les plus beaux endroits d'Algérie</p>
+    </div>
+    <a href="#" class="dest-voir-tout">
+      <span>Voir tout</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Cards grid -->
+  <div class="dest-grid">
+
+    <!-- Card 1 — Annaba -->
+    <article class="dest-card" data-category="Religion · Histoire">
+      <div class="dest-img-wrap">
+        <img src="images/Alaa.jpg" alt="Église Saint-Augustin, Annaba" class="dest-img" loading="lazy"/>
+        <div class="dest-overlay"></div>
+        <span class="dest-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          </svg>
+          Annaba
+        </span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-info-top">
+          <h3 class="dest-name">Église Saint-Augustin</h3>
+          <div class="dest-tags">
+            <span class="dest-tag">⛪ Religion</span>
+            <span class="dest-tag">📜 Histoire</span>
+          </div>
+        </div>
+        <p class="dest-desc">
+          Chef-d'œuvre architectural dominant la ville d'Annaba,
+          dédié au grand philosophe Saint-Augustin né en Algérie.
+        </p>
+        <a href="#" class="dest-link">
+          <span>Découvrir</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- Card 2 — Skikda -->
+    <article class="dest-card" data-category="Nature · Plage">
+      <div class="dest-img-wrap">
+        <img src="images/Oued bibi.jpg" alt="Plage Oued Bibi, Skikda" class="dest-img" loading="lazy"/>
+        <div class="dest-overlay"></div>
+        <span class="dest-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          </svg>
+          Skikda
+        </span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-info-top">
+          <h3 class="dest-name">Plage Oued Bibi</h3>
+          <div class="dest-tags">
+            <span class="dest-tag">🌊 Nature</span>
+            <span class="dest-tag">🏖️ Plage</span>
+          </div>
+        </div>
+        <p class="dest-desc">
+          L'une des plus belles plages d'Algérie, avec ses eaux
+          cristallines et son cadre naturel préservé à Skikda.
+        </p>
+        <a href="#" class="dest-link">
+          <span>Découvrir</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- Card 3 — Alger -->
+    <article class="dest-card" data-category="Culture · Histoire">
+      <div class="dest-img-wrap">
+        <img src="images/Casbah.jpg" alt="La Casbah, Alger" class="dest-img" loading="lazy"/>
+        <div class="dest-overlay"></div>
+        <span class="dest-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          </svg>
+          Alger
+        </span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-info-top">
+          <h3 class="dest-name">La Casbah</h3>
+          <div class="dest-tags">
+            <span class="dest-tag">🏛️ Culture</span>
+            <span class="dest-tag">📜 UNESCO</span>
+          </div>
+        </div>
+        <p class="dest-desc">
+          Classée au patrimoine mondial de l'UNESCO, la Casbah
+          d'Alger est un labyrinthe fascinant d'histoire et d'architecture ottomane.
+        </p>
+        <a href="#" class="dest-link">
+          <span>Découvrir</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- Card 4 — Oran -->
+    <article class="dest-card" data-category="Histoire · Vue">
+      <div class="dest-img-wrap">
+        <img src="images/Santa Cruz.jpg" alt="Fort Santa Cruz, Oran" class="dest-img" loading="lazy"/>
+        <div class="dest-overlay"></div>
+        <span class="dest-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          </svg>
+          Oran
+        </span>
+      </div>
+      <div class="dest-info">
+        <div class="dest-info-top">
+          <h3 class="dest-name">Fort Santa Cruz</h3>
+          <div class="dest-tags">
+            <span class="dest-tag">🏰 Histoire</span>
+            <span class="dest-tag">🌅 Panorama</span>
+          </div>
+        </div>
+        <p class="dest-desc">
+          Forteresse emblématique dominant Oran depuis le sommet
+          du Murdjadjo, offrant une vue panoramique exceptionnelle sur la mer.
+        </p>
+        <a href="#" class="dest-link">
+          <span>Découvrir</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </article>
+
+</section><!-- ===== HÔTELS ===== -->
+<section class="hotels" id="hotels">
+
+  <!-- Header -->
+  <div class="hotels-header">
+    <div class="hotels-title-group">
+      <span class="hotels-eyebrow">Séjours d'exception</span>
+      <h2 class="hotels-title">
+        Nos <em>Hôtels</em> Recommandés
+      </h2>
+      <p class="hotels-sub">Les meilleures adresses pour un séjour inoubliable en Algérie</p>
+    </div>
+    <a href="#" class="hotels-voir-tout">
+      <span>Voir tout</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Cards -->
+  <div class="hotels-grid">
+
+    <!-- Card 1 -->
+    <article class="hotel-card">
+      <div class="hotel-img-wrap">
+        <img src="images/Sheraton Annaba Hotel.jpg" alt="Sheraton Annaba Hotel" class="hotel-img" loading="lazy"/>
+        <div class="hotel-overlay"></div>
+        <div class="hotel-stars">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span class="hotel-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          </svg>
+          Annaba
+        </span>
+      </div>
+      <div class="hotel-info">
+        <div class="hotel-info-top">
+          <h3 class="hotel-name">Sheraton Annaba Hotel</h3>
+          <div class="hotel-tags">
+            <span class="hotel-tag">🏊 Piscine</span>
+            <span class="hotel-tag">🍽️ Restaurant</span>
+            <span class="hotel-tag">💆 Spa</span>
+          </div>
+        </div>
+        <p class="hotel-desc">
+          Hôtel de luxe 5 étoiles dominant la baie d'Annaba, offrant des chambres élégantes
+          avec vue sur la mer Méditerranée et des services haut de gamme.
+        </p>
+        <div class="hotel-footer">
+          <div class="hotel-price">
+            <span class="hotel-price-from">À partir de</span>
+            <span class="hotel-price-val">12 000 <span class="hotel-price-cur">DA / nuit</span></span>
+          </div>
+          <a href="#" class="hotel-btn">
+            <span>Réserver</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="hotel-card">
+      <div class="hotel-img-wrap">
+        <img src="images/Hôtel Royal Tulip Skikda.jpg" alt="Hôtel Royal Tulip Skikda" class="hotel-img" loading="lazy"/>
+        <div class="hotel-overlay"></div>
+        <div class="hotel-stars">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+<svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span class="hotel-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          </svg>
+          Skikda
+        </span>
+      </div>
+      <div class="hotel-info">
+        <div class="hotel-info-top">
+          <h3 class="hotel-name">Hôtel Royal Tulip Skikda</h3>
+          <div class="hotel-tags">
+            <span class="hotel-tag">🌊 Vue mer</span>
+            <span class="hotel-tag">🍽️ Restaurant</span>
+            <span class="hotel-tag">🎭 Événements</span>
+          </div>
+        </div>
+        <p class="hotel-desc">
+          Établissement de prestige face à la Méditerranée, alliant confort moderne
+          et hospitalité algérienne dans l'une des plus belles villes côtières du pays.
+        </p>
+        <div class="hotel-footer">
+          <div class="hotel-price">
+            <span class="hotel-price-from">À partir de</span>
+            <span class="hotel-price-val">9 500 <span class="hotel-price-cur">DA / nuit</span></span>
+          </div>
+          <a href="#" class="hotel-btn">
+            <span>Réserver</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="hotel-card">
+      <div class="hotel-img-wrap">
+        <img src="images/Hôtel El Aurassi.jpg" alt="Hôtel El Aurassi" class="hotel-img" loading="lazy"/>
+        <div class="hotel-overlay"></div>
+        <div class="hotel-stars">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span class="hotel-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          </svg>
+          Alger
+        </span>
+      </div>
+      <div class="hotel-info">
+        <div class="hotel-info-top">
+          <h3 class="hotel-name">Hôtel El Aurassi</h3>
+          <div class="hotel-tags">
+            <span class="hotel-tag">🏙️ Vue Alger</span>
+            <span class="hotel-tag">🍽️ Gastronomie</span>
+            <span class="hotel-tag">🏋️ Fitness</span>
+          </div>
+        </div>
+        <p class="hotel-desc">
+          Icône de l'hôtellerie algéroise depuis des décennies, perché sur les hauteurs
+          d'Alger avec une vue panoramique imprenable sur la baie et la capitale.
+        </p>
+        <div class="hotel-footer">
+          <div class="hotel-price">
+            <span class="hotel-price-from">À partir de</span>
+            <span class="hotel-price-val">14 000 <span class="hotel-price-cur">DA / nuit</span></span>
+          </div>
+          <a href="#" class="hotel-btn">
+            <span>Réserver</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="hotel-card">
+      <div class="hotel-img-wrap">
+        <img src="images/Hôtel Royal Oran.jpg" alt="Hôtel Royal Oran" class="hotel-img" loading="lazy"/>
+        <div class="hotel-overlay"></div>
+        <div class="hotel-stars">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span class="hotel-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          </svg>
+          Oran
+        </span>
+      </div>
+      <div class="hotel-info">
+        <div class="hotel-info-top">
+          <h3 class="hotel-name">Hôtel Royal Oran</h3>
+          <div class="hotel-tags">
+            <span class="hotel-tag">🌅 Terrasse</span>
+            <span class="hotel-tag">🍽️ Restaurant</span>
+            <span class="hotel-tag">🚗 Parking</span>
+          </div>
+        </div>
+        <p class="hotel-desc">
+          Au cœur de la ville d'Oran, cet hôtel élégant propose un cadre raffiné
+          et un service personnalisé pour découvrir la perle de l'Ouest algérien.
+        </p>
+        <div class="hotel-footer">
+          <div class="hotel-price">
+            <span class="hotel-price-from">À partir de</span>
+            <span class="hotel-price-val">8 500 <span class="hotel-price-cur">DA / nuit</span></span>
+          </div>
+          <a href="#" class="hotel-btn">
+            <span>Réserver</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+
+</section>
+
+  <!-- Main JavaScript -->
+  <script src="main.js"></script>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/>
+              <circle cx="12" cy="9" r="2.5" fill="white"/>
+            </svg>
+          </div>
+          <span class="footer-brand-txt"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+        </div>
+        <p class="footer-desc">Votre guide de confiance pour explorer la beauté, la culture et l'histoire de l'Algérie.</p>
+        <div class="footer-socials">
+          <a class="ft-soc ft-soc-fb" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="ft-soc ft-soc-ig" href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a class="ft-soc ft-soc-tw" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Navigation</div>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="#">Destinations</a></li>
+          <li><a href="#">Hôtels</a></li>
+          <li><a href="#">Offres</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Explorer</div>
+        <ul>
+          <li><a href="#">Sahara</a></li>
+          <li><a href="#">Alger</a></li>
+          <li><a href="#">Oran</a></li>
+          <li><a href="#">Kabylie</a></li>
+          <li><a href="#">Timgad</a></li>
+          <li><a href="#">Annaba</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="footer-contact-text"><a href="mailto:contact@dztour.com">contact@dztour.com</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="footer-contact-text"><a href="tel:+213211234567">+213 21 123 456</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="footer-contact-text"><span>Alger, Algérie</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>DZ Tour</span>. Tous droits réservés.</p>
+      <div class="footer-badge">
+        <i class="fa-solid fa-heart"></i>
+        <span>Fait avec passion pour <span style="color:var(--gold)">l'Algérie</span></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="auth.js"></script>
+<script src="favorites.js"></script>
+</body>
+</html>  

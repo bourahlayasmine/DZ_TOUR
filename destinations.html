@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Destinations — DZ Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+
+:root {
+  --gold:#f59e0b;--gold-light:#fbbf24;--gold-dark:#d97706;
+  --bg:#f8f7f4;--surface:rgba(255,255,255,0.88);--surface-b:rgba(255,255,255,0.28);
+  --text:#0f172a;--text-2:#64748b;--border:rgba(255,255,255,0.45);
+  --sep:rgba(0,0,0,0.08);--input-ph:#94a3b8;--dropdown-bg:#ffffff;--dropdown-b:rgba(0,0,0,0.05);
+  --pill:999px;--ease:cubic-bezier(.4,0,.2,1);--t:all 0.28s var(--ease);
+  --font-h:'Cormorant Garamond',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;
+}
+body.dark {
+  --bg:#0a0c14;--surface:rgba(15,20,38,0.90);--surface-b:rgba(255,255,255,0.07);
+  --text:#f1f5f9;--text-2:#94a3b8;--border:rgba(255,255,255,0.10);
+  --sep:rgba(255,255,255,0.09);--input-ph:#475569;--dropdown-bg:#131929;--dropdown-b:rgba(255,255,255,0.06);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;}
+
+.cursor-glow{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,0.07) 0%,transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:0;}
+
+/* ======= NAVBAR ======= */
+.site-header{position:fixed;top:16px;left:0;width:100%;z-index:1000;display:flex;flex-direction:column;align-items:center;}
+.header-wrapper{width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:var(--pill);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 24px rgba(0,0,0,0.08),inset 0 1px 0 var(--surface-b);border:1px solid var(--border);transition:var(--t);}
+.site-header.scrolled .header-wrapper{box-shadow:0 8px 36px rgba(0,0,0,0.14);padding:9px 18px;}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;transition:var(--t);flex-shrink:0;}
+.logo:hover{transform:scale(1.04);}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#1e3a5f,#0f2447);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,0.2);flex-shrink:0;}
+.logo-text{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.logo-text .dz{color:#1e3a8a;}
+body.dark .logo-text .dz{color:#60a5fa;}
+.logo-text .tour{color:var(--gold);font-style:italic;}
+.nav-menu{display:flex;align-items:center;gap:2px;}
+.nav-link{text-decoration:none;color:var(--text);font-size:14px;font-weight:500;padding:7px 13px;border-radius:var(--pill);position:relative;transition:var(--t);}
+.nav-link::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:0;height:3px;background:var(--gold);border-radius:2px;transition:width 0.25s var(--ease);}
+.nav-link:hover{color:var(--gold-dark);background:rgba(245,158,11,0.07);}
+.nav-link:hover::after,.nav-link.active::after{width:18px;}
+.nav-link.active{color:var(--gold-dark);font-weight:600;}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(245,158,11,0.3);background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.theme-toggle:hover{background:var(--gold);color:white;border-color:var(--gold);transform:rotate(22deg) scale(1.08);}
+.lang-wrapper{position:relative;}
+.lang-btn{display:flex;align-items:center;gap:6px;border:1.5px solid rgba(245,158,11,0.35);background:transparent;height:38px;padding:0 13px;border-radius:var(--pill);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;font-family:var(--font-b);transition:var(--t);}
+.lang-btn:hover{background:rgba(245,158,11,0.08);border-color:var(--gold);}
+.lang-btn .chevron{transition:transform 0.25s;}
+.lang-wrapper.open .chevron{transform:rotate(180deg);}
+.lang-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:var(--dropdown-bg);border-radius:14px;padding:6px;box-shadow:0 16px 48px rgba(0,0,0,0.14);border:1px solid var(--dropdown-b);min-width:145px;display:none;flex-direction:column;gap:2px;animation:dropIn 0.2s ease;}
+.lang-wrapper.open .lang-dropdown{display:flex;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.lang-option{border:none;background:transparent;padding:8px 12px;border-radius:8px;font-size:13.5px;text-align:left;cursor:pointer;color:var(--text);font-family:var(--font-b);transition:var(--t);}
+.lang-option:hover,.lang-option.active{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+.icon-btn{width:38px;height:38px;border:1.5px solid rgba(245,158,11,0.3);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.fav-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#ef4444;transform:scale(1.1);}
+.fav-btn:hover svg{fill:#ef4444;stroke:#ef4444;}
+.login-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;height:38px;padding:0 18px;border-radius:var(--pill);background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;font-size:13.5px;font-weight:600;box-shadow:0 4px 14px rgba(245,158,11,0.32);transition:var(--t);}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,158,11,0.42);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:23px;height:2px;background:var(--text);border-radius:2px;transition:var(--t);}
+.mobile-menu{display:none;flex-direction:column;width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(20px);border-radius:20px;margin-top:8px;padding:10px;border:1px solid var(--border);box-shadow:0 16px 48px rgba(0,0,0,0.12);}
+.mobile-menu.open{display:flex;}
+.mobile-link{text-decoration:none;color:var(--text);padding:11px 15px;border-radius:12px;font-size:15px;font-weight:500;transition:var(--t);}
+.mobile-link:hover,.mobile-link.active{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+@media(max-width:900px){.nav-menu{display:none;}.hamburger{display:flex;}}
+@media(max-width:600px){.login-btn span{display:none;}.login-btn{padding:0 13px;}}
+
+/* ======= HERO ======= */
+@keyframes heroZoom{from{transform:scale(1.06);}to{transform:scale(1.13);}}
+
+.page-header{position:relative;height:420px;margin-top:88px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.ph-bg{position:absolute;inset:0;background:url('images/up.jpg') center/cover no-repeat;animation:heroZoom 20s ease-in-out infinite alternate;}
+.ph-overlay{position:absolute;inset:0;background:linear-gradient(170deg,rgba(5,12,32,0.78) 0%,rgba(8,18,48,0.52) 45%,rgba(5,10,25,0.82) 100%);}
+.ph-grain{position:absolute;inset:0;opacity:0.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+.ph-content{position:relative;z-index:2;text-align:center;padding:0 24px;}
+.ph-title{font-family:var(--font-h);font-size:clamp(40px,6vw,72px);color:#fff;line-height:1.06;margin-bottom:12px;}
+.ph-title em{font-style:italic;font-weight:700;background:linear-gradient(120deg,var(--gold-light) 30%,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-sub{font-size:16px;color:rgba(255,255,255,0.75);margin-bottom:32px;}
+
+/* SEARCH */
+.search-hero{position:relative;z-index:10;max-width:580px;margin:0 auto;}
+.search-box{display:flex;align-items:center;background:rgba(255,255,255,0.96);border-radius:var(--pill);padding:6px 6px 6px 20px;box-shadow:0 16px 48px rgba(0,0,0,0.20);gap:10px;}
+.search-box svg{color:#94a3b8;flex-shrink:0;}
+.search-input{flex:1;border:none;outline:none;background:transparent;font-size:15px;font-weight:500;color:#0f172a;font-family:var(--font-b);}
+.search-input::placeholder{color:#94a3b8;font-weight:400;}
+.search-submit{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;border:none;cursor:pointer;font-size:14px;font-weight:700;padding:0 22px;height:44px;border-radius:var(--pill);font-family:var(--font-b);box-shadow:0 4px 16px rgba(245,158,11,0.35);transition:var(--t);flex-shrink:0;}
+.search-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,0.45);}
+.suggestions-wrap{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--dropdown-bg);border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,0.14);border:1px solid var(--dropdown-b);overflow:hidden;display:none;z-index:100;}
+.suggestions-wrap.open{display:block;}
+.sugg-item{display:flex;align-items:center;gap:12px;padding:12px 18px;cursor:pointer;transition:background 0.2s;}
+.sugg-item:hover{background:rgba(245,158,11,0.07);}
+.sugg-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:0.5;flex-shrink:0;}
+.sugg-name{font-size:14px;font-weight:600;color:var(--text);}
+.sugg-loc{font-size:12px;color:var(--text-2);margin-left:auto;}
+
+.ph-wave{position:absolute;bottom:-1px;left:0;right:0;z-index:3;line-height:0;}
+.ph-wave svg{display:block;width:100%;}
+
+/* ======= SECTION DESTINATIONS ======= */
+.dest-section{padding:60px 40px 60px;background:var(--bg);}
+
+.dest-header-center{text-align:center;margin-bottom:40px;}
+.dest-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:10px;}
+.dest-h2{font-family:var(--font-h);font-size:clamp(30px,4vw,48px);color:var(--text);line-height:1.1;}
+.dest-h2 em{font-style:italic;background:linear-gradient(120deg,var(--gold-light),var(--gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.dest-sub-txt{font-size:15px;color:var(--text-2);margin-top:8px;}
+
+/* Grid 5 colonnes */
+.dest-grid-5{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+  max-width:1300px;margin:0 auto;
+}
+
+/* Card petite portrait */
+.dcard{
+  border-radius:14px;overflow:hidden;
+  position:relative;cursor:pointer;
+  aspect-ratio:3/3.8;
+  background:#1a1a2e;
+  display:block;
+}
+.dcard.hidden{display:none;}
+
+.dcard img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease);display:block;}
+.dcard:hover img{transform:scale(1.07);}
+.dcard-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,10,25,0.80) 0%,rgba(5,10,25,0.10) 50%,transparent 100%);}
+.dcard:hover .dcard-ov{background:linear-gradient(to top,rgba(5,10,25,0.90) 0%,rgba(5,10,25,0.25) 60%,transparent 100%);}
+.dcard-badge{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.20);border-radius:var(--pill);padding:3px 9px;color:white;font-size:10px;font-weight:600;}
+.dcard-info{position:absolute;bottom:0;left:0;right:0;padding:10px 12px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:6px;}
+.dcard-name{font-family:var(--font-h);font-size:15px;font-weight:700;color:white;line-height:1.2;}
+.dcard-btn{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--t);color:white;}
+.dcard:hover .dcard-btn{background:var(--gold);border-color:var(--gold);}
+
+/* ======= BOUTON AFFICHER PLUS ======= */
+.show-more-wrap{display:flex;justify-content:center;margin-top:32px;}
+.btn-more{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;font-size:14.5px;font-weight:700;padding:13px 36px;border-radius:var(--pill);border:none;cursor:pointer;font-family:var(--font-b);box-shadow:0 8px 24px rgba(245,158,11,0.38);transition:var(--t);}
+.btn-more:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(245,158,11,0.48);}
+.btn-more:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+
+/* ======= FOOTER ======= */
+.site-footer{background:#080c1a;padding:70px 32px 0;}
+.footer-inner{max-width:1160px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:52px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.footer-logo .logo-icon{background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.22);}
+.footer-brand-txt{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.footer-brand-txt .dz{color:#fff;}
+.footer-brand-txt .tour{color:var(--gold);font-style:italic;font-family:var(--font-h);}
+.footer-desc{font-size:14px;color:rgba(255,255,255,0.38);line-height:1.85;margin-bottom:24px;max-width:240px;}
+.footer-socials{display:flex;gap:10px;}
+.ft-soc{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:var(--t);cursor:pointer;border:none;text-decoration:none;}
+.ft-soc i{font-size:15px;color:#fff;}
+.ft-soc-fb{background:#1877F2;}
+.ft-soc-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
+.ft-soc-tw{background:#1DA1F2;}
+.ft-soc:hover{transform:translateY(-3px) scale(1.1);box-shadow:0 6px 16px rgba(0,0,0,0.3);}
+.footer-col-title{font-size:11px;font-weight:800;color:#fff;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li{display:flex;align-items:center;gap:8px;}
+.footer-col ul li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.5;flex-shrink:0;}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,0.40);text-decoration:none;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-contact-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.footer-contact-item:last-child{border-bottom:none;}
+.footer-contact-icon{width:32px;height:32px;border-radius:9px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.footer-contact-icon i{font-size:13px;color:var(--gold);}
+.footer-contact-text a{font-size:13px;color:rgba(255,255,255,0.50);text-decoration:none;transition:color .2s;}
+.footer-contact-text a:hover{color:var(--gold);}
+.footer-contact-text span{font-size:13px;color:rgba(255,255,255,0.50);}
+.footer-bottom{padding:22px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,0.25);}
+.footer-bottom span{color:var(--gold);}
+.footer-badge{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.25);}
+.footer-badge i{color:#ef4444;}
+
+/* ======= RESPONSIVE ======= */
+@media(max-width:1200px){.dest-grid-5{grid-template-columns:repeat(4,1fr);}.footer-top{grid-template-columns:1fr 1fr;gap:36px;}}
+@media(max-width:900px){.dest-grid-5{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.dest-grid-5{grid-template-columns:repeat(2,1fr);gap:10px;}.footer-top{grid-template-columns:1fr;}.dest-section{padding:40px 16px 40px;}.page-header{height:340px;}}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVBAR -->
+<header class="site-header" id="siteHeader">
+  <div class="header-wrapper">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/>
+          <circle cx="12" cy="9" r="2.5" fill="white"/>
+        </svg>
+      </div>
+      <span class="logo-text"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="destinations.html" class="nav-link active">Destinations</a>
+     <a href="hotels.html" class="nav-link">Hôtels</a>
+<a href="offers.html" class="nav-link">Offres</a>
+      <a href="about.html" class="nav-link">À propos</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <div class="lang-wrapper" id="langWrapper">
+        <button class="lang-btn" id="langBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langText">FR</span>
+          <svg class="chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-option active">🇫🇷 Français</button>
+          <button class="lang-option">🇬🇧 English</button>
+          <button class="lang-option">🇩🇿 العربية</button>
+        </div>
+      </div>
+      <button class="icon-btn fav-btn" aria-label="Favoris">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <a href="#" class="login-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Se connecter</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-link">Accueil</a>
+    <a href="destinations.html" class="mobile-link active">Destinations</a>
+    <a href="index.html#hotels" class="mobile-link">Hôtels</a>
+    <a href="index.html#offres" class="mobile-link">Offres</a>
+    <a href="about.html" class="mobile-link">À propos</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="page-header">
+  <div class="ph-bg"></div>
+  <div class="ph-overlay"></div>
+  <div class="ph-grain"></div>
+  <div class="ph-content">
+    <h1 class="ph-title">Découvrez les Destinations<br>de <em>l'Algérie</em></h1>
+    <p class="ph-sub">Explorez la beauté, la culture et la diversité de notre pays à travers des lieux uniques.</p>
+    <div class="search-hero">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input class="search-input" id="searchInput" type="text" placeholder="Rechercher un lieu d'intérêt..." autocomplete="off"/>
+        <button class="search-submit" onclick="doSearch()">Rechercher</button>
+      </div>
+      <div class="suggestions-wrap" id="suggestionsWrap"></div>
+    </div>
+  </div>
+  <div class="ph-wave">
+    <svg viewBox="0 0 1440 56" preserveAspectRatio="none" height="56">
+      <path d="M0,28 C240,56 480,0 720,28 C960,56 1200,0 1440,28 L1440,56 L0,56 Z" fill="var(--bg)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- DESTINATIONS — tout en une seule grille -->
+<section class="dest-section">
+  <div class="dest-header-center">
+    <span class="dest-eyebrow">À explorer</span>
+    <h2 class="dest-h2">Destinations <em>Populaires</em></h2>
+    <p class="dest-sub-txt">Découvrez les plus beaux endroits d'Algérie</p>
+  </div>
+
+  <div class="dest-grid-5" id="destGrid">
+
+    <!--
+      VISIBLES AU DÉPART — 15 cartes (3 lignes × 5)
+      Ordre : alternance de catégories pour éviter répétitions
+    -->
+
+    <!-- 1 — Église Saint-Augustin (Religion) Annaba -->
+    <div class="dcard" data-name="Église Saint-Augustin" data-city="Annaba">
+      <img src="images/Alaa.jpg" alt="Église Saint-Augustin" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Annaba</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Église Saint-Augustin</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 2 — Plage Les Andalouses (Plage) Oran -->
+    <div class="dcard" data-name="Plage Les Andalouses" data-city="Oran">
+      <img src="images/Plage Les Andalouses Oran.jpg" alt="Plage Les Andalouses" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Oran</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Plage Les Andalouses</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 3 — Pont Sidi M'Cid (Architecture) Constantine -->
+    <div class="dcard" data-name="Pont Sidi M'Cid" data-city="Constantine">
+      <img src="images/Pont Sidi M'Cid.jpg" alt="Pont Sidi M'Cid" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Constantine</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Pont Sidi M'Cid</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 4 — La Casbah (Culture) Alger -->
+    <div class="dcard" data-name="La Casbah" data-city="Alger">
+      <img src="images/Casbah.jpg" alt="La Casbah" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Alger</div>
+      <div class="dcard-info">
+        <div class="dcard-name">La Casbah</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 5 — Port de Skikda (Maritime) Skikda -->
+    <div class="dcard" data-name="Port de Skikda" data-city="Skikda">
+      <img src="images/Port de Skikda.jpg" alt="Port de Skikda" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Skikda</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Port de Skikda</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 6 — Grottes Merveilleuses (Nature souterraine) Jijel -->
+    <div class="dcard" data-name="Grottes Merveilleuses" data-city="Jijel">
+      <img src="images/Grottes Merveilleuses.jpg" alt="Grottes Merveilleuses" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Jijel</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Grottes Merveilleuses</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 7 — Fort Santa Cruz (Histoire) Oran -->
+    <div class="dcard" data-name="Fort Santa Cruz" data-city="Oran">
+      <img src="images/Santa Cruz.jpg" alt="Fort Santa Cruz" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Oran</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Fort Santa Cruz</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 8 — Forêt de Tizeghben (Forêt) Skikda -->
+    <div class="dcard" data-name="Forêt de Tizeghben" data-city="Skikda">
+      <img src="images/Tizeghben Forest Skikda.jpg" alt="Forêt de Tizeghben" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Skikda</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Forêt de Tizeghben</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 9 — Aïn El Fouara (Monument) Sétif -->
+    <div class="dcard" data-name="Aïn El Fouara" data-city="Sétif">
+      <img src="images/Ain El Fouara stif.jpg" alt="Aïn El Fouara" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Sétif</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Aïn El Fouara</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 10 — Plage Oued Bibi (Plage) Skikda -->
+    <div class="dcard" data-name="Plage Oued Bibi" data-city="Skikda">
+      <img src="images/Oued bibi.jpg" alt="Plage Oued Bibi" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Skikda</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Plage Oued Bibi</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 11 — Plage El Aouana (Plage) Jijel -->
+    <div class="dcard" data-name="Plage El Aouana" data-city="Jijel">
+      <img src="images/Plage El Aouana.jpg" alt="Plage El Aouana" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Jijel</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Plage El Aouana</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 12 — Djamaa El Djazaïr (Mosquée) Alger -->
+    <div class="dcard" data-name="Djamaa El Djazaïr" data-city="Alger">
+      <img src="images/Djamaa El Djazaïr.jpg" alt="Djamaa El Djazaïr" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Alger</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Djamaa El Djazaïr</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 13 — Palais El Mechouar (Patrimoine) Tlemcen -->
+    <div class="dcard" data-name="Palais El Mechouar" data-city="Tlemcen">
+      <img src="images/Palais El Mechouar.jpg" alt="Palais El Mechouar" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tlemcen</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Palais El Mechouar</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 14 — Cap de Garde (Panorama) Annaba -->
+    <div class="dcard" data-name="Cap de Garde" data-city="Annaba">
+      <img src="images/Cap de Garde Annaba.jpg" alt="Cap de Garde" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Annaba</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Cap de Garde</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 15 — Hammam N'Bail (Thermal) Guelma -->
+    <div class="dcard" data-name="Hammam N'Bail" data-city="Guelma">
+      <img src="images/Hammam N'Bail.jpg" alt="Hammam N'Bail" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Guelma</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Hammam N'Bail</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- ======= CACHÉES — apparaissent après Afficher plus ======= -->
+
+    <!-- 16 — Musée des Beaux-Arts (Musée) Alger -->
+    <div class="dcard hidden" data-name="Musée des Beaux-Arts" data-city="Alger">
+      <img src="images/Musée National des Beaux-Arts.jpg" alt="Musée National des Beaux-Arts" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Alger</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Musée des Beaux-Arts</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 17 — Mausolée Royal (Patrimoine) Tipaza -->
+    <div class="dcard hidden" data-name="Mausolée Royal de Maurétanie" data-city="Tipaza">
+      <img src="images/Mausolée Royal de Maurétanie Tipaza.jpg" alt="Mausolée Royal de Maurétanie" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tipaza</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Mausolée Royal de Maurétanie</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 18 — Lac Tonga (Lac) El Tarf -->
+    <div class="dcard hidden" data-name="Lac Tonga" data-city="El Tarf">
+      <img src="images/Lac Tonga.jpg" alt="Lac Tonga" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>El Tarf</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Lac Tonga</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 19 — Ruines de Cherchell (Archéologie) Tipaza -->
+    <div class="dcard hidden" data-name="Ruines de Cherchell" data-city="Tipaza">
+      <img src="images/Ruines de Cherchell.jpg" alt="Ruines de Cherchell" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tipaza</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Ruines de Cherchell</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 20 — Parc National d'El Kala (Parc) El Tarf -->
+    <div class="dcard hidden" data-name="Parc National d'El Kala" data-city="El Tarf">
+      <img src="images/Parc National d’El Kala.jpg" alt="Parc National d'El Kala" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>El Tarf</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Parc National d'El Kala</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 21 — Maqam Echahid (Monument) Alger -->
+    <div class="dcard hidden" data-name="Maqam Echahid" data-city="Alger">
+      <img src="images/Maqam_alger.jpg" alt="Maqam Echahid" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Alger</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Maqam Echahid</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 22 — Oued Cheliff (Paysage) Mostaganem -->
+    <div class="dcard hidden" data-name="Oued Cheliff" data-city="Mostaganem">
+      <img src="images/Oued Cheliff.jpg" alt="Oued Cheliff" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Mostaganem</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Oued Cheliff</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 23 — Musée du Bardo (Musée) Alger -->
+    <div class="dcard hidden" data-name="Musée du Bardo" data-city="Alger">
+      <img src="images/Musée du Bardo.jpg" alt="Musée du Bardo" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Alger</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Musée du Bardo</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+
+    <!-- 24 — Parc National de Theniet El Had (Forêt) Tissemsilt -->
+    <div class="dcard hidden" data-name="Parc de Theniet El Had" data-city="Tissemsilt">
+      <img src="images/Parc National de Theniet El Had.jpg" alt="Parc National de Theniet El Had" loading="lazy"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tissemsilt</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Parc de Theniet El Had</div>
+        <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+    </div>
+    <!-- 25 — Port de Dellys (Maritime) Boumerdès -->
+<div class="dcard hidden" data-name="Port de Dellys" data-city="Boumerdès">
+  <img src="images/Port de Dellys.jpg" alt="Port de Dellys" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Boumerdès</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Port de Dellys</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 26 — Montagnes de Keddara (Nature) Boumerdès -->
+<div class="dcard hidden" data-name="Montagnes de Keddara" data-city="Boumerdès">
+  <img src="images/Montagnes de Keddara.jpg" alt="Montagnes de Keddara" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Boumerdès</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Montagnes de Keddara</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 27 — Parc National Chelia (Parc) Khenchela -->
+<div class="dcard hidden" data-name="Parc National Chelia" data-city="Khenchela">
+  <img src="images/Parc National Chelia.jpg" alt="Parc National Chelia" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Khenchela</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Parc National Chelia</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 28 — Aït Bouaddou (Village) Tizi Ouzou -->
+<div class="dcard hidden" data-name="Aït Bouaddou" data-city="Tizi Ouzou">
+  <img src="images/Aït Bouaddou.jpg" alt="Aït Bouaddou" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tizi Ouzou</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Aït Bouaddou</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 29 — Tikjda (Montagne) Bouira -->
+<div class="dcard hidden" data-name="Tikjda" data-city="Bouira">
+  <img src="images/Tikjda.jpg" alt="Tikjda" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Bouira</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Tikjda</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 30 — Parc National du Djurdjura (Parc) Bouira -->
+<div class="dcard hidden" data-name="Parc National du Djurdjura" data-city="Bouira">
+  <img src="images/Parc National du Djurdjura.jpg" alt="Parc National du Djurdjura" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Bouira</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Parc National du Djurdjura</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 31 — Oasis de Biskra (Oasis) Biskra -->
+<div class="dcard hidden" data-name="Oasis de Biskra" data-city="Biskra">
+  <img src="images/Oasis de Biskra.jpg" alt="Oasis de Biskra" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Biskra</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Oasis de Biskra</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 32 — Barrage de Keddara (Paysage) Boumerdès -->
+<div class="dcard hidden" data-name="Barrage de Keddara" data-city="Boumerdès">
+  <img src="images/Barrage de Keddara.jpg" alt="Barrage de Keddara" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Boumerdès</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Barrage de Keddara</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 33 — Plage Corso (Plage) Boumerdès -->
+<div class="dcard hidden" data-name="Plage Corso" data-city="Boumerdès">
+  <img src="images/Plage Corso.jpg" alt="Plage Corso" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Boumerdès</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Plage Corso</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 34 — Hammam Essalihine (Thermal) Khenchela -->
+<div class="dcard hidden" data-name="Hammam Essalihine" data-city="Khenchela">
+  <img src="images/Hammam Essalihine.jpg" alt="Hammam Essalihine" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Khenchela</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Hammam Essalihine</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+<!-- 35 — Théâtre Romain de Guelma -->
+<div class="dcard hidden" data-name="Théâtre Romain de Guelma" data-city="Guelma">
+  <img src="images/Théâtre Romain de Guelma.jpg" alt="Théâtre Romain de Guelma" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Guelma</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Théâtre Romain de Guelma</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 36 — Mosquée Atik Ibn Khaldoun (Guelma) -->
+<div class="dcard hidden" data-name="Mosquée Atik Ibn Khaldoun" data-city="Guelma">
+  <img src="images/Mosquée Atik Ibn Khaldoun.jpg" alt="Mosquée Atik Ibn Khaldoun" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Guelma</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Mosquée Atik Ibn Khaldoun</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 37 — Djennat El Aarif (Mostaganem) -->
+<div class="dcard hidden" data-name="Djennat El Aarif" data-city="Mostaganem">
+  <img src="images/Djennat El Aarif.jpg" alt="Djennat El Aarif" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Mostaganem</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Djennat El Aarif</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 38 — Dar El Kaïd (Mostaganem) -->
+<div class="dcard hidden" data-name="Dar El Kaïd" data-city="Mostaganem">
+  <img src="images/Dar El Kaïd.jpg" alt="Dar El Kaïd" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Mostaganem</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Dar El Kaïd</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 39 — Cap Carbon (Béjaïa) -->
+<div class="dcard hidden" data-name="Cap Carbon" data-city="Béjaïa">
+  <img src="images/Cap Carbon.jpg" alt="Cap Carbon" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Béjaïa</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Cap Carbon</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 40 — Forêt de Yakouren (Tizi Ouzou) -->
+<div class="dcard hidden" data-name="Forêt de Yakouren" data-city="Tizi Ouzou">
+  <img src="images/Forêt de Yakouren.jpg" alt="Forêt de Yakouren" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tizi Ouzou</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Forêt de Yakouren</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 41 — Cascades de Kefrida (Béjaïa) -->
+<div class="dcard hidden" data-name="Cascades de Kefrida" data-city="Béjaïa">
+  <img src="images/Cascades de Kefrida.jpg" alt="Cascades de Kefrida" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Béjaïa</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Cascades de Kefrida</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 42 — Haizer (Bouira) -->
+<div class="dcard hidden" data-name="Haizer" data-city="Bouira">
+  <img src="images/Haizer.jpg" alt="Haizer" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Bouira</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Haizer</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 43 — Grottes de Beni Add (Tlemcen) -->
+<div class="dcard hidden" data-name="Grottes de Beni Add" data-city="Tlemcen">
+  <img src="images/Grottes de Beni Add.jpg" alt="Grottes de Beni Add" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tlemcen</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Grottes de Beni Add</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 44 — Tigzirt (Tizi Ouzou) -->
+<div class="dcard hidden" data-name="Tigzirt" data-city="Tizi Ouzou">
+  <img src="images/Tigzirt.jpg" alt="Tigzirt" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tizi Ouzou</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Tigzirt</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 45 — Palais Ahmed Bey (Constantine) -->
+<div class="dcard hidden" data-name="Palais Ahmed Bey" data-city="Constantine">
+  <img src="images/Palais Ahmed Bey.jpg" alt="Palais Ahmed Bey" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Constantine</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Palais Ahmed Bey</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 46 — Cascades d'El Ourit (Tlemcen) -->
+<div class="dcard hidden" data-name="Cascades d'El Ourit" data-city="Tlemcen">
+  <img src="images/Cascades d’El Ourit.jpg" alt="Cascades d'El Ourit" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tlemcen</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Cascades d'El Ourit</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 47 — Plage Chenoua (Tipaza) -->
+<div class="dcard hidden" data-name="Plage Chenoua" data-city="Tipaza">
+  <img src="images/Plage Chenoua.jpg" alt="Plage Chenoua" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tipaza</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Plage Chenoua</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 48 — Mosquée Emir Abdelkader (Constantine) -->
+<div class="dcard hidden" data-name="Mosquée Emir Abdelkader" data-city="Constantine">
+  <img src="images/Mosquée Emir Abdelkader.jpg" alt="Mosquée Emir Abdelkader" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Constantine</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Mosquée Emir Abdelkader</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 49 — Plage Aïn Achir (Annaba) -->
+<div class="dcard hidden" data-name="Plage Aïn Achir" data-city="Annaba">
+  <img src="images/Plage Aïn Achir.jpg" alt="Plage Aïn Achir" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Annaba</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Plage Aïn Achir</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 50 — Musée de Tipaza (Tipaza) -->
+<div class="dcard hidden" data-name="Musée de Tipaza" data-city="Tipaza">
+  <img src="images/Musée de Tipaza.jpg" alt="Musée de Tipaza" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tipaza</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Musée de Tipaza</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 51 — Plage Messida (El Tarf) -->
+<div class="dcard hidden" data-name="Plage Messida" data-city="El Tarf">
+  <img src="images/Plage Messida.jpg" alt="Plage Messida" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>El Tarf</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Plage Messida</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 52 — Parc National de Taza (Jijel) -->
+<div class="dcard hidden" data-name="Parc National de Taza" data-city="Jijel">
+  <img src="images/Parc National de Taza.jpg" alt="Parc National de Taza" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Jijel</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Parc National de Taza</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 53 — Jardin d'Essai (Alger) -->
+<div class="dcard hidden" data-name="Jardin d'Essai" data-city="Alger">
+  <img src="images/Jardin d’Essai.jpg" alt="Jardin d'Essai" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Alger</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Jardin d'Essai</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 54 — Ksar Lalla Fatma (El Tarf) -->
+<div class="dcard hidden" data-name="Ksar Lalla Fatma" data-city="El Tarf">
+  <img src="images/Ksar Lalla Fatma.jpg" alt="Ksar Lalla Fatma" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>El Tarf</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Ksar Lalla Fatma</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 55 — Collo (Skikda) -->
+<div class="dcard hidden" data-name="Collo" data-city="Skikda">
+  <img src="images/Collo.jpg" alt="Collo" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Skikda</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Collo</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 56 — Notre-Dame d'Afrique (Alger) -->
+<div class="dcard hidden" data-name="Notre-Dame d'Afrique" data-city="Alger">
+  <img src="images/Notre-Dame d’Afrique.jpg" alt="Notre-Dame d'Afrique" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Alger</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Notre-Dame d'Afrique</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 57 — Lambaesis (Batna) -->
+<div class="dcard hidden" data-name="Lambaesis" data-city="Batna">
+  <img src="images/Lambaesis.jpg" alt="Lambaesis" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Batna</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Lambaesis</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 58 — Parc National de Belezma (Batna) -->
+<div class="dcard hidden" data-name="Parc National de Belezma" data-city="Batna">
+  <img src="images/Parc National de Belezma.jpg" alt="Parc National de Belezma" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Batna</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Parc National de Belezma</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 59 — Timgad (Batna) -->
+<div class="dcard hidden" data-name="Timgad" data-city="Batna">
+  <img src="images/Timgad.jpg" alt="Timgad" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Batna</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Timgad</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+<!-- 60 — La Gazelle d'Or El Oued -->
+<div class="dcard hidden" data-name="La Gazelle d'Or – El Oued" data-city="El Oued">
+  <img src="images/La Gazelle d'Or – El Oued.jpg" alt="La Gazelle d'Or" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>El Oued</div>
+  <div class="dcard-info">
+    <div class="dcard-name">La Gazelle d'Or – El Oued</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 61 — Plage Madrid (Aïn Témouchent) -->
+<div class="dcard hidden" data-name="Plage Madrid" data-city="Aïn Témouchent">
+  <img src="images/Plage Madrid.jpg" alt="Plage Madrid" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Aïn Témouchent</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Plage Madrid</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 62 — Timimoun (Adrar) -->
+<div class="dcard hidden" data-name="Timimoun" data-city="Adrar">
+  <img src="images/Timimoun.jpg" alt="Timimoun" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Adrar</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Timimoun</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 63 — Lac Ayata (El Oued) -->
+<div class="dcard hidden" data-name="Lac Ayata" data-city="El Oued">
+  <img src="images/Lac Ayata.jpg" alt="Lac Ayata" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>El Oued</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Lac Ayata</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 64 — Île de Rachgoun (Aïn Témouchent) -->
+<div class="dcard hidden" data-name="Île de Rachgoun" data-city="Aïn Témouchent">
+  <img src="images/Île de Rachgoun.jpg" alt="Île de Rachgoun" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Aïn Témouchent</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Île de Rachgoun</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 65 — Les Dunes (Adrar) -->
+<div class="dcard hidden" data-name="Les Dunes" data-city="Adrar">
+  <img src="images/Les dunes.jpg" alt="Les Dunes" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Adrar</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Les Dunes</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 66 — Camp Palm (El Oued) -->
+<div class="dcard hidden" data-name="Camp Palm" data-city="El Oued">
+  <img src="images/Camp Palm.jpg" alt="Camp Palm" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>El Oued</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Camp Palm</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+<!-- 67 — Oasis d'Adrar (Adrar) -->
+<div class="dcard hidden" data-name="Oasis d'Adrar" data-city="Adrar">
+  <img src="images/Oasis d'Adrar.jpg" alt="Oasis d'Adrar" loading="lazy"/>
+  <div class="dcard-ov"></div>
+  <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Adrar</div>
+  <div class="dcard-info">
+    <div class="dcard-name">Oasis d'Adrar</div>
+    <div class="dcard-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </div>
+</div>
+
+  </div>
+
+  <!-- BOUTON AFFICHER PLUS -->
+  <div class="show-more-wrap">
+    <button class="btn-more" id="btnMore" onclick="showMore()">
+      <span>Afficher plus</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </button>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/>
+              <circle cx="12" cy="9" r="2.5" fill="white"/>
+            </svg>
+          </div>
+          <span class="footer-brand-txt"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+        </div>
+        <p class="footer-desc">Votre guide de confiance pour explorer la beauté, la culture et l'histoire de l'Algérie.</p>
+        <div class="footer-socials">
+          <a class="ft-soc ft-soc-fb" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="ft-soc ft-soc-ig" href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a class="ft-soc ft-soc-tw" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Navigation</div>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="index.html#hotels">Hôtels</a></li>
+          <li><a href="index.html#offres">Offres</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Explorer</div>
+        <ul>
+          <li><a href="#">Sahara</a></li>
+          <li><a href="#">Alger</a></li>
+          <li><a href="#">Oran</a></li>
+          <li><a href="#">Kabylie</a></li>
+          <li><a href="#">Timgad</a></li>
+          <li><a href="#">Annaba</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="footer-contact-text"><a href="mailto:contact@dztour.com">contact@dztour.com</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="footer-contact-text"><a href="tel:+213211234567">+213 21 123 456</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="footer-contact-text"><span>Alger, Algérie</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>DZ Tour</span>. Tous droits réservés.</p>
+      <div class="footer-badge">
+        <i class="fa-solid fa-heart"></i>
+        <span>Fait avec passion pour <span style="color:var(--gold)">l'Algérie</span></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+(function(){const g=document.getElementById('cursorGlow');if(!g)return;let rx=0,ry=0,cx=0,cy=0;document.addEventListener('mousemove',e=>{rx=e.clientX;ry=e.clientY;});(function loop(){cx+=(rx-cx)*0.1;cy+=(ry-cy)*0.1;g.style.left=cx+'px';g.style.top=cy+'px';requestAnimationFrame(loop);})();})();
+
+/* DARK MODE */
+(function(){const btn=document.getElementById('themeToggle');const moon=btn?.querySelector('.icon-moon');const sun=btn?.querySelector('.icon-sun');if(!btn)return;if(localStorage.getItem('dztour-theme')==='dark'){document.body.classList.add('dark');ap(true);}btn.addEventListener('click',()=>{const d=document.body.classList.toggle('dark');localStorage.setItem('dztour-theme',d?'dark':'light');ap(d);});function ap(d){if(!moon||!sun)return;moon.style.display=d?'none':'block';sun.style.display=d?'block':'none';}})();
+
+/* NAVBAR SCROLL */
+const hdr=document.getElementById('siteHeader');
+window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>50),{passive:true});
+
+/* LANGUAGE */
+(function(){const w=document.getElementById('langWrapper');const btn=document.getElementById('langBtn');const lt=document.getElementById('langText');if(!btn)return;const map={'Français':'FR','English':'EN','العربية':'AR'};btn.addEventListener('click',e=>{e.stopPropagation();w.classList.toggle('open');});document.querySelectorAll('.lang-option').forEach(o=>{o.addEventListener('click',()=>{document.querySelectorAll('.lang-option').forEach(x=>x.classList.remove('active'));o.classList.add('active');const f=Object.keys(map).find(k=>o.textContent.includes(k));if(lt&&f)lt.textContent=map[f];w.classList.remove('open');});});document.addEventListener('click',()=>w?.classList.remove('open'));})();
+
+/* HAMBURGER */
+(function(){const btn=document.getElementById('hamburger');const menu=document.getElementById('mobileMenu');if(!btn||!menu)return;btn.addEventListener('click',()=>{menu.classList.toggle('open');const s=btn.querySelectorAll('span');const op=menu.classList.contains('open');s[0].style.transform=op?'translateY(7px) rotate(45deg)':'';s[1].style.opacity=op?'0':'1';s[2].style.transform=op?'translateY(-7px) rotate(-45deg)':'';});})();
+
+/* SEARCH */
+const PLACES=[
+  {name:"Église Saint-Augustin",city:"Annaba"},
+  {name:"Plage Les Andalouses",city:"Oran"},
+  {name:"Pont Sidi M'Cid",city:"Constantine"},
+  {name:"La Casbah",city:"Alger"},
+  {name:"Port de Skikda",city:"Skikda"},
+  {name:"Grottes Merveilleuses",city:"Jijel"},
+  {name:"Fort Santa Cruz",city:"Oran"},
+  {name:"Forêt de Tizeghben",city:"Skikda"},
+  {name:"Aïn El Fouara",city:"Sétif"},
+  {name:"Plage Oued Bibi",city:"Skikda"},
+  {name:"Plage El Aouana",city:"Jijel"},
+  {name:"Djamaa El Djazaïr",city:"Alger"},
+  {name:"Palais El Mechouar",city:"Tlemcen"},
+  {name:"Cap de Garde",city:"Annaba"},
+  {name:"Hammam N'Bail",city:"Guelma"},
+  {name:"Musée des Beaux-Arts",city:"Alger"},
+  {name:"Mausolée Royal de Maurétanie",city:"Tipaza"},
+  {name:"Lac Tonga",city:"El Tarf"},
+  {name:"Ruines de Cherchell",city:"Tipaza"},
+  {name:"Parc National d'El Kala",city:"El Tarf"},
+  {name:"Maqam Echahid",city:"Alger"},
+  {name:"Oued Cheliff",city:"Mostaganem"},
+  {name:"Musée du Bardo",city:"Alger"},
+  {name:"Parc de Theniet El Had",city:"Tissemsilt"},
+  {name:"Port de Dellys",city:"Boumerdès"},
+  {name:"Montagnes de Keddara",city:"Boumerdès"},
+  {name:"Parc National Chelia",city:"Khenchela"},
+  {name:"Aït Bouaddou",city:"Tizi Ouzou"},
+  {name:"Tikjda",city:"Bouira"},
+  {name:"Parc National du Djurdjura",city:"Bouira"},
+  {name:"Oasis de Biskra",city:"Biskra"},
+  {name:"Barrage de Keddara",city:"Boumerdès"},
+  {name:"Plage Corso",city:"Boumerdès"},
+  {name:"Hammam Essalihine",city:"Khenchela"},
+  {name:"Théâtre Romain de Guelma",city:"Guelma"},
+  {name:"Mosquée Atik Ibn Khaldoun",city:"Guelma"},
+  {name:"Djennat El Aarif",city:"Mostaganem"},
+  {name:"Dar El Kaïd",city:"Mostaganem"},
+  {name:"Cap Carbon",city:"Béjaïa"},
+  {name:"Forêt de Yakouren",city:"Tizi Ouzou"},
+  {name:"Cascades de Kefrida",city:"Béjaïa"},
+  {name:"Haizer",city:"Bouira"},
+  {name:"Grottes de Beni Add",city:"Tlemcen"},
+  {name:"Tigzirt",city:"Tizi Ouzou"},
+  {name:"Palais Ahmed Bey",city:"Constantine"},
+  {name:"Cascades d'El Ourit",city:"Tlemcen"},
+  {name:"Plage Chenoua",city:"Tipaza"},
+  {name:"Mosquée Emir Abdelkader",city:"Constantine"},
+  {name:"Plage Aïn Achir",city:"Annaba"},
+  {name:"Musée de Tipaza",city:"Tipaza"},
+  {name:"Plage Messida",city:"El Tarf"},
+  {name:"Parc National de Taza",city:"Jijel"},
+  {name:"Jardin d'Essai",city:"Alger"},
+  {name:"Ksar Lalla Fatma",city:"El Tarf"},
+  {name:"Collo",city:"Skikda"},
+  {name:"Notre-Dame d'Afrique",city:"Alger"},
+  {name:"Lambaesis",city:"Batna"},
+  {name:"Parc National de Belezma",city:"Batna"},
+  {name:"Timgad",city:"Batna"},
+  {name:"La Gazelle d'Or – El Oued",city:"El Oued"},
+  {name:"Plage Madrid",city:"Aïn Témouchent"},
+  {name:"Timimoun",city:"Adrar"},
+  {name:"Lac Ayata",city:"El Oued"},
+  {name:"Île de Rachgoun",city:"Aïn Témouchent"},
+  {name:"Les Dunes",city:"Adrar"},
+  {name:"Camp Palm",city:"El Oued"},
+  {name:"Oasis d'Adrar",city:"Adrar"},
+];
+
+const input=document.getElementById('searchInput');
+const wrap=document.getElementById('suggestionsWrap');
+const grid=document.getElementById('destGrid');
+
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+
+input.addEventListener('input',()=>{
+  const q=norm(input.value.trim());
+  wrap.innerHTML='';
+  if(!q){wrap.classList.remove('open');resetGrid();return;}
+  const matches=PLACES.filter(p=>norm(p.name).includes(q)||norm(p.city).includes(q));
+  if(matches.length){
+    matches.forEach(p=>{
+      const d=document.createElement('div');d.className='sugg-item';
+      d.innerHTML=`<div class="sugg-dot"></div><span class="sugg-name">${p.name}</span><span class="sugg-loc">${p.city}</span>`;
+      d.addEventListener('click',()=>{input.value=p.name;wrap.classList.remove('open');filterCards(norm(p.name));});
+      wrap.appendChild(d);
+    });
+    wrap.classList.add('open');
+  } else {
+    wrap.classList.remove('open');
+  }
+  filterCards(q);
+});
+
+input.addEventListener('keydown',e=>{if(e.key==='Escape')wrap.classList.remove('open');});
+document.addEventListener('click',e=>{if(!e.target.closest('.search-hero'))wrap.classList.remove('open');});
+
+function filterCards(q){
+  [...grid.querySelectorAll('.dcard')].forEach(c=>{
+    const match=norm(c.dataset.name).includes(q)||norm(c.dataset.city).includes(q);
+    c.style.display=match?'':'none';
+  });
+  document.getElementById('btnMore').style.display='none';
+}
+
+function resetGrid(){
+  [...grid.querySelectorAll('.dcard')].forEach(c=>{
+    c.style.display=c.classList.contains('hidden')?'none':'';
+  });
+  document.getElementById('btnMore').style.display='';
+}
+
+function doSearch(){const q=norm(input.value.trim());wrap.classList.remove('open');if(q)filterCards(q);else resetGrid();}
+
+/* AFFICHER PLUS */
+function showMore(){
+  const hidden=[...grid.querySelectorAll('.dcard.hidden')];
+  hidden.forEach((c,i)=>{
+    c.classList.remove('hidden');
+    c.style.opacity='0';
+    c.style.display='';
+    setTimeout(()=>{c.style.transition='opacity 0.45s';c.style.opacity='1';},i*60);
+  });
+  const btn=document.getElementById('btnMore');
+  btn.innerHTML='<span>Tout affiché</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  btn.disabled=true;
+}
+
+/* ===== BOUMERDES LINK MAP ===== */
+/* اسم الـ destination في data-name → id في boumerdes.html */
+const BOUMERDES_MAP = {
+  "Port de Dellys":        "dellys",
+  "Montagnes de Keddara":  "keddara-mont",
+  "Barrage de Keddara":    "barrage",
+  "Plage Corso":           "corso",
+  "Oued Isser":            "isser",
+  "Corniche de Zemmouri":  "zemmouri"
+};
+
+/* استبدل كل الـ dcard click بهذا */
+document.getElementById('destGrid').addEventListener('click', function(e) {
+  const card = e.target.closest('.dcard');
+  if (!card) return;
+  const name = card.dataset.name;
+  const city = card.dataset.city;
+
+  /* إذا كانت المدينة Boumerdès وعندها رابط محدد */
+  if ((city === 'Boumerdès' || city === 'Boumerdes') && BOUMERDES_MAP[name]) {
+    window.location.href = 'boumerdes.html?open=' + BOUMERDES_MAP[name];
+    return;
+  }
+
+  /* باقي المدن — لا شيء حالياً أو يمكنك إضافة صفحات أخرى لاحقاً */
+});
+
+</script>
+<script src="auth.js"></script>
+<script src="favorites.js"></script>
+
+</body>
+</html>

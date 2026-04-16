@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>À propos — DZ Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+
+:root {
+  --gold:#f59e0b;--gold-light:#fbbf24;--gold-dark:#d97706;
+  --bg:#f8f7f4;--surface:rgba(255,255,255,0.88);--surface-b:rgba(255,255,255,0.28);
+  --text:#0f172a;--text-2:#64748b;--border:rgba(255,255,255,0.45);
+  --sep:rgba(0,0,0,0.08);--dropdown-bg:#ffffff;--dropdown-b:rgba(0,0,0,0.05);
+  --pill:999px;--ease:cubic-bezier(.4,0,.2,1);--t:all 0.28s var(--ease);
+  --font-h:'Cormorant Garamond',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;
+}
+body.dark {
+  --bg:#0a0c14;--surface:rgba(15,20,38,0.90);--surface-b:rgba(255,255,255,0.07);
+  --text:#f1f5f9;--text-2:#94a3b8;--border:rgba(255,255,255,0.10);
+  --sep:rgba(255,255,255,0.09);--dropdown-bg:#131929;--dropdown-b:rgba(255,255,255,0.06);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;}
+
+.cursor-glow{position:fixed;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,0.07) 0%,transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:0;}
+
+/* ======= NAVBAR ======= */
+.site-header{position:fixed;top:16px;left:0;width:100%;z-index:1000;display:flex;flex-direction:column;align-items:center;}
+.header-wrapper{width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:var(--pill);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 24px rgba(0,0,0,0.08),inset 0 1px 0 var(--surface-b);border:1px solid var(--border);transition:var(--t);}
+.site-header.scrolled .header-wrapper{box-shadow:0 8px 36px rgba(0,0,0,0.14);padding:9px 18px;}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;transition:var(--t);flex-shrink:0;}
+.logo:hover{transform:scale(1.04);}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#1e3a5f,#0f2447);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,0.2);flex-shrink:0;}
+.logo-text{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.logo-text .dz{color:#1e3a8a;}
+body.dark .logo-text .dz{color:#60a5fa;}
+.logo-text .tour{color:var(--gold);font-style:italic;}
+.nav-menu{display:flex;align-items:center;gap:2px;}
+.nav-link{text-decoration:none;color:var(--text);font-size:14px;font-weight:500;padding:7px 13px;border-radius:var(--pill);position:relative;transition:var(--t);}
+.nav-link::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:0;height:3px;background:var(--gold);border-radius:2px;transition:width 0.25s var(--ease);}
+.nav-link:hover{color:var(--gold-dark);background:rgba(245,158,11,0.07);}
+.nav-link:hover::after,.nav-link.active::after{width:18px;}
+.nav-link.active{color:var(--gold-dark);font-weight:600;}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(245,158,11,0.3);background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.theme-toggle:hover{background:var(--gold);color:white;border-color:var(--gold);transform:rotate(22deg) scale(1.08);}
+.lang-wrapper{position:relative;}
+.lang-btn{display:flex;align-items:center;gap:6px;border:1.5px solid rgba(245,158,11,0.35);background:transparent;height:38px;padding:0 13px;border-radius:var(--pill);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;font-family:var(--font-b);transition:var(--t);}
+.lang-btn:hover{background:rgba(245,158,11,0.08);border-color:var(--gold);}
+.lang-btn .chevron{transition:transform 0.25s;}
+.lang-wrapper.open .chevron{transform:rotate(180deg);}
+.lang-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:var(--dropdown-bg);border-radius:14px;padding:6px;box-shadow:0 16px 48px rgba(0,0,0,0.14);border:1px solid var(--dropdown-b);min-width:145px;display:none;flex-direction:column;gap:2px;animation:dropIn 0.2s ease;}
+.lang-wrapper.open .lang-dropdown{display:flex;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.lang-option{border:none;background:transparent;padding:8px 12px;border-radius:8px;font-size:13.5px;text-align:left;cursor:pointer;color:var(--text);font-family:var(--font-b);transition:var(--t);}
+.lang-option:hover,.lang-option.active{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+.icon-btn{width:38px;height:38px;border:1.5px solid rgba(245,158,11,0.3);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.fav-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#ef4444;transform:scale(1.1);}
+.fav-btn:hover svg{fill:#ef4444;stroke:#ef4444;}
+.login-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;height:38px;padding:0 18px;border-radius:var(--pill);background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;font-size:13.5px;font-weight:600;box-shadow:0 4px 14px rgba(245,158,11,0.32);transition:var(--t);}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,158,11,0.42);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:23px;height:2px;background:var(--text);border-radius:2px;transition:var(--t);}
+.mobile-menu{display:none;flex-direction:column;width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(20px);border-radius:20px;margin-top:8px;padding:10px;border:1px solid var(--border);box-shadow:0 16px 48px rgba(0,0,0,0.12);}
+.mobile-menu.open{display:flex;}
+.mobile-link{text-decoration:none;color:var(--text);padding:11px 15px;border-radius:12px;font-size:15px;font-weight:500;transition:var(--t);}
+.mobile-link:hover,.mobile-link.active{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+@media(max-width:900px){.nav-menu{display:none;}.hamburger{display:flex;}}
+@media(max-width:600px){.login-btn span{display:none;}.login-btn{padding:0 13px;}}
+
+/* ======= HERO — petit, overlay léger, pas d'animation ======= */
+.hero-about{
+  position:relative;
+  height:340px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  margin-top:88px;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  /* propdown في الأعلى */
+  background:url('images/propup.jpg') center/cover no-repeat;
+}
+/* overlay خفيف — الصورة تظهر بوضوح */
+.hero-overlay{
+    position:absolute;inset:0;
+background:rgba(0,0,0,0.25);}.hero-grain{
+  position:absolute;inset:0;opacity:0.028;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:680px;
+  padding:0 24px;
+}
+.hero-title{
+  font-family: var(--font-h);
+  font-size: clamp(36px,5vw,60px);
+  font-weight: 600;
+  line-height:1.1;
+  color:#ffffff;
+}
+.hero-title em{
+  font-style:italic;font-weight:700;
+  background:linear-gradient(120deg,var(--gold-light) 30%,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:15px;
+  color:rgba(255,255,255,0.85);
+}
+.hero-wave{position:absolute;bottom:-1px;left:0;right:0;z-index:3;line-height:0;}
+.hero-wave svg{display:block;width:100%;}
+
+/* ======= QUI SOMMES-NOUS ======= */
+.main-section{
+  background:var(--bg);
+  padding:72px 40px;
+}
+.main-inner{
+  max-width:1140px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:72px;align-items:center;
+}
+.qui-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:700;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:14px;
+}
+.qui-label::before{content:'';width:24px;height:2px;background:var(--gold);}
+.qui-title{
+  font-family:var(--font-h);
+  font-size:clamp(30px,3.5vw,46px);
+  line-height:1.1;margin-bottom:18px;color:var(--text);
+}
+.qui-title em{
+  font-style:italic;
+  background:linear-gradient(120deg,var(--gold-light),var(--gold-dark));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.qui-text{
+  font-size:15px;color:var(--text-2);
+  line-height:1.9;margin-bottom:14px;
+}
+.qui-text:last-of-type{margin-bottom:0;}
+
+/* Image — propup في الوسط */
+.qui-img-wrap{position:relative;}
+.qui-img{
+  width:100%;height:420px;
+  object-fit:cover;border-radius:22px;
+  box-shadow:0 20px 56px rgba(0,0,0,0.13);
+  display:block;
+}
+.qui-img-border{
+  position:absolute;top:-12px;right:-12px;
+  width:100%;height:100%;
+  border:2px solid rgba(245,158,11,0.20);
+  border-radius:26px;z-index:-1;
+}
+
+/* ======= MISSION ======= */
+.mission-section{
+  padding:72px 40px;
+  background:var(--bg);
+}
+.mission-header{text-align:center;margin-bottom:48px;}
+.mission-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:12px;
+}
+.mission-tag::before,.mission-tag::after{content:'';width:20px;height:2px;background:var(--gold);}
+.mission-title{
+  font-family:var(--font-h);
+  font-size:clamp(32px,3.8vw,50px);
+  color:var(--text);line-height:1.1;
+}
+.mission-title em{
+  font-style:italic;
+  background:linear-gradient(120deg,var(--gold-light),var(--gold-dark));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.mission-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:22px;max-width:1100px;margin:0 auto;
+}
+.mc{
+  background:var(--dropdown-bg);
+  border:1px solid var(--sep);
+  border-radius:24px;
+  padding:44px 28px 36px;
+  text-align:center;
+  position:relative;overflow:hidden;
+  transition:transform 0.38s var(--ease),box-shadow 0.38s,border-color 0.38s;
+  display:flex;flex-direction:column;align-items:center;
+}
+.mc::after{
+  content:'';position:absolute;
+  bottom:0;left:50%;transform:translateX(-50%);
+  width:0;height:3px;
+  background:linear-gradient(90deg,var(--gold-light),var(--gold-dark));
+  border-radius:2px 2px 0 0;
+  transition:width 0.4s var(--ease);
+}
+.mc:hover::after{width:60%;}
+.mc:hover{
+  transform:translateY(-9px);
+  box-shadow:0 24px 56px rgba(0,0,0,0.10);
+  border-color:rgba(245,158,11,0.22);
+}
+.mc-circle{
+  width:82px;height:82px;border-radius:50%;
+  border:2px solid rgba(245,158,11,0.22);
+  background:rgba(245,158,11,0.07);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:26px;font-size:30px;
+  position:relative;transition:var(--t);
+}
+.mc-circle::before{
+  content:'';position:absolute;inset:-8px;border-radius:50%;
+  border:1px dashed rgba(245,158,11,0.18);transition:var(--t);
+}
+.mc:hover .mc-circle{
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  border-color:transparent;
+  box-shadow:0 10px 32px rgba(245,158,11,0.40);
+}
+.mc:hover .mc-circle::before{border-color:rgba(245,158,11,0.35);inset:-12px;}
+.mc-name{
+  font-family:var(--font-h);font-size:21px;font-weight:700;
+  color:var(--text);margin-bottom:14px;line-height:1.2;
+}
+.mc-desc{font-size:14px;color:var(--text-2);line-height:1.82;}
+
+/* ======= CTA — propup في الأسفل ======= */
+.cta-banner{
+  position:relative;height:360px;overflow:hidden;
+}
+.cta-bg{
+  position:absolute;inset:0;
+  /* propup في الأسفل */
+  background:url('images/propup.jpg') center /cover no-repeat;
+  transition:transform 8s ease;
+}
+.cta-banner:hover .cta-bg{transform:scale(1.04);}
+.cta-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(5,12,32,0.46) 0%,rgba(5,12,32,0.72) 100%);
+}
+.cta-content{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:32px 24px;
+}
+.cta-title{
+  font-family:var(--font-h);
+  font-size:clamp(26px,4vw,50px);
+  color:#fff;line-height:1.1;margin-bottom:10px;
+}
+.cta-title em{color:var(--gold);font-style:italic;}
+.cta-sub{font-size:15px;color:rgba(255,255,255,0.70);margin-bottom:28px;}
+.cta-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:9px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:white;font-size:14px;font-weight:700;
+  padding:12px 28px;border-radius:var(--pill);
+  box-shadow:0 8px 24px rgba(245,158,11,0.40);transition:var(--t);
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(245,158,11,0.50);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,0.10);backdrop-filter:blur(10px);
+  border:1.5px solid rgba(255,255,255,0.28);
+  color:white;font-size:14px;font-weight:600;
+  padding:12px 28px;border-radius:var(--pill);transition:var(--t);
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.20);transform:translateY(-3px);}
+
+/* ======= FOOTER ======= */
+.site-footer{background:#080c1a;padding:70px 32px 0;}
+.footer-inner{max-width:1160px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:52px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.footer-logo .logo-icon{background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.22);}
+.footer-brand-txt{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.footer-brand-txt .dz{color:#fff;}
+.footer-brand-txt .tour{color:var(--gold);font-style:italic;font-family:var(--font-h);}
+.footer-desc{font-size:14px;color:rgba(255,255,255,0.38);line-height:1.85;margin-bottom:24px;max-width:240px;}
+.footer-socials{display:flex;gap:10px;}
+.ft-soc{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:var(--t);cursor:pointer;border:none;text-decoration:none;}
+.ft-soc i{font-size:15px;color:#fff;}
+.ft-soc-fb{background:#1877F2;}
+.ft-soc-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
+.ft-soc-tw{background:#1DA1F2;}
+.ft-soc:hover{transform:translateY(-3px) scale(1.1);box-shadow:0 6px 16px rgba(0,0,0,0.3);}
+.footer-col-title{font-size:11px;font-weight:800;color:#fff;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li{display:flex;align-items:center;gap:8px;}
+.footer-col ul li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.5;flex-shrink:0;}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,0.40);text-decoration:none;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-contact-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.footer-contact-item:last-child{border-bottom:none;}
+.footer-contact-icon{width:32px;height:32px;border-radius:9px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.footer-contact-icon i{font-size:13px;color:var(--gold);}
+.footer-contact-text a{font-size:13px;color:rgba(255,255,255,0.50);text-decoration:none;transition:color .2s;}
+.footer-contact-text a:hover{color:var(--gold);}
+.footer-contact-text span{font-size:13px;color:rgba(255,255,255,0.50);}
+.footer-bottom{padding:22px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,0.25);}
+.footer-bottom span{color:var(--gold);}
+.footer-badge{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.25);}
+.footer-badge i{color:#ef4444;}
+
+/* ======= RESPONSIVE ======= */
+@media(max-width:960px){
+  .main-inner{grid-template-columns:1fr;gap:40px;}
+  .qui-img-wrap{order:-1;}
+  .mission-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:640px){
+  .main-section,.mission-section{padding:50px 20px;}
+  .footer-top{grid-template-columns:1fr;}
+  .cta-banner{height:300px;}
+  .hero-about{min-height:280px;max-height:360px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAVBAR -->
+<header class="site-header" id="siteHeader">
+  <div class="header-wrapper">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/>
+          <circle cx="12" cy="9" r="2.5" fill="white"/>
+        </svg>
+      </div>
+      <span class="logo-text"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+    </a>
+    <nav class="nav-menu">
+  <a href="index.html" class="nav-link">Accueil</a>
+  <a href="destinations.html" class="nav-link">Destinations</a>
+  <a href="hotels.html" class="nav-link">Hôtels</a>
+  <a href="index.html#offres" class="nav-link">Offres</a>
+  <a href="about.html" class="nav-link active">À propos</a>
+  <a href="contact.html" class="nav-link">Contact</a>
+</nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <div class="lang-wrapper" id="langWrapper">
+        <button class="lang-btn" id="langBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langText">FR</span>
+          <svg class="chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-option active">🇫🇷 Français</button>
+          <button class="lang-option">🇬🇧 English</button>
+          <button class="lang-option">🇩🇿 العربية</button>
+        </div>
+      </div>
+      <button class="icon-btn fav-btn" aria-label="Favoris">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <a href="#" class="login-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Se connecter</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-link">Accueil</a>
+  <a href="index.html#destinations" class="mobile-link">Destinations</a>
+  <a href="index.html#hotels" class="mobile-link">Hôtels</a>
+  <a href="index.html#offres" class="mobile-link">Offres</a>
+  <a href="about.html" class="mobile-link active">À propos</a>
+  <a href="contact.html" class="mobile-link">Contact</a>
+</div>
+</header>
+
+<!-- HERO petit — propdown في الأعلى — بدون animation -->
+<section class="hero-about">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">À propos de <em>DZ Tour</em></h1>
+    <p class="hero-sub">Découvrez qui nous sommes et notre mission</p>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 56" preserveAspectRatio="none" height="56">
+      <path d="M0,28 C240,56 480,0 720,28 C960,56 1200,0 1440,28 L1440,56 L0,56 Z" fill="var(--bg)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- QUI — texte gauche + propup في الوسط -->
+<section class="main-section">
+  <div class="main-inner">
+    <div>
+      <div class="qui-label">Qui sommes-nous</div>
+      <h2 class="qui-title">DZ Tour,<br>votre guide de <em>l'Algérie</em></h2>
+      <p class="qui-text">DZ Tour est une plateforme digitale dédiée à la découverte du tourisme en Algérie. Elle permet aux utilisateurs d'explorer facilement les différentes destinations, lieux touristiques, hôtels et offres disponibles à travers une interface simple et claire.</p>
+      <p class="qui-text">Notre objectif est de mettre en valeur la richesse du patrimoine algérien et de faciliter l'accès à l'information touristique pour tous.</p>
+    </div>
+    <div class="qui-img-wrap">
+      <div class="qui-img-border"></div>
+      <!-- propup في الوسط -->
+      <img src="images/Propdown.jpg" alt="DZ Tour Algérie" class="qui-img"/>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission-section">
+  <div class="mission-header">
+    <div class="mission-tag">Ce que nous faisons</div>
+    <h2 class="mission-title">Notre <em>Mission</em></h2>
+  </div>
+  <div class="mission-grid">
+    <div class="mc">
+      <div class="mc-circle">🌍</div>
+      <h3 class="mc-name">Valoriser le tourisme en Algérie</h3>
+      <p class="mc-desc">Mettre en avant la richesse et la diversité des destinations touristiques en Algérie, qu'elles soient naturelles, culturelles ou historiques.</p>
+    </div>
+    <div class="mc">
+      <div class="mc-circle">📍</div>
+      <h3 class="mc-name">Centraliser les informations</h3>
+      <p class="mc-desc">Proposer une plateforme qui regroupe les informations essentielles sur les lieux, les hôtels et les offres afin de faciliter l'accès pour l'utilisateur.</p>
+    </div>
+    <div class="mc">
+      <div class="mc-circle">✨</div>
+      <h3 class="mc-name">Expérience simple et agréable</h3>
+      <p class="mc-desc">Garantir une navigation claire et intuitive permettant à l'utilisateur de découvrir facilement les différentes destinations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA — propup في الأسفل -->
+<div class="cta-banner">
+  <div class="cta-bg"></div>
+  <div class="cta-overlay"></div>
+  <div class="cta-content">
+    <h2 class="cta-title">L'Algérie vous attend,<br>laissez-nous vous guider vers <em>l'inoubliable</em></h2>
+    <p class="cta-sub">N'hésitez pas à nous contacter pour toute question.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn-gold">
+        <i class="fa-solid fa-paper-plane"></i>
+        Nous contacter
+      </a>
+      <a href="index.html" class="btn-ghost">
+        <i class="fa-solid fa-compass"></i>
+        Explorer les destinations
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/>
+              <circle cx="12" cy="9" r="2.5" fill="white"/>
+            </svg>
+          </div>
+          <span class="footer-brand-txt"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+        </div>
+        <p class="footer-desc">Votre guide de confiance pour explorer la beauté, la culture et l'histoire de l'Algérie.</p>
+        <div class="footer-socials">
+          <a class="ft-soc ft-soc-fb" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="ft-soc ft-soc-ig" href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a class="ft-soc ft-soc-tw" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Navigation</div>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="#">Destinations</a></li>
+          <li><a href="#">Hôtels</a></li>
+          <li><a href="#">Offres</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Explorer</div>
+        <ul>
+          <li><a href="#">Sahara</a></li>
+          <li><a href="#">Alger</a></li>
+          <li><a href="#">Oran</a></li>
+          <li><a href="#">Kabylie</a></li>
+          <li><a href="#">Timgad</a></li>
+          <li><a href="#">Annaba</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="footer-contact-text"><a href="mailto:contact@dztour.com">contact@dztour.com</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="footer-contact-text"><a href="tel:+213211234567">+213 21 123 456</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="footer-contact-text"><span>Alger, Algérie</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>DZ Tour</span>. Tous droits réservés.</p>
+      <div class="footer-badge">
+        <i class="fa-solid fa-heart"></i>
+        <span>Fait avec passion pour <span style="color:var(--gold)">l'Algérie</span></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){const g=document.getElementById('cursorGlow');if(!g)return;let rx=0,ry=0,cx=0,cy=0;document.addEventListener('mousemove',e=>{rx=e.clientX;ry=e.clientY;});(function loop(){cx+=(rx-cx)*0.1;cy+=(ry-cy)*0.1;g.style.left=cx+'px';g.style.top=cy+'px';requestAnimationFrame(loop);})();})();
+(function(){const btn=document.getElementById('themeToggle');const moon=btn?.querySelector('.icon-moon');const sun=btn?.querySelector('.icon-sun');if(!btn)return;if(localStorage.getItem('dztour-theme')==='dark'){document.body.classList.add('dark');ap(true);}btn.addEventListener('click',()=>{const d=document.body.classList.toggle('dark');localStorage.setItem('dztour-theme',d?'dark':'light');ap(d);});function ap(d){if(!moon||!sun)return;moon.style.display=d?'none':'block';sun.style.display=d?'block':'none';}})();
+const hdr=document.getElementById('siteHeader');
+window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>50),{passive:true});
+(function(){const w=document.getElementById('langWrapper');const btn=document.getElementById('langBtn');const lt=document.getElementById('langText');if(!btn)return;const map={'Français':'FR','English':'EN','العربية':'AR'};btn.addEventListener('click',e=>{e.stopPropagation();w.classList.toggle('open');});document.querySelectorAll('.lang-option').forEach(o=>{o.addEventListener('click',()=>{document.querySelectorAll('.lang-option').forEach(x=>x.classList.remove('active'));o.classList.add('active');const f=Object.keys(map).find(k=>o.textContent.includes(k));if(lt&&f)lt.textContent=map[f];w.classList.remove('open');});});document.addEventListener('click',()=>w?.classList.remove('open'));})();
+(function(){const btn=document.getElementById('hamburger');const menu=document.getElementById('mobileMenu');if(!btn||!menu)return;btn.addEventListener('click',()=>{menu.classList.toggle('open');const s=btn.querySelectorAll('span');const op=menu.classList.contains('open');s[0].style.transform=op?'translateY(7px) rotate(45deg)':'';s[1].style.opacity=op?'0':'1';s[2].style.transform=op?'translateY(-7px) rotate(-45deg)':'';});})();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>

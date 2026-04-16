@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Boumerdès — DZ Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root {
+  --gold:#f59e0b;--gold-light:#fbbf24;--gold-dark:#d97706;
+  --bg:#f8f7f4;--surface:rgba(255,255,255,0.92);--surface-b:rgba(255,255,255,0.28);
+  --text:#0f172a;--text-2:#64748b;--border:rgba(255,255,255,0.45);
+  --sep:rgba(0,0,0,0.08);--dropdown-bg:#ffffff;--dropdown-b:rgba(0,0,0,0.05);
+  --pill:999px;--ease:cubic-bezier(.4,0,.2,1);--t:all 0.28s var(--ease);
+  --font-h:'Cormorant Garamond',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;
+  --card-radius:16px;
+}
+body.dark {
+  --bg:#0a0c14;--surface:rgba(15,20,38,0.95);--surface-b:rgba(255,255,255,0.07);
+  --text:#f1f5f9;--text-2:#94a3b8;--border:rgba(255,255,255,0.10);
+  --sep:rgba(255,255,255,0.09);--dropdown-bg:#131929;--dropdown-b:rgba(255,255,255,0.06);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;}
+
+/* NAVBAR */
+.site-header{position:fixed;top:16px;left:0;width:100%;z-index:1000;display:flex;flex-direction:column;align-items:center;}
+.header-wrapper{width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:var(--pill);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 24px rgba(0,0,0,0.08),inset 0 1px 0 var(--surface-b);border:1px solid var(--border);transition:var(--t);}
+.site-header.scrolled .header-wrapper{box-shadow:0 8px 36px rgba(0,0,0,0.14);padding:9px 18px;}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;transition:var(--t);flex-shrink:0;}
+.logo:hover{transform:scale(1.04);}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#1e3a5f,#0f2447);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,0.2);flex-shrink:0;}
+.logo-text{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.logo-text .dz{color:#1e3a8a;}
+body.dark .logo-text .dz{color:#60a5fa;}
+.logo-text .tour{color:var(--gold);font-style:italic;}
+.nav-menu{display:flex;align-items:center;gap:2px;}
+.nav-link{text-decoration:none;color:var(--text);font-size:14px;font-weight:500;padding:7px 13px;border-radius:var(--pill);position:relative;transition:var(--t);}
+.nav-link::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:0;height:3px;background:var(--gold);border-radius:2px;transition:width 0.25s var(--ease);}
+.nav-link:hover{color:var(--gold-dark);background:rgba(245,158,11,0.07);}
+.nav-link:hover::after,.nav-link.active::after{width:18px;}
+.nav-link.active{color:var(--gold-dark);font-weight:600;}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(245,158,11,0.3);background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.theme-toggle:hover{background:var(--gold);color:white;border-color:var(--gold);transform:rotate(22deg) scale(1.08);}
+.lang-wrapper{position:relative;}
+.lang-btn{display:flex;align-items:center;gap:6px;border:1.5px solid rgba(245,158,11,0.35);background:transparent;height:38px;padding:0 13px;border-radius:var(--pill);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;font-family:var(--font-b);transition:var(--t);}
+.lang-btn:hover{background:rgba(245,158,11,0.08);border-color:var(--gold);}
+.lang-btn .chevron{transition:transform 0.25s;}
+.lang-wrapper.open .chevron{transform:rotate(180deg);}
+.lang-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:var(--dropdown-bg);border-radius:14px;padding:6px;box-shadow:0 16px 48px rgba(0,0,0,0.14);border:1px solid var(--dropdown-b);min-width:145px;display:none;flex-direction:column;gap:2px;animation:dropIn 0.2s ease;z-index:200;}
+.lang-wrapper.open .lang-dropdown{display:flex;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.lang-option{border:none;background:transparent;padding:8px 12px;border-radius:8px;font-size:13.5px;text-align:left;cursor:pointer;color:var(--text);font-family:var(--font-b);transition:var(--t);}
+.lang-option:hover,.lang-option.active{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+.icon-btn{width:38px;height:38px;border:1.5px solid rgba(245,158,11,0.3);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.fav-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#ef4444;transform:scale(1.1);}
+.login-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;height:38px;padding:0 18px;border-radius:var(--pill);background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;font-size:13.5px;font-weight:600;box-shadow:0 4px 14px rgba(245,158,11,0.32);transition:var(--t);}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,158,11,0.42);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:23px;height:2px;background:var(--text);border-radius:2px;transition:var(--t);}
+.mobile-menu{display:none;flex-direction:column;width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(20px);border-radius:20px;margin-top:8px;padding:10px;border:1px solid var(--border);box-shadow:0 16px 48px rgba(0,0,0,0.12);}
+.mobile-menu.open{display:flex;}
+.mobile-link{text-decoration:none;color:var(--text);padding:11px 15px;border-radius:12px;font-size:15px;font-weight:500;transition:var(--t);}
+.mobile-link:hover,.mobile-link.active{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+@media(max-width:900px){.nav-menu{display:none;}.hamburger{display:flex;}}
+@media(max-width:600px){.login-btn span{display:none;}.login-btn{padding:0 13px;}}
+
+/* HERO */
+@keyframes heroZoom{from{transform:scale(1.06);}to{transform:scale(1.13);}}
+.page-header{position:relative;height:460px;margin-top:88px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.ph-bg{position:absolute;inset:0;background:url('images/Port de Dellys.jpg') center/cover no-repeat;animation:heroZoom 20s ease-in-out infinite alternate;}
+.ph-overlay{position:absolute;inset:0;background:linear-gradient(170deg,rgba(3,8,22,0.82) 0%,rgba(6,14,40,0.56) 45%,rgba(3,8,20,0.88) 100%);}
+.ph-content{position:relative;z-index:2;text-align:center;padding:0 24px;}
+.ph-eyebrow{font-size:11px;font-weight:700;letter-spacing:3.5px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:14px;}
+.ph-title{font-family:var(--font-h);font-size:clamp(42px,7vw,78px);color:#fff;line-height:1.04;margin-bottom:14px;}
+.ph-title em{font-style:italic;background:linear-gradient(120deg,var(--gold-light) 30%,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-sub{font-size:16px;color:rgba(255,255,255,0.72);max-width:500px;margin:0 auto;}
+.ph-stats{display:flex;align-items:center;justify-content:center;gap:32px;margin-top:28px;}
+.ph-stat{text-align:center;}
+.ph-stat-num{font-family:var(--font-h);font-size:28px;font-weight:700;color:#fff;}
+.ph-stat-lbl{font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1.5px;}
+.ph-wave{position:absolute;bottom:-1px;left:0;right:0;z-index:3;line-height:0;}
+.ph-wave svg{display:block;width:100%;}
+
+/* BREADCRUMB */
+.breadcrumb{max-width:1280px;margin:28px auto 0;padding:0 32px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);}
+.breadcrumb a{color:var(--text-2);text-decoration:none;transition:color 0.2s;}
+.breadcrumb a:hover{color:var(--gold);}
+.breadcrumb-sep{color:var(--text-2);opacity:0.4;}
+
+/* TABS */
+.tabs-wrap{max-width:1280px;margin:24px auto 0;padding:0 32px;}
+.tabs{display:flex;gap:6px;border-bottom:1.5px solid var(--sep);}
+.tab-btn{background:none;border:none;cursor:pointer;padding:12px 22px;font-size:14px;font-weight:600;color:var(--text-2);font-family:var(--font-b);border-bottom:3px solid transparent;margin-bottom:-1.5px;transition:var(--t);}
+.tab-btn.active{color:var(--gold-dark);border-bottom-color:var(--gold);}
+.tab-btn:hover:not(.active){color:var(--text);background:rgba(245,158,11,0.05);border-radius:8px 8px 0 0;}
+
+/* SECTION */
+.sec{max-width:1280px;margin:0 auto;padding:36px 32px 60px;}
+.sec-title-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;gap:12px;flex-wrap:wrap;}
+.sec-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:7px;}
+.sec-h2{font-family:var(--font-h);font-size:clamp(26px,3.5vw,40px);line-height:1.12;}
+.sec-h2 em{font-style:italic;background:linear-gradient(120deg,var(--gold-light),var(--gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sec-count{font-size:13px;color:var(--text-2);}
+.sec-count strong{color:var(--text);}
+.tab-section{display:none;}
+.tab-section.active{display:block;}
+
+/* GRID */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+@media(max-width:1100px){.grid-4{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:750px){.grid-4{grid-template-columns:repeat(2,1fr);gap:10px;}}
+@media(max-width:420px){.grid-4{grid-template-columns:1fr;}}
+
+/* DESTINATION CARD */
+.dcard{border-radius:var(--card-radius);overflow:hidden;position:relative;cursor:pointer;aspect-ratio:3/3.6;background:#1a1a2e;display:block;transition:transform 0.3s var(--ease),box-shadow 0.3s var(--ease);}
+.dcard:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(0,0,0,0.18);}
+.dcard img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease);}
+.dcard:hover img{transform:scale(1.07);}
+.dcard-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,10,25,0.82) 0%,rgba(5,10,25,0.08) 55%,transparent 100%);}
+.dcard:hover .dcard-ov{background:linear-gradient(to top,rgba(5,10,25,0.92) 0%,rgba(5,10,25,0.22) 60%,transparent 100%);}
+.dcard-badge{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,0.38);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.18);border-radius:var(--pill);padding:3px 10px;color:white;font-size:10px;font-weight:600;letter-spacing:0.3px;}
+.dcard-info{position:absolute;bottom:0;left:0;right:0;padding:12px 14px 14px;}
+.dcard-name{font-family:var(--font-h);font-size:16px;font-weight:700;color:white;line-height:1.25;margin-bottom:4px;}
+.dcard-tag{font-size:10px;color:rgba(255,255,255,0.62);font-weight:500;}
+.dcard-arrow{position:absolute;bottom:14px;right:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;color:white;transition:var(--t);}
+.dcard:hover .dcard-arrow{background:var(--gold);border-color:var(--gold);}
+
+/* HOTEL CARD */
+.hcard{background:var(--dropdown-bg);border-radius:var(--card-radius);overflow:hidden;border:1px solid var(--sep);transition:transform 0.3s var(--ease),box-shadow 0.3s var(--ease);cursor:pointer;display:flex;flex-direction:column;}
+.hcard:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(0,0,0,0.13);}
+.hcard-img-wrap{position:relative;height:185px;overflow:hidden;flex-shrink:0;}
+.hcard-img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease);}
+.hcard:hover .hcard-img{transform:scale(1.07);}
+.hcard-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,0.6) 100%);}
+.hcard-stars{position:absolute;top:11px;left:11px;display:flex;gap:2px;background:rgba(0,0,0,0.38);backdrop-filter:blur(8px);border-radius:var(--pill);padding:4px 9px;}
+.hcard-stars i{font-size:8px;color:#f59e0b;}
+.hcard-price{position:absolute;bottom:11px;right:11px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;border-radius:9px;padding:4px 9px;font-size:10.5px;font-weight:700;line-height:1.35;text-align:right;}
+.hcard-price span{display:block;font-size:8.5px;font-weight:500;opacity:0.88;}
+.hcard-info{padding:13px 13px 12px;display:flex;flex-direction:column;gap:5px;flex:1;}
+.hcard-name{font-family:var(--font-h);font-size:16px;font-weight:700;color:var(--text);line-height:1.2;}
+.hcard-city{font-size:11.5px;color:var(--text-2);display:flex;align-items:center;gap:4px;}
+.hcard-cta{display:flex;align-items:center;justify-content:space-between;padding-top:9px;border-top:1px solid var(--sep);margin-top:auto;gap:8px;}
+.hcard-contact{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--gold-dark);}
+body.dark .hcard-contact{color:var(--gold-light);}
+.hcard-fav{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--sep);background:transparent;color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);flex-shrink:0;}
+.hcard-fav:hover{background:#fee2e2;border-color:#fca5a5;color:#ef4444;}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s var(--ease);}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--dropdown-bg);border-radius:24px;width:100%;max-width:640px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 32px 80px rgba(0,0,0,0.35);transform:translateY(28px) scale(0.97);transition:transform 0.32s var(--ease);border:1px solid var(--sep);}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);}
+.modal-hero{position:relative;height:240px;flex-shrink:0;overflow:hidden;}
+.modal-hero-img{width:100%;height:100%;object-fit:cover;}
+.modal-hero-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.72) 0%,transparent 55%);}
+.modal-hero-title{position:absolute;bottom:18px;left:22px;right:22px;}
+.modal-hero-title h2{font-family:var(--font-h);font-size:26px;font-weight:700;color:#fff;line-height:1.15;}
+.modal-hero-title p{font-size:12px;color:rgba(255,255,255,0.7);margin-top:3px;}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,0.42);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.2);color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.modal-close:hover{background:rgba(255,255,255,0.2);}
+.modal-body{padding:20px 22px 22px;overflow-y:auto;flex:1;}
+.modal-stars{display:flex;gap:3px;margin-bottom:10px;}
+.modal-stars i{font-size:12px;color:#f59e0b;}
+.modal-desc{font-size:14.5px;color:var(--text-2);line-height:1.75;margin-bottom:18px;}
+.modal-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+.modal-tag{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:var(--gold-dark);font-size:11.5px;font-weight:600;padding:4px 11px;border-radius:var(--pill);}
+body.dark .modal-tag{background:rgba(245,158,11,0.12);color:var(--gold-light);}
+.modal-map-lbl{font-size:12px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;}
+.modal-map{width:100%;height:220px;border-radius:14px;overflow:hidden;border:1px solid var(--sep);}
+.modal-map iframe{width:100%;height:100%;border:none;display:block;}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--sep);margin-top:6px;gap:12px;flex-wrap:wrap;}
+.modal-price-badge{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;padding:7px 16px;border-radius:10px;font-size:13px;font-weight:700;}
+.modal-price-badge small{font-size:10px;font-weight:500;display:block;opacity:0.9;}
+.modal-cta-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;padding:10px 22px;border-radius:var(--pill);font-size:13.5px;font-weight:700;font-family:var(--font-b);border:none;cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,0.35);transition:var(--t);}
+.modal-cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,158,11,0.45);}
+.modal-info-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.modal-info-pill{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--sep);border-radius:var(--pill);padding:5px 12px;font-size:12px;color:var(--text-2);}
+body.dark .modal-info-pill{background:rgba(255,255,255,0.04);}
+.modal-info-pill i{color:var(--gold);font-size:11px;}
+
+/* ===== EXTRA PHOTOS (3 small thumbnails) ===== */
+.modal-extra-photos-lbl{font-size:12px;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;margin-top:20px;}
+.modal-extra-photos{display:flex;gap:10px;margin-bottom:18px;}
+.modal-extra-photo{flex:1;height:80px;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:transform 0.25s var(--ease),border-color 0.25s,box-shadow 0.25s;}
+.modal-extra-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s var(--ease);}
+.modal-extra-photo:hover{transform:scale(1.06);border-color:var(--gold);box-shadow:0 6px 20px rgba(245,158,11,0.28);}
+.modal-extra-photo:hover img{transform:scale(1.08);}
+
+/* ===== LIGHTBOX for extra photos ===== */
+.lightbox-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.25s;}
+.lightbox-overlay.open{opacity:1;pointer-events:all;}
+.lightbox-img{max-width:90vw;max-height:82vh;border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,0.6);transform:scale(0.92);transition:transform 0.28s var(--ease);object-fit:contain;}
+.lightbox-overlay.open .lightbox-img{transform:scale(1);}
+.lightbox-close{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);font-size:18px;}
+.lightbox-close:hover{background:rgba(255,255,255,0.28);}
+
+/* FOOTER */
+.site-footer{background:#080c1a;padding:70px 32px 0;}
+.footer-inner{max-width:1160px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:52px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.footer-logo .logo-icon{background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.22);}
+.footer-brand-txt{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.footer-brand-txt .dz{color:#fff;}
+.footer-brand-txt .tour{color:var(--gold);font-style:italic;font-family:var(--font-h);}
+.footer-desc{font-size:14px;color:rgba(255,255,255,0.38);line-height:1.85;margin-bottom:24px;max-width:240px;}
+.footer-socials{display:flex;gap:10px;}
+.ft-soc{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:var(--t);cursor:pointer;border:none;text-decoration:none;}
+.ft-soc i{font-size:15px;color:#fff;}
+.ft-soc-fb{background:#1877F2;}
+.ft-soc-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
+.ft-soc-tw{background:#1DA1F2;}
+.ft-soc:hover{transform:translateY(-3px) scale(1.1);box-shadow:0 6px 16px rgba(0,0,0,0.3);}
+.footer-col-title{font-size:11px;font-weight:800;color:#fff;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li{display:flex;align-items:center;gap:8px;}
+.footer-col ul li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.5;flex-shrink:0;}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,0.40);text-decoration:none;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-contact-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.footer-contact-item:last-child{border-bottom:none;}
+.footer-contact-icon{width:32px;height:32px;border-radius:9px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.footer-contact-icon i{font-size:13px;color:var(--gold);}
+.footer-contact-text a,.footer-contact-text span{font-size:13px;color:rgba(255,255,255,0.50);text-decoration:none;transition:color .2s;}
+.footer-contact-text a:hover{color:var(--gold);}
+.footer-bottom{padding:22px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,0.25);}
+.footer-bottom span{color:var(--gold);}
+.footer-badge{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.25);}
+.footer-badge i{color:#ef4444;}
+@media(max-width:1100px){.footer-top{grid-template-columns:1fr 1fr;gap:36px;}}
+@media(max-width:600px){.footer-top{grid-template-columns:1fr;}.tabs-wrap,.breadcrumb,.sec{padding-left:16px;padding-right:16px;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="site-header" id="siteHeader">
+  <div class="header-wrapper">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/>
+          <circle cx="12" cy="9" r="2.5" fill="white"/>
+        </svg>
+      </div>
+      <span class="logo-text"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="destinations.html" class="nav-link">Destinations</a>
+      <a href="hotels.html" class="nav-link">Hôtels</a>
+      <a href="offers.html" class="nav-link">Offres</a>
+      <a href="about.html" class="nav-link">À propos</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <div class="lang-wrapper" id="langWrapper">
+        <button class="lang-btn" id="langBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langText">FR</span>
+          <svg class="chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-option active">🇫🇷 Français</button>
+          <button class="lang-option">🇬🇧 English</button>
+          <button class="lang-option">🇩🇿 العربية</button>
+        </div>
+      </div>
+      <button class="icon-btn fav-btn" aria-label="Favoris">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <a href="#" class="login-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Se connecter</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-link">Accueil</a>
+    <a href="destinations.html" class="mobile-link">Destinations</a>
+    <a href="hotels.html" class="mobile-link">Hôtels</a>
+    <a href="offers.html" class="mobile-link">Offres</a>
+    <a href="about.html" class="mobile-link">À propos</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="page-header">
+  <div class="ph-bg"></div>
+  <div class="ph-overlay"></div>
+  <div class="ph-content">
+    <span class="ph-eyebrow">Wilaya 35 · Nord-Centre</span>
+    <h1 class="ph-title">Boumerdès<br><em>La Perle Côtière</em></h1>
+    <p class="ph-sub">Entre mer turquoise, montagnes verdoyantes et patrimoine naturel préservé</p>
+    <div class="ph-stats">
+      <div class="ph-stat"><div class="ph-stat-num">6</div><div class="ph-stat-lbl">Sites</div></div>
+      <div class="ph-stat" style="border-left:1px solid rgba(255,255,255,0.15);padding-left:32px;"><div class="ph-stat-num">1</div><div class="ph-stat-lbl">Hôtel</div></div>
+      <div class="ph-stat" style="border-left:1px solid rgba(255,255,255,0.15);padding-left:32px;"><div class="ph-stat-num">~90km</div><div class="ph-stat-lbl">D'Alger</div></div>
+    </div>
+  </div>
+  <div class="ph-wave">
+    <svg viewBox="0 0 1440 56" preserveAspectRatio="none" height="56">
+      <path d="M0,28 C240,56 480,0 720,28 C960,56 1200,0 1440,28 L1440,56 L0,56 Z" fill="var(--bg)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<nav class="breadcrumb">
+  <a href="index.html">Accueil</a>
+  <span class="breadcrumb-sep">›</span>
+  <a href="destinations.html">Destinations</a>
+  <span class="breadcrumb-sep">›</span>
+  <span style="color:var(--gold-dark);font-weight:600;">Boumerdès</span>
+</nav>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="sites">
+      <i class="fa-solid fa-mountain-sun" style="margin-right:7px;font-size:12px;"></i>Sites Touristiques
+    </button>
+    <button class="tab-btn" data-tab="hotels">
+      <i class="fa-solid fa-hotel" style="margin-right:7px;font-size:12px;"></i>Hôtels
+    </button>
+  </div>
+</div>
+
+<!-- SECTION SITES -->
+<section class="sec tab-section active" id="tab-sites">
+  <div class="sec-title-row">
+    <div>
+      <span class="sec-eyebrow">À découvrir</span>
+      <h2 class="sec-h2">Sites <em>Touristiques</em></h2>
+    </div>
+    <p class="sec-count"><strong>6</strong> sites à explorer</p>
+  </div>
+  <div class="grid-4" id="sitesGrid">
+
+    <div class="dcard" data-type="site" data-id="dellys">
+      <img src="images/Port de Dellys.jpg" alt="Port de Dellys"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><i class="fa-solid fa-location-dot" style="font-size:8px;"></i> Dellys</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Port de Dellys</div>
+        <div class="dcard-tag">⚓ Maritime · Histoire</div>
+      </div>
+      <div class="dcard-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+
+    <div class="dcard" data-type="site" data-id="keddara-mont">
+      <img src="images/Montagnes de Keddara.jpg" alt="Montagnes de Keddara"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><i class="fa-solid fa-location-dot" style="font-size:8px;"></i> Keddara</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Montagnes de Keddara</div>
+        <div class="dcard-tag">🏔️ Nature · Randonnée</div>
+      </div>
+      <div class="dcard-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+
+    <div class="dcard" data-type="site" data-id="barrage">
+      <img src="images/Barrage de Keddara.jpg" alt="Barrage de Keddara"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><i class="fa-solid fa-location-dot" style="font-size:8px;"></i> Keddara</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Barrage de Keddara</div>
+        <div class="dcard-tag">💧 Paysage · Nature</div>
+      </div>
+      <div class="dcard-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+
+    <div class="dcard" data-type="site" data-id="corso">
+      <img src="images/Plage Corso.jpg" alt="Plage Corso"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><i class="fa-solid fa-location-dot" style="font-size:8px;"></i> Corso</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Plage Corso</div>
+        <div class="dcard-tag">🏖️ Plage · Détente</div>
+      </div>
+      <div class="dcard-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+
+    <div class="dcard" data-type="site" data-id="isser">
+      <img src="images/Oued Cheliff.jpg" alt="Oued Isser"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><i class="fa-solid fa-location-dot" style="font-size:8px;"></i> Isser</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Oued Isser</div>
+        <div class="dcard-tag">🌊 Paysage · Nature</div>
+      </div>
+      <div class="dcard-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+
+    <div class="dcard" data-type="site" data-id="zemmouri">
+      <img src="images/Cap Carbon.jpg" alt="Corniche de Zemmouri"/>
+      <div class="dcard-ov"></div>
+      <div class="dcard-badge"><i class="fa-solid fa-location-dot" style="font-size:8px;"></i> Zemmouri</div>
+      <div class="dcard-info">
+        <div class="dcard-name">Corniche de Zemmouri</div>
+        <div class="dcard-tag">🌅 Panorama · Mer</div>
+      </div>
+      <div class="dcard-arrow"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION HOTELS — فندق واحد فقط -->
+<section class="sec tab-section" id="tab-hotels">
+  <div class="sec-title-row">
+    <div>
+      <span class="sec-eyebrow">Séjours d'exception</span>
+      <h2 class="sec-h2">Hôtel à <em>Boumerdès</em></h2>
+    </div>
+    <p class="sec-count"><strong>1</strong> hôtel disponible</p>
+  </div>
+  <div class="grid-4" id="hotelsGrid">
+
+    <!-- Boumerdes Plaza — الفندق الوحيد -->
+    <div class="hcard" data-type="hotel" data-id="plaza">
+      <div class="hcard-img-wrap">
+        <img src="images/Boumerdes Plaza Hotel & Spa.jpg" alt="Boumerdes Plaza Hotel & Spa" class="hcard-img"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-price"><span>À partir de</span>10 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Boumerdes Plaza Hotel & Spa</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Boumerdès centre</div>
+        <div class="hcard-cta">
+          <span class="hcard-contact">Voir détails <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+          <button class="hcard-fav"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-hero">
+      <img src="" alt="" class="modal-hero-img" id="modalImg"/>
+      <div class="modal-hero-grad"></div>
+      <div class="modal-hero-title">
+        <h2 id="modalTitle"></h2>
+        <p id="modalSubtitle"></p>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Fermer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stars" id="modalStars" style="display:none"></div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-info-row" id="modalInfoRow"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <!-- 3 صور إضافية — تظهر فقط للمواقع السياحية -->
+      <div id="modalExtraPhotosWrap" style="display:none">
+        <div class="modal-extra-photos-lbl"><i class="fa-solid fa-images" style="margin-right:6px;color:var(--gold);"></i>Photos supplémentaires</div>
+        <div class="modal-extra-photos" id="modalExtraPhotos"></div>
+      </div>
+      <div class="modal-map-lbl"><i class="fa-solid fa-map-location-dot" style="margin-right:6px;color:var(--gold);"></i>Localisation</div>
+      <div class="modal-map">
+        <iframe id="modalMap" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img src="" alt="" class="lightbox-img" id="lightboxImg"/>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg></div>
+          <span class="footer-brand-txt"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+        </div>
+        <p class="footer-desc">Votre guide de confiance pour explorer la beauté, la culture et l'histoire de l'Algérie.</p>
+        <div class="footer-socials">
+          <a class="ft-soc ft-soc-fb" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="ft-soc ft-soc-ig" href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a class="ft-soc ft-soc-tw" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Navigation</div>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="hotels.html">Hôtels</a></li>
+          <li><a href="offers.html">Offres</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Boumerdès</div>
+        <ul>
+          <li><a href="#" onclick="openById('dellys');return false;">Port de Dellys</a></li>
+          <li><a href="#" onclick="openById('keddara-mont');return false;">Montagnes de Keddara</a></li>
+          <li><a href="#" onclick="openById('barrage');return false;">Barrage de Keddara</a></li>
+          <li><a href="#" onclick="openById('corso');return false;">Plage Corso</a></li>
+          <li><a href="#" onclick="openById('plaza');return false;">Boumerdes Plaza</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div><div class="footer-contact-text"><a href="mailto:contact@dztour.com">contact@dztour.com</a></div></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fa-solid fa-phone"></i></div><div class="footer-contact-text"><a href="tel:+213211234567">+213 21 123 456</a></div></div>
+        <div class="footer-contact-item"><div class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></div><div class="footer-contact-text"><span>Alger, Algérie</span></div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>DZ Tour</span>. Tous droits réservés.</p>
+      <div class="footer-badge"><i class="fa-solid fa-heart"></i><span>Fait avec passion pour <span style="color:var(--gold)">l'Algérie</span></span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== DATA ===== */
+const DATA = {
+  dellys: {
+    type:'site',
+    title:'Port de Dellys',
+    subtitle:'Dellys · Boumerdès',
+    img:'images/Port de Dellys.jpg',
+    extraPhotos:[
+      'images/Montagnes de Keddara.jpg',
+      'images/Plage Corso.jpg',
+      'images/Barrage de Keddara.jpg'
+    ],
+    tags:['⚓ Maritime','📜 Histoire','🌅 Panorama'],
+    infos:[{icon:'fa-road',label:"À 90 km d'Alger"},{icon:'fa-clock',label:'Accès libre'},{icon:'fa-sun',label:'Idéal au coucher du soleil'}],
+        desc:"Le Port de Dellys est l'un des sites maritimes les plus chargés d'histoire de la côte algérienne. Ancienne cité phénicienne puis romaine, Dellys conserve son caractère authentique avec ses ruelles pittoresques et son port de pêche animé qui domine la Méditerranée. Le port offre une vue panoramique imprenable sur la mer et les montagnes kabyles.",
+    map:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6388.45!2d3.9167!3d36.9167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128e3b9a1b2c3d4e%3A0x1a2b3c4d5e6f7a8b!2sDellys%2C%20Boumerd%C3%A8s%2C%20Alg%C3%A9rie!5e0!3m2!1sfr!2sdz!4v1713999999001',
+    footer:`<span></span><button class="modal-cta-btn" onclick="window.open('https://maps.google.com/?q=Port+Dellys+Boumerdes+Algerie','_blank')"><i class="fa-solid fa-map-location-dot"></i> Itinéraire</button>`
+  },
+  'keddara-mont': {
+    type:'site',
+    title:'Montagnes de Keddara',
+    subtitle:'Keddara · Boumerdès',
+    img:'images/Montagnes de Keddara.jpg',
+    extraPhotos:[
+      'images/Barrage de Keddara.jpg',
+      'images/Port de Dellys.jpg',
+      'images/Plage Corso.jpg'
+    ],
+    tags:['🏔️ Nature','🥾 Randonnée','🌿 Écotourisme'],
+    infos:[{icon:'fa-mountain',label:'Altitude ~900m'},{icon:'fa-road',label:"À 60 km d'Alger"},{icon:'fa-tree',label:'Forêt dense'}],
+    desc:"Les montagnes de Keddara forment un massif boisé remarquable aux portes d'Alger. Ce poumon vert de la région Boumerdès attire randonneurs et amateurs de nature avec ses sentiers ombragés traversant des forêts de chênes-lièges et de pins. En altitude, la vue sur la vallée de l'Isser et la Méditerranée est époustouflante.",
+    map:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6388.45!2d3.5333!3d36.6667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb5b1c2d3e4f5%3A0x2b3c4d5e6f7a8b9c!2sKeddara%2C%20Boumerd%C3%A8s%2C%20Alg%C3%A9rie!5e0!3m2!1sfr!2sdz!4v1713999999002',
+    footer:`<span></span><button class="modal-cta-btn" onclick="window.open('https://maps.google.com/?q=Montagnes+Keddara+Boumerdes+Algerie','_blank')"><i class="fa-solid fa-map-location-dot"></i> Itinéraire</button>`
+  },
+  barrage: {
+    type:'site',
+    title:'Barrage de Keddara',
+    subtitle:'Keddara · Boumerdès',
+    img:'images/Barrage de Keddara.jpg',
+    extraPhotos:[
+      'images/Montagnes de Keddara.jpg',
+      'images/Oued Cheliff.jpg',
+      'images/Port de Dellys.jpg'
+    ],
+    tags:['💧 Paysage','📸 Photographie','🌊 Nature'],
+    infos:[{icon:'fa-tint',label:'Capacité 153 Mm³'},{icon:'fa-road',label:"À 55 km d'Alger"},{icon:'fa-camera',label:'Spot photo exceptionnel'}],
+    desc:"Le barrage de Keddara est l'un des plus importants ouvrages hydrauliques du nord de l'Algérie. Niché entre les montagnes verdoyantes, il forme un immense lac artificiel d'une beauté saisissante. Les reflets des sommets boisés sur l'eau calme créent des panoramas photographiques exceptionnels selon les saisons.",
+    map:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6388.45!2d3.5167!3d36.6500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb6c2d3e4f5a6%3A0x3c4d5e6f7a8b9c0d!2sBarrage+de+Keddara%2C+Alg%C3%A9rie!5e0!3m2!1sfr!2sdz!4v1713999999003',
+    footer:`<span></span><button class="modal-cta-btn" onclick="window.open('https://maps.google.com/?q=Barrage+Keddara+Boumerdes+Algerie','_blank')"><i class="fa-solid fa-map-location-dot"></i> Itinéraire</button>`
+  },
+  corso: {
+    type:'site',
+    title:'Plage Corso',
+    subtitle:'Corso · Boumerdès',
+    img:'images/Plage Corso.jpg',
+    extraPhotos:[
+      'images/Port de Dellys.jpg',
+      'images/Cap Carbon.jpg',
+      'images/Montagnes de Keddara.jpg'
+    ],
+    tags:['🏖️ Plage','🌊 Natation','☀️ Balnéaire'],
+    infos:[{icon:'fa-road',label:"À 40 km d'Alger"},{icon:'fa-umbrella-beach',label:'Plage surveillée'},{icon:'fa-utensils',label:'Restaurants en bord de mer'}],
+    desc:"La plage de Corso est l'une des plages les plus fréquentées et appréciées de la wilaya de Boumerdès. Avec son sable fin doré et ses eaux méditerranéennes d'un bleu translucide, elle offre un cadre idéal pour la baignade et les sports nautiques. Le coucher de soleil depuis la plage de Corso est particulièrement spectaculaire.",
+    map:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6388.45!2d3.5833!3d36.7333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb7d3e4f5a6b7%3A0x4d5e6f7a8b9c0d1e!2sCorso+Beach%2C+Boumerd%C3%A8s%2C%20Alg%C3%A9rie!5e0!3m2!1sfr!2sdz!4v1713999999004',
+    footer:`<span></span><button class="modal-cta-btn" onclick="window.open('https://maps.google.com/?q=Plage+Corso+Boumerdes+Algerie','_blank')"><i class="fa-solid fa-map-location-dot"></i> Itinéraire</button>`
+  },
+  isser: {
+    type:'site',
+    title:'Oued Isser',
+    subtitle:'Isser · Boumerdès',
+    img:'images/Oued Cheliff.jpg',
+    extraPhotos:[
+      'images/Montagnes de Keddara.jpg',
+      'images/Barrage de Keddara.jpg',
+      'images/Cap Carbon.jpg'
+    ],
+    tags:['🌊 Fleuve','🌿 Nature','🦅 Faune'],
+    infos:[{icon:'fa-water',label:'Fleuve côtier'},{icon:'fa-fish',label:'Pêche traditionnelle'},{icon:'fa-tree',label:'Rives boisées'}],
+    desc:"L'Oued Isser est le principal cours d'eau traversant la wilaya de Boumerdès avant de se jeter dans la Méditerranée. Ce fleuve côtier sculpte un paysage de vallées verdoyantes et de gorges pittoresques. Ses rives sont le terrain de prédilection des pêcheurs locaux qui perpétuent des techniques ancestrales.",
+    map:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6388.45!2d3.6500!3d36.7500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb8e4f5a6b7c8%3A0x5e6f7a8b9c0d1e2f!2sOued+Isser%2C+Boumerd%C3%A8s%2C%20Alg%C3%A9rie!5e0!3m2!1sfr!2sdz!4v1713999999005',
+    footer:`<span></span><button class="modal-cta-btn" onclick="window.open('https://maps.google.com/?q=Oued+Isser+Boumerdes+Algerie','_blank')"><i class="fa-solid fa-map-location-dot"></i> Itinéraire</button>`
+  },
+  zemmouri: {
+    type:'site',
+    title:'Corniche de Zemmouri',
+    subtitle:'Zemmouri · Boumerdès',
+    img:'images/Cap Carbon.jpg',
+    extraPhotos:[
+      'images/Plage Corso.jpg',
+      'images/Port de Dellys.jpg',
+      'images/Montagnes de Keddara.jpg'
+    ],
+    tags:['🌅 Panorama','🌊 Vue mer','📸 Photographie'],
+    infos:[{icon:'fa-road',label:"À 45 km d'Alger"},{icon:'fa-eye',label:'Vue 180° sur la mer'},{icon:'fa-car',label:'Route panoramique'}],
+    desc:"La corniche de Zemmouri est une route côtière spectaculaire qui serpente le long des falaises dominant la mer Méditerranée. Offrant des panoramas à 180° sur le golfe d'Alger et les côtes kabyles, c'est l'un des plus beaux itinéraires côtiers d'Algérie. Les falaises ocres plongeant dans une mer d'un bleu intense créent des paysages inoubliables.",
+    map:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6388.45!2d3.6000!3d36.8000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fb9f5a6b7c8d9%3A0x6f7a8b9c0d1e2f3a!2sZemmouri%2C%20Boumerd%C3%A8s%2C%20Alg%C3%A9rie!5e0!3m2!1sfr!2sdz!4v1713999999006',
+    footer:`<span></span><button class="modal-cta-btn" onclick="window.open('https://maps.google.com/?q=Zemmouri+Boumerdes+Algerie','_blank')"><i class="fa-solid fa-map-location-dot"></i> Itinéraire</button>`
+  },
+  plaza: {
+    type:'hotel',
+    title:'Boumerdes Plaza Hotel & Spa',
+    subtitle:'Boumerdès centre · 4 étoiles',
+    img:'images/Boumerdes Plaza Hotel & Spa.jpg',
+    stars:4,
+    tags:['🏊 Piscine','💆 Spa','🍽️ Restaurant','🚗 Parking','📶 Wi-Fi'],
+    infos:[{icon:'fa-bed',label:'120 chambres'},{icon:'fa-phone',label:'+213 24 810 000'},{icon:'fa-location-dot',label:'Centre-ville Boumerdès'}],
+    desc:"Le Boumerdes Plaza Hotel & Spa est l'adresse de référence pour les voyageurs souhaitant séjourner dans la wilaya de Boumerdès. Situé en plein centre-ville, l'hôtel propose des chambres spacieuses avec vue sur la mer ou les montagnes, un spa complet, une piscine extérieure chauffée et un restaurant gastronomique proposant cuisine algérienne et internationale.",
+    price:'10 000 DA / nuit',
+    map:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6388.45!2d3.7667!3d36.7500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fba06b7c8d9ea%3A0x7a8b9c0d1e2f3a4b!2sBoumerd%C3%A8s%2C%20Alg%C3%A9rie!5e0!3m2!1sfr!2sdz!4v1713999999007',
+    footer:`<div class="modal-price-badge"><small>À partir de</small>10 000 DA/nuit</div><a href="tel:+21324810000" class="modal-cta-btn"><i class="fa-solid fa-phone"></i> Contacter</a>`
+  }
+};
+
+/* ===== LIGHTBOX ===== */
+function openLightbox(src) {
+  const lb = document.getElementById('lightboxOverlay');
+  const img = document.getElementById('lightboxImg');
+  img.src = src;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightboxOverlay').classList.remove('open');
+  // لا نعيد overflow هنا لأن الـ modal لا يزال مفتوحاً
+}
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+document.getElementById('lightboxOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('lightboxOverlay').classList.contains('open')) {
+      closeLightbox();
+    } else {
+      closeModal();
+    }
+  }
+});
+
+/* ===== MODAL LOGIC ===== */
+function openModal(id) {
+  const d = DATA[id];
+  if (!d) return;
+
+  document.getElementById('modalImg').src = d.img;
+  document.getElementById('modalImg').alt = d.title;
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('modalSubtitle').textContent = d.subtitle;
+
+  const starsEl = document.getElementById('modalStars');
+  if (d.stars) {
+    starsEl.style.display = 'flex';
+    starsEl.innerHTML = Array(d.stars).fill('<i class="fa-solid fa-star"></i>').join('');
+  } else {
+    starsEl.style.display = 'none';
+  }
+
+  document.getElementById('modalTags').innerHTML =
+    d.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+
+  document.getElementById('modalInfoRow').innerHTML =
+    d.infos.map(i => `<span class="modal-info-pill"><i class="fa-solid ${i.icon}"></i>${i.label}</span>`).join('');
+
+  document.getElementById('modalDesc').textContent = d.desc;
+  document.getElementById('modalMap').src = d.map;
+  document.getElementById('modalFooter').innerHTML = d.footer;
+
+  /* --- 3 صور إضافية للمواقع السياحية فقط --- */
+  const extraWrap = document.getElementById('modalExtraPhotosWrap');
+  const extraContainer = document.getElementById('modalExtraPhotos');
+  if (d.type === 'site' && d.extraPhotos && d.extraPhotos.length) {
+    extraContainer.innerHTML = d.extraPhotos.map(src =>
+      `<div class="modal-extra-photo" onclick="openLightbox('${src}')">
+         <img src="${src}" alt="Photo supplémentaire" loading="lazy"/>
+       </div>`
+    ).join('');
+    extraWrap.style.display = 'block';
+  } else {
+    extraWrap.style.display = 'none';
+    extraContainer.innerHTML = '';
+  }
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openById(id) {
+  const tabNeeded = DATA[id]?.type === 'hotel' ? 'hotels' : 'sites';
+  switchTab(tabNeeded);
+  setTimeout(() => openModal(id), 50);
+  return false;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { document.getElementById('modalMap').src = ''; }, 300);
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.querySelectorAll('.dcard, .hcard').forEach(card => {
+  card.addEventListener('click', function() {
+    const id = this.dataset.id;
+    if (id) openModal(id);
+  });
+});
+
+/* ===== TABS ===== */
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-section').forEach(s =>
+    s.classList.toggle('active', s.id === 'tab-' + name));
+}
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+/* ===== DARK MODE ===== */
+(function(){
+  const btn = document.getElementById('themeToggle');
+  const moon = btn?.querySelector('.icon-moon');
+  const sun  = btn?.querySelector('.icon-sun');
+  if (!btn) return;
+  if (localStorage.getItem('dztour-theme') === 'dark') {
+    document.body.classList.add('dark');
+    if (moon) moon.style.display = 'none';
+    if (sun)  sun.style.display  = 'block';
+  }
+  btn.addEventListener('click', () => {
+    const d = document.body.classList.toggle('dark');
+    localStorage.setItem('dztour-theme', d ? 'dark' : 'light');
+    if (moon) moon.style.display = d ? 'none'  : 'block';
+    if (sun)  sun.style.display  = d ? 'block' : 'none';
+  });
+})();
+
+/* ===== NAVBAR SCROLL ===== */
+const hdr = document.getElementById('siteHeader');
+window.addEventListener('scroll', () =>
+  hdr.classList.toggle('scrolled', scrollY > 50), {passive:true});
+
+/* ===== LANGUAGE ===== */
+(function(){
+  const w   = document.getElementById('langWrapper');
+  const btn = document.getElementById('langBtn');
+  const lt  = document.getElementById('langText');
+  if (!btn) return;
+  const map = {'Français':'FR','English':'EN','العربية':'AR'};
+  btn.addEventListener('click', e => { e.stopPropagation(); w.classList.toggle('open'); });
+  document.querySelectorAll('.lang-option').forEach(o => {
+    o.addEventListener('click', () => {
+      document.querySelectorAll('.lang-option').forEach(x => x.classList.remove('active'));
+      o.classList.add('active');
+      const f = Object.keys(map).find(k => o.textContent.includes(k));
+      if (lt && f) lt.textContent = map[f];
+      w.classList.remove('open');
+    });
+  });
+  document.addEventListener('click', () => w?.classList.remove('open'));
+})();
+
+/* ===== HAMBURGER ===== */
+(function(){
+  const btn  = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  if (!btn || !menu) return;
+  btn.addEventListener('click', () => {
+    menu.classList.toggle('open');
+    const s  = btn.querySelectorAll('span');
+    const op = menu.classList.contains('open');
+    s[0].style.transform = op ? 'translateY(7px) rotate(45deg)'  : '';
+    s[1].style.opacity   = op ? '0' : '1';
+    s[2].style.transform = op ? 'translateY(-7px) rotate(-45deg)': '';
+  });
+})();
+
+/* ===== HANDLE DEEP LINKS FROM OTHER PAGES ===== */
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const openId = params.get('open');
+  const tab    = params.get('tab');
+  if (tab) switchTab(tab);
+  if (openId && DATA[openId]) {
+    const tabNeeded = DATA[openId].type === 'hotel' ? 'hotels' : 'sites';
+    switchTab(tabNeeded);
+    setTimeout(() => openModal(openId), 400);
+  }
+});
+</script>
+</body>
+</html>
+

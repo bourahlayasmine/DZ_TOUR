@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin — DZ Tour</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --gold:#f59e0b;--gold-dark:#d97706;--gold-light:#fbbf24;
+  --bg:#f1f5f9;--surface:#ffffff;--text:#0f172a;--text-2:#64748b;
+  --sep:rgba(0,0,0,0.07);--sidebar-bg:#0f172a;--sidebar-text:rgba(255,255,255,0.7);
+  --sidebar-active:#f59e0b;--pill:999px;--ease:cubic-bezier(.4,0,.2,1);
+  --font-h:'Cormorant Garamond',serif;--font-b:'DM Sans',system-ui,sans-serif;
+  --red:#ef4444;--green:#22c55e;--blue:#3b82f6;
+}
+body.dark{
+  --bg:#080c14;--surface:#0f172a;--text:#f1f5f9;--text-2:#64748b;
+  --sep:rgba(255,255,255,0.07);--sidebar-bg:#050810;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);display:flex;min-height:100vh;}
+
+/* ── LOGIN WALL ── */
+#loginWall{
+  position:fixed;inset:0;background:linear-gradient(135deg,#050a1a 0%,#0f172a 100%);
+  display:flex;align-items:center;justify-content:center;z-index:9999;
+}
+.lw-box{
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  border-radius:24px;padding:44px 40px;width:100%;max-width:380px;
+  backdrop-filter:blur(20px);text-align:center;
+}
+.lw-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px;}
+.lw-logo-icon{width:44px;height:44px;background:linear-gradient(135deg,#1e3a5f,#0f2447);border-radius:13px;display:flex;align-items:center;justify-content:center;}
+.lw-title{font-family:var(--font-h);font-size:28px;color:#fff;margin-bottom:6px;}
+.lw-sub{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:28px;}
+.lw-input{
+  width:100%;height:46px;border-radius:12px;
+  border:1.5px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.07);color:#fff;
+  padding:0 16px;font-size:14px;font-family:var(--font-b);
+  outline:none;margin-bottom:10px;transition:border-color 0.2s;
+}
+.lw-input::placeholder{color:rgba(255,255,255,0.3);}
+.lw-input:focus{border-color:var(--gold);}
+.lw-btn{
+  width:100%;height:46px;border-radius:12px;border:none;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:#fff;font-size:15px;font-weight:700;cursor:pointer;
+  font-family:var(--font-b);margin-top:6px;transition:all 0.22s;
+}
+.lw-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,0.4);}
+.lw-err{color:#f87171;font-size:13px;margin-top:8px;min-height:18px;}
+.lw-hint{font-size:12px;color:rgba(255,255,255,0.25);margin-top:20px;}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:240px;min-height:100vh;background:var(--sidebar-bg);
+  display:flex;flex-direction:column;position:fixed;top:0;left:0;
+  z-index:100;transition:transform 0.3s var(--ease);
+}
+.sb-logo{display:flex;align-items:center;gap:10px;padding:22px 20px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.sb-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#1e3a5f,#0f2447);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sb-logo-text{font-size:18px;font-weight:700;color:#fff;font-family:var(--font-b);}
+.sb-logo-text em{color:var(--gold);font-style:italic;font-family:var(--font-h);}
+.sb-badge{font-size:9px;background:rgba(245,158,11,0.2);color:var(--gold);padding:2px 6px;border-radius:4px;font-weight:700;letter-spacing:1px;margin-left:auto;flex-shrink:0;}
+
+.sb-nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:4px;}
+.sb-section-label{font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.25);text-transform:uppercase;padding:10px 8px 6px;margin-top:8px;}
+.sb-item{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;
+  border-radius:10px;cursor:pointer;border:none;background:transparent;
+  color:var(--sidebar-text);font-size:14px;font-weight:500;
+  font-family:var(--font-b);width:100%;text-align:left;transition:all 0.2s;
+}
+.sb-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+.sb-item.active{background:rgba(245,158,11,0.15);color:var(--gold);}
+.sb-item i{width:18px;text-align:center;font-size:14px;}
+.sb-item .sb-count{margin-left:auto;font-size:11px;background:rgba(255,255,255,0.1);padding:2px 7px;border-radius:10px;}
+.sb-item.active .sb-count{background:rgba(245,158,11,0.2);color:var(--gold);}
+
+.sb-bottom{padding:16px 12px;border-top:1px solid rgba(255,255,255,0.07);}
+.sb-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;}
+.sb-user-name{font-size:13px;font-weight:600;color:#fff;}
+.sb-user-role{font-size:11px;color:rgba(255,255,255,0.35);}
+.sb-logout{width:28px;height:28px;border-radius:8px;background:rgba(239,68,68,0.15);border:none;color:#f87171;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-left:auto;transition:all 0.2s;}
+.sb-logout:hover{background:#ef4444;color:#fff;}
+
+/* ── MAIN ── */
+.main{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+
+/* TOP BAR */
+.topbar{
+  background:var(--surface);border-bottom:1px solid var(--sep);
+  padding:0 28px;height:64px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:50;
+}
+.topbar-title{font-family:var(--font-h);font-size:22px;color:var(--text);}
+.topbar-title span{font-size:14px;color:var(--text-2);font-family:var(--font-b);font-weight:400;margin-left:8px;}
+.topbar-actions{display:flex;align-items:center;gap:10px;}
+.tb-theme{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--sep);background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.tb-theme:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+
+/* CONTENT */
+.content{padding:28px;flex:1;}
+
+/* ── PANELS ── */
+.panel{display:none;}
+.panel.active{display:block;}
+
+/* ── STATS CARDS ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.stat-card{
+  background:var(--surface);border-radius:16px;padding:20px 22px;
+  border:1px solid var(--sep);display:flex;align-items:center;gap:16px;
+  transition:box-shadow 0.2s;
+}
+.stat-card:hover{box-shadow:0 8px 24px rgba(0,0,0,0.08);}
+.stat-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.si-gold{background:rgba(245,158,11,0.12);color:var(--gold);}
+.si-blue{background:rgba(59,130,246,0.12);color:var(--blue);}
+.si-green{background:rgba(34,197,94,0.12);color:var(--green);}
+.si-red{background:rgba(239,68,68,0.12);color:var(--red);}
+.stat-info .num{font-family:var(--font-h);font-size:30px;font-weight:700;color:var(--text);line-height:1;}
+.stat-info .lbl{font-size:12.5px;color:var(--text-2);margin-top:4px;}
+
+/* ── TABLE ── */
+.card-box{background:var(--surface);border-radius:16px;border:1px solid var(--sep);overflow:hidden;margin-bottom:20px;}
+.card-box-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--sep);flex-wrap:wrap;gap:10px;
+}
+.card-box-title{font-size:15px;font-weight:700;color:var(--text);}
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--sep);border-radius:var(--pill);padding:6px 14px;min-width:220px;}
+.search-bar input{border:none;outline:none;background:transparent;font-size:13.5px;color:var(--text);font-family:var(--font-b);width:100%;}
+.search-bar input::placeholder{color:var(--text-2);}
+.btn-add{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:var(--pill);background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:var(--font-b);transition:all 0.22s;}
+.btn-add:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(245,158,11,0.35);}
+
+table{width:100%;border-collapse:collapse;}
+thead th{padding:11px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-2);background:var(--bg);border-bottom:1px solid var(--sep);}
+tbody tr{border-bottom:1px solid var(--sep);transition:background 0.15s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:rgba(245,158,11,0.03);}
+tbody td{padding:12px 16px;font-size:13.5px;color:var(--text);}
+.td-img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#1a1a2e;}
+.td-name{font-weight:600;}
+.td-city{color:var(--text-2);font-size:12.5px;}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--pill);font-size:11px;font-weight:700;}
+.badge-gold{background:rgba(245,158,11,0.12);color:var(--gold-dark);}
+.badge-blue{background:rgba(59,130,246,0.12);color:var(--blue);}
+.badge-green{background:rgba(34,197,94,0.12);color:#16a34a;}
+.badge-red{background:rgba(239,68,68,0.12);color:var(--red);}
+.td-actions{display:flex;gap:6px;align-items:center;}
+.act-btn{width:30px;height:30px;border-radius:8px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.18s;font-size:13px;}
+.act-edit{background:rgba(59,130,246,0.1);color:var(--blue);}
+.act-edit:hover{background:var(--blue);color:#fff;}
+.act-del{background:rgba(239,68,68,0.1);color:var(--red);}
+.act-del:hover{background:var(--red);color:#fff;}
+
+/* ── MODAL ADD/EDIT ── */
+#adminModal{
+  position:fixed;inset:0;background:rgba(5,10,25,0.6);backdrop-filter:blur(6px);
+  z-index:9990;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+#adminModal.open{opacity:1;pointer-events:all;}
+.am-box{
+  background:var(--surface);border-radius:20px;padding:32px 28px;
+  width:100%;max-width:460px;position:relative;
+  transform:translateY(16px);transition:transform 0.3s;
+  border:1px solid var(--sep);box-shadow:0 24px 64px rgba(0,0,0,0.18);
+}
+#adminModal.open .am-box{transform:translateY(0);}
+.am-title{font-family:var(--font-h);font-size:22px;margin-bottom:20px;color:var(--text);}
+.am-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--sep);background:transparent;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;font-size:17px;transition:all 0.2s;}
+.am-close:hover{background:#fee2e2;border-color:#fca5a5;color:#ef4444;}
+.am-form{display:flex;flex-direction:column;gap:13px;}
+.am-label{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:4px;display:block;}
+.am-input,.am-select{width:100%;height:42px;border-radius:10px;border:1.5px solid var(--sep);background:var(--bg);color:var(--text);padding:0 13px;font-size:14px;font-family:var(--font-b);outline:none;transition:border-color 0.2s;}
+.am-input:focus,.am-select:focus{border-color:var(--gold);}
+.am-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.am-submit{height:44px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;font-family:var(--font-b);margin-top:4px;transition:all 0.22s;}
+.am-submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,158,11,0.38);}
+
+/* ── TOAST ── */
+#adminToast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:#0f172a;color:#fff;padding:11px 22px;border-radius:40px;font-size:13.5px;font-weight:500;z-index:99999;opacity:0;transition:all 0.3s;pointer-events:none;font-family:var(--font-b);}
+#adminToast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#adminToast.ok{background:linear-gradient(135deg,#059669,#047857);}
+#adminToast.err{background:linear-gradient(135deg,#dc2626,#b91c1c);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){.stats-row{grid-template-columns:repeat(2,1fr);}.sidebar{transform:translateX(-100%);}.sidebar.sb-open{transform:translateX(0);}.main{margin-left:0;}}
+@media(max-width:600px){.stats-row{grid-template-columns:1fr;}.content{padding:16px;}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN WALL -->
+<div id="loginWall">
+  <div class="lw-box">
+    <div class="lw-logo">
+      <div class="lw-logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg>
+      </div>
+      <span style="font-family:'DM Sans',sans-serif;font-size:20px;font-weight:700;color:#fff;">DZ<em style="color:#f59e0b;font-style:italic;font-family:'Cormorant Garamond',serif;"> Tour</em></span>
+    </div>
+    <h2 class="lw-title">Espace Administrateur</h2>
+    <p class="lw-sub">Accès réservé aux administrateurs</p>
+    <input class="lw-input" type="text" id="lwUser" placeholder="Identifiant admin" autocomplete="off"/>
+    <input class="lw-input" type="password" id="lwPass" placeholder="Mot de passe"/>
+    <button class="lw-btn" onclick="tryLogin()">Accéder au Dashboard</button>
+    <p class="lw-err" id="lwErr"></p>
+    <p class="lw-hint">💡 Identifiant : <strong style="color:rgba(255,255,255,0.5)">admin</strong> &nbsp;|&nbsp; Mot de passe : <strong style="color:rgba(255,255,255,0.5)">dztour2026</strong></p>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg>
+    </div>
+    <span class="sb-logo-text">DZ<em> Tour</em></span>
+    <span class="sb-badge">ADMIN</span>
+  </div>
+  <nav class="sb-nav">
+    <span class="sb-section-label">Général</span>
+    <button class="sb-item active" onclick="showPanel('dashboard',this)">
+      <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </button>
+
+    <span class="sb-section-label">Contenu</span>
+    <button class="sb-item" onclick="showPanel('destinations',this)">
+      <i class="fa-solid fa-map-location-dot"></i> Destinations
+      <span class="sb-count" id="cnt-dest">0</span>
+    </button>
+    <button class="sb-item" onclick="showPanel('hotels',this)">
+      <i class="fa-solid fa-hotel"></i> Hôtels
+      <span class="sb-count" id="cnt-hotel">0</span>
+    </button>
+    <button class="sb-item" onclick="showPanel('offers',this)">
+      <i class="fa-solid fa-tag"></i> Offres
+      <span class="sb-count" id="cnt-offer">0</span>
+    </button>
+
+    <span class="sb-section-label">Gestion</span>
+    <button class="sb-item" onclick="showPanel('users',this)">
+      <i class="fa-solid fa-users"></i> Utilisateurs
+      <span class="sb-count" id="cnt-user">0</span>
+    </button>
+    <button class="sb-item" onclick="showPanel('messages',this)">
+      <i class="fa-solid fa-envelope"></i> Messages
+      <span class="sb-count" id="cnt-msg">0</span>
+    </button>
+
+    <span class="sb-section-label">Système</span>
+    <button class="sb-item" onclick="window.open('index.html','_blank')">
+      <i class="fa-solid fa-arrow-up-right-from-square"></i> Voir le site
+    </button>
+  </nav>
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-avatar">A</div>
+      <div><div class="sb-user-name">Admin</div><div class="sb-user-role">Super Admin</div></div>
+      <button class="sb-logout" onclick="adminLogout()" title="Déconnexion"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main" id="mainArea" style="display:none">
+  <div class="topbar">
+    <div>
+      <span class="topbar-title" id="topbarTitle">Dashboard <span>Vue d'ensemble</span></span>
+    </div>
+    <div class="topbar-actions">
+      <button class="tb-theme" id="tbTheme" title="Thème">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ PANEL: DASHBOARD ══ -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon si-gold"><i class="fa-solid fa-map-location-dot"></i></div>
+          <div class="stat-info"><div class="num" id="s-dest">0</div><div class="lbl">Destinations</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-blue"><i class="fa-solid fa-hotel"></i></div>
+          <div class="stat-info"><div class="num" id="s-hotel">0</div><div class="lbl">Hôtels</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-green"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-info"><div class="num" id="s-user">0</div><div class="lbl">Utilisateurs</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-red"><i class="fa-solid fa-envelope"></i></div>
+          <div class="stat-info"><div class="num" id="s-msg">0</div><div class="lbl">Messages</div></div>
+        </div>
+      </div>
+      <div class="card-box">
+        <div class="card-box-head"><span class="card-box-title">Dernières destinations ajoutées</span></div>
+        <table><thead><tr><th>Image</th><th>Nom</th><th>Ville</th><th>Actions</th></tr></thead>
+        <tbody id="dash-dest-list"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: DESTINATIONS ══ -->
+    <div class="panel" id="panel-destinations">
+      <div class="card-box">
+        <div class="card-box-head">
+          <span class="card-box-title">Toutes les destinations</span>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <div class="search-bar"><i class="fa-solid fa-magnifying-glass" style="color:var(--text-2);font-size:13px;"></i><input type="text" placeholder="Rechercher..." oninput="filterTable('dest-list',this.value)"/></div>
+            <button class="btn-add" onclick="openModal('dest')"><i class="fa-solid fa-plus"></i> Ajouter</button>
+          </div>
+        </div>
+        <table><thead><tr><th>Image</th><th>Nom</th><th>Ville</th><th>Actions</th></tr></thead>
+        <tbody id="dest-list"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: HOTELS ══ -->
+    <div class="panel" id="panel-hotels">
+      <div class="card-box">
+        <div class="card-box-head">
+          <span class="card-box-title">Gestion des hôtels</span>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <div class="search-bar"><i class="fa-solid fa-magnifying-glass" style="color:var(--text-2);font-size:13px;"></i><input type="text" placeholder="Rechercher..." oninput="filterTable('hotel-list',this.value)"/></div>
+            <button class="btn-add" onclick="openModal('hotel')"><i class="fa-solid fa-plus"></i> Ajouter</button>
+          </div>
+        </div>
+<table><thead><tr><th>Image</th><th>Nom</th><th>Ville</th><th>Étoiles</th><th>Prix/nuit</th><th>Actions</th></tr></thead>        <tbody id="hotel-list"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: OFFERS ══ -->
+    <div class="panel" id="panel-offers">
+      <div class="card-box">
+        <div class="card-box-head">
+          <span class="card-box-title">Gestion des offres</span>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <div class="search-bar"><i class="fa-solid fa-magnifying-glass" style="color:var(--text-2);font-size:13px;"></i><input type="text" placeholder="Rechercher..." oninput="filterTable('offer-list',this.value)"/></div>
+            <button class="btn-add" onclick="openModal('offer')"><i class="fa-solid fa-plus"></i> Ajouter</button>
+          </div>
+        </div>
+        <table><thead><tr><th>Titre</th><th>Destination</th><th>Prix</th><th>Réduction</th><th>Actions</th></tr></thead>
+        <tbody id="offer-list"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: USERS ══ -->
+    <div class="panel" id="panel-users">
+      <div class="card-box">
+        <div class="card-box-head">
+          <span class="card-box-title">Utilisateurs inscrits</span>
+          <div class="search-bar"><i class="fa-solid fa-magnifying-glass" style="color:var(--text-2);font-size:13px;"></i><input type="text" placeholder="Rechercher..." oninput="filterTable('user-list',this.value)"/></div>
+        </div>
+        <table><thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Actions</th></tr></thead>
+        <tbody id="user-list"></tbody></table>
+      </div>
+    </div>
+
+    <!-- ══ PANEL: MESSAGES ══ -->
+    <div class="panel" id="panel-messages">
+      <div class="card-box">
+        <div class="card-box-head"><span class="card-box-title">Messages reçus</span></div>
+        <table><thead><tr><th>Expéditeur</th><th>Email</th><th>Message</th><th>Actions</th></tr></thead>
+        <tbody id="msg-list"></tbody></table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- MODAL ADD/EDIT -->
+<div id="adminModal">
+  <div class="am-box">
+    <button class="am-close" onclick="closeModal()">✕</button>
+    <div class="am-title" id="amTitle">Ajouter</div>
+    <div class="am-form" id="amForm"></div>
+  </div>
+</div>
+
+<div id="adminToast"></div>
+
+
+ <script>
+// ══ إصلاح localStorage قديم ══
+(function(){
+  const h = localStorage.getItem('admin_hotels');
+  if(!h || h === '[]' || h === 'null') localStorage.removeItem('admin_hotels');
+})();
+
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'dztour2026';
+
+const DEFAULT_DESTS = [
+  {id:1,name:"Église Saint-Augustin",city:"Annaba",img:"images/Alaa.jpg"},
+  {id:2,name:"Plage Les Andalouses",city:"Oran",img:"images/Plage Les Andalouses Oran.jpg"},
+  {id:3,name:"Pont Sidi M'Cid",city:"Constantine",img:"images/Pont Sidi M'Cid.jpg"},
+  {id:4,name:"La Casbah",city:"Alger",img:"images/Casbah.jpg"},
+  {id:5,name:"Port de Skikda",city:"Skikda",img:"images/Port de Skikda.jpg"},
+  {id:6,name:"Grottes Merveilleuses",city:"Jijel",img:"images/Grottes Merveilleuses.jpg"},
+  {id:7,name:"Fort Santa Cruz",city:"Oran",img:"images/Santa Cruz.jpg"},
+  {id:8,name:"Forêt de Tizeghben",city:"Skikda",img:"images/Tizeghben Forest Skikda.jpg"},
+  {id:9,name:"Aïn El Fouara",city:"Sétif",img:"images/Ain El Fouara stif.jpg"},
+  {id:10,name:"Plage Oued Bibi",city:"Skikda",img:"images/Oued bibi.jpg"},
+  {id:11,name:"Plage El Aouana",city:"Jijel",img:"images/Plage El Aouana.jpg"},
+  {id:12,name:"Djamaa El Djazaïr",city:"Alger",img:"images/Djamaa El Djazaïr.jpg"},
+  {id:13,name:"Palais El Mechouar",city:"Tlemcen",img:"images/Palais El Mechouar.jpg"},
+  {id:14,name:"Cap de Garde",city:"Annaba",img:"images/Cap de Garde Annaba.jpg"},
+  {id:15,name:"Hammam N'Bail",city:"Guelma",img:"images/Hammam N'Bail.jpg"},
+  {id:16,name:"Musée des Beaux-Arts",city:"Alger",img:"images/Musée National des Beaux-Arts.jpg"},
+  {id:17,name:"Mausolée Royal de Maurétanie",city:"Tipaza",img:"images/Mausolée Royal de Maurétanie Tipaza.jpg"},
+  {id:18,name:"Lac Tonga",city:"El Tarf",img:"images/Lac Tonga.jpg"},
+  {id:19,name:"Ruines de Cherchell",city:"Tipaza",img:"images/Ruines de Cherchell.jpg"},
+  {id:20,name:"Parc National d'El Kala",city:"El Tarf",img:"images/Parc National d'El Kala.jpg"},
+  {id:21,name:"Maqam Echahid",city:"Alger",img:"images/Maqam_alger.jpg"},
+  {id:22,name:"Oued Cheliff",city:"Mostaganem",img:"images/Oued Cheliff.jpg"},
+  {id:23,name:"Musée du Bardo",city:"Alger",img:"images/Musée du Bardo.jpg"},
+  {id:24,name:"Parc de Theniet El Had",city:"Tissemsilt",img:"images/Parc National de Theniet El Had.jpg"},
+  {id:25,name:"Port de Dellys",city:"Boumerdès",img:"images/Port de Dellys.jpg"},
+  {id:26,name:"Montagnes de Keddara",city:"Boumerdès",img:"images/Montagnes de Keddara.jpg"},
+  {id:27,name:"Parc National Chelia",city:"Khenchela",img:"images/Parc National Chelia.jpg"},
+  {id:28,name:"Aït Bouaddou",city:"Tizi Ouzou",img:"images/Aït Bouaddou.jpg"},
+  {id:29,name:"Tikjda",city:"Bouira",img:"images/Tikjda.jpg"},
+  {id:30,name:"Parc National du Djurdjura",city:"Bouira",img:"images/Parc National du Djurdjura.jpg"},
+  {id:31,name:"Oasis de Biskra",city:"Biskra",img:"images/Oasis de Biskra.jpg"},
+  {id:32,name:"Barrage de Keddara",city:"Boumerdès",img:"images/Barrage de Keddara.jpg"},
+  {id:33,name:"Plage Corso",city:"Boumerdès",img:"images/Plage Corso.jpg"},
+  {id:34,name:"Hammam Essalihine",city:"Khenchela",img:"images/Hammam Essalihine.jpg"},
+  {id:35,name:"Théâtre Romain de Guelma",city:"Guelma",img:"images/HammamDebagh.jpg"},
+  {id:36,name:"Mosquée Atik Ibn Khaldoun",city:"Guelma",img:"images/Mosquée Atik Ibn Khaldoun.jpg"},
+  {id:37,name:"Djennat El Aarif",city:"Mostaganem",img:"images/Djennat El Aarif.jpg"},
+  {id:38,name:"Dar El Kaïd",city:"Mostaganem",img:"images/Dar El Kaïd.jpg"},
+  {id:39,name:"Cap Carbon",city:"Béjaïa",img:"images/Cap Carbon.jpg"},
+  {id:40,name:"Forêt de Yakouren",city:"Tizi Ouzou",img:"images/Forêt de Yakouren.jpg"},
+  {id:41,name:"Cascades de Kefrida",city:"Béjaïa",img:"images/Cascades de Kefrida.jpg"},
+  {id:42,name:"Haizer",city:"Bouira",img:"images/Haizer.jpg"},
+  {id:43,name:"Grottes de Beni Add",city:"Tlemcen",img:"images/Grottes de Beni Add.jpg"},
+  {id:44,name:"Tigzirt",city:"Tizi Ouzou",img:"images/Tigzirt.jpg"},
+  {id:45,name:"Palais Ahmed Bey",city:"Constantine",img:"images/Palais Ahmed Bey.jpg"},
+  {id:46,name:"Cascades d'El Ourit",city:"Tlemcen",img:"images/Cascades d'El Ourit.jpg"},
+  {id:47,name:"Plage Chenoua",city:"Tipaza",img:"images/Plage Chenoua.jpg"},
+  {id:48,name:"Mosquée Emir Abdelkader",city:"Constantine",img:"images/Mosquée Emir Abdelkader.jpg"},
+  {id:49,name:"Plage Aïn Achir",city:"Annaba",img:"images/Plage Aïn Achir.jpg"},
+  {id:50,name:"Musée de Tipaza",city:"Tipaza",img:"images/Musée de Tipaza.jpg"},
+  {id:51,name:"Plage Messida",city:"El Tarf",img:"images/Plage Messida.jpg"},
+  {id:52,name:"Parc National de Taza",city:"Jijel",img:"images/Parc National de Taza.jpg"},
+  {id:53,name:"Jardin d'Essai",city:"Alger",img:"images/Jardin d'Essai.jpg"},
+  {id:54,name:"Ksar Lalla Fatma",city:"El Tarf",img:"images/Ksar Lalla Fatma.jpg"},
+  {id:55,name:"Collo",city:"Skikda",img:"images/Collo.jpg"},
+  {id:56,name:"Notre-Dame d'Afrique",city:"Alger",img:"images/Notre-Dame d'Afrique.jpg"},
+  {id:57,name:"Lambaesis",city:"Batna",img:"images/Lambaesis.jpg"},
+  {id:58,name:"Parc National de Belezma",city:"Batna",img:"images/Parc National de Belezma.jpg"},
+  {id:59,name:"Timgad",city:"Batna",img:"images/Timgad.jpg"},
+  {id:60,name:"La Gazelle d'Or – El Oued",city:"El Oued",img:"images/La Gazelle d'Or – El Oued.jpg"},
+  {id:61,name:"Plage Madrid",city:"Aïn Témouchent",img:"images/Plage Madrid.jpg"},
+  {id:62,name:"Timimoun",city:"Adrar",img:"images/Timimoun.jpg"},
+{id:63,name:"Lac Ayata",city:"El Oued",img:"images/Lac Ayata.jpg"},
+{id:64,name:"Île de Rachgoun",city:"Aïn Témouchent",img:"images/Île de Rachgoun.jpg"},
+{id:65,name:"Les Dunes",city:"Adrar",img:"images/Les dunes.jpg"},
+{id:66,name:"Camp Palm",city:"El Oued",img:"images/Camp Palm.jpg"},
+{id:67,name:"Oasis d'Adrar",city:"Adrar",img:"images/Oasis d'Adrar.jpg"},
+];
+
+const DEFAULT_HOTELS = [
+  {name:"Sheraton Annaba Hotel",city:"Annaba",stars:5,price:"11000",img:"images/Sheraton Annaba Hotel.jpg"},
+  {name:"Hôtel Royal Tulip Skikda",city:"Skikda",stars:5,price:"8000",img:"images/Hôtel Royal Tulip Skikda.jpg"},
+  {name:"Hôtel El Aurassi",city:"Alger",stars:5,price:"10000",img:"images/Hôtel El Aurassi.jpg"},
+  {name:"Hôtel Royal Oran",city:"Oran",stars:5,price:"8500",img:"images/Hôtel Royal Oran.jpg"},
+  {name:"Hôtel Ben Aouda & Spa",city:"Tipaza",stars:4,price:"8500",img:"images/Hôtel Ben Aouda & Spa.jpg"},
+  {name:"Chenoua Hôtel",city:"Tipaza",stars:3,price:"8000",img:"images/Chenoua Hôtel.jpg"},
+  {name:"Renaissance",city:"Tlemcen",stars:5,price:"22200",img:"images/Renaissance.jpg"},
+  {name:"Marriott",city:"Constantine",stars:5,price:"24000",img:"images/Marriott.jpg"},
+  {name:"Sofitel Algiers Hamma Garden",city:"Alger",stars:5,price:"26500",img:"images/Sofitel Algiers Hamma Garden.jpg"},
+  {name:"Mraguen Hotel",city:"Adrar",stars:4,price:"8000",img:"images/Mraguen Hotel.jpg"},
+  {name:"Hôtel Messaoudi",city:"Batna",stars:4,price:"13000",img:"images/Hôtel Messaoudi.jpg"},
+  {name:"AB Hôtel",city:"Bouira",stars:4,price:"12000",img:"images/AB Hôtel.jpg"},
+  {name:"Hotel Touat Adrar",city:"Adrar",stars:4,price:"8000",img:"images/Hotel Touat Adrar.jpg"},
+  {name:"Hôtel El Arz Tala Guilef",city:"Bouira",stars:4,price:"20000",img:"images/Hôtel El Arz Tala Guilef.jpg"},
+  {name:"Hotel Ziban",city:"Biskra",stars:4,price:"9000",img:"images/Hotel Ziban.jpg"},
+  {name:"Hotel Mermoura",city:"Guelma",stars:3,price:"7000",img:"images/Hotel Mermoura.jpg"},
+  {name:"Hôtel Mellasse",city:"Tissemsilt",stars:3,price:"7500",img:"images/Hôtel Mellasse.jpg"},
+  {name:"Hôtel Eden Stop",city:"Aïn Témouchent",stars:3,price:"7000",img:"images/Hôtel Eden Stop.jpg"},
+  {name:"Park Mall",city:"Sétif",stars:4,price:"11000",img:"images/Park Mall.jpg"},
+  {name:"Hôtel Grand Bassin Tlemcen",city:"Tlemcen",stars:4,price:"6500",img:"images/Hôtel Grand Bassin Tlemcen.jpg"},
+  {name:"Hôtel Aures",city:"Khenchela",stars:4,price:"5000",img:"images/Hôtel Aures.jpg"},
+  {name:"HÔTEL BAYAZID",city:"Sétif",stars:4,price:"10000",img:"images/HÔTEL BAYAZID.jpg"},
+  {name:"Hôtel Ibiris",city:"Oran",stars:4,price:"7000",img:"images/Hôtel Ibiris.jpg"},
+  {name:"HOTEL YOUCEF",city:"Khenchela",stars:3,price:"6000",img:"images/HOTEL YOUCEF.jpg"},
+  {name:"Hotel de la Plage d'or",city:"Jijel",stars:4,price:"4000",img:"images/Hotel de la Plage d'or.jpg"},
+  {name:"Hôtel Vescera sud",city:"Biskra",stars:4,price:"11200",img:"images/Hôtel Vescera sud.jpg"},
+  {name:"Marriott",city:"Constantine",stars:5,price:"24000",img:"images/Marriott.jpg"},
+  {name:"Hôtel Dar El Aaz",city:"Jijel",stars:4,price:"9500",img:"images/Hôtel Dar El Aaz.jpg"},
+  {name:"Hotel El Khayem",city:"Constantine",stars:4,price:"6200",img:"images/Hotel El Khayem.jpg"},
+  {name:"La Gazelle d'Or",city:"Oued Souf",stars:4,price:"12500",img:"images/La Gazelle d'Or.jpg"},
+  {name:"Boumerdes Plaza Hotel & Spa",city:"Boumerdes",stars:4,price:"10000",img:"images/Boumerdes Plaza Hotel & Spa.jpg"},
+  {name:"Hotel Amraoua",city:"Tizi Ouzou",stars:3,price:"7800",img:"images/Hotel Amraoua.jpg"},
+  {name:"Grand Hôtel du Souf",city:"Oued Souf",stars:3,price:"9000",img:"images/Grand Hôtel du Souf.jpg"},
+  {name:"Hotel Lalla Khedidja",city:"Tizi Ouzou",stars:3,price:"8000",img:"images/Hotel Lalla Khedidja.jpg"},
+  {name:"Hôtel Rym El Djamil",city:"Annaba",stars:3,price:"5000",img:"images/Hôtel Rym El Djamil.jpg"},
+];
+
+
+function getData(key, def){
+  try{ const v=localStorage.getItem(key); if(!v||v==='null')return def; return JSON.parse(v)||def; }
+  catch{ return def; }
+}
+function setData(key,val){ localStorage.setItem(key,JSON.stringify(val)); }
+
+function getDests(){
+  const saved = getData('admin_dests', []);
+  if(!Array.isArray(saved)||!saved.length) return [...DEFAULT_DESTS];
+  const merged = [...saved];
+  DEFAULT_DESTS.forEach(d=>{ if(!merged.some(x=>String(x.id)===String(d.id))) merged.push(d); });
+  return merged;
+}
+
+function getHotels(){
+  const saved = getData('admin_hotels', []);
+
+  if(!Array.isArray(saved) || !saved.length) {
+    return [...DEFAULT_HOTELS];
+  }
+
+  const merged = [...saved];
+
+  DEFAULT_HOTELS.forEach(hotel => {
+    const exists = merged.some(x =>
+      String(x.name).trim().toLowerCase() === String(hotel.name).trim().toLowerCase() &&
+      String(x.city).trim().toLowerCase() === String(hotel.city).trim().toLowerCase()
+    );
+
+    if(!exists) {
+      merged.push(hotel);
+    }
+  });
+
+  return merged;
+}
+
+function getOffers(){ return getData('admin_offers',[]); }
+function getUsers(){  return getData('dztour_users',[]); }
+function getMsgs(){   return getData('dztour_msgs',[]); }
+
+// ══ AUTH ══
+function tryLogin(){
+  const u=document.getElementById('lwUser').value.trim();
+  const p=document.getElementById('lwPass').value;
+  if(u===ADMIN_USER && p===ADMIN_PASS){
+    sessionStorage.setItem('admin_auth','1');
+    document.getElementById('loginWall').style.display='none';
+    document.getElementById('mainArea').style.display='flex';
+    initAdmin();
+  } else {
+    document.getElementById('lwErr').textContent='❌ Identifiant ou mot de passe incorrect';
+  }
+}
+document.getElementById('lwPass').addEventListener('keydown',e=>{ if(e.key==='Enter') tryLogin(); });
+document.getElementById('lwUser').addEventListener('keydown',e=>{ if(e.key==='Enter') tryLogin(); });
+
+function adminLogout(){ sessionStorage.removeItem('admin_auth'); location.reload(); }
+
+if(sessionStorage.getItem('admin_auth')==='1'){
+  document.getElementById('loginWall').style.display='none';
+  document.getElementById('mainArea').style.display='flex';
+  window.addEventListener('DOMContentLoaded', initAdmin);
+}
+
+// ══ DARK MODE ══
+document.getElementById('tbTheme').addEventListener('click',()=>{
+  const d=document.body.classList.toggle('dark');
+  localStorage.setItem('dztour-theme',d?'dark':'light');
+  document.getElementById('themeIcon').className=d?'fa-solid fa-sun':'fa-solid fa-moon';
+});
+if(localStorage.getItem('dztour-theme')==='dark'){
+  document.body.classList.add('dark');
+  document.getElementById('themeIcon').className='fa-solid fa-sun';
+}
+
+// ══ PANELS ══
+const panelTitles={
+  dashboard:'Dashboard <span>Vue d\'ensemble</span>',
+  destinations:'Destinations <span>Gestion des lieux</span>',
+  hotels:'Hôtels <span>Gestion des hôtels</span>',
+  offers:'Offres <span>Gestion des offres</span>',
+  users:'Utilisateurs <span>Comptes inscrits</span>',
+  messages:'Messages <span>Contact reçus</span>',
+};
+function showPanel(name,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  document.getElementById('topbarTitle').innerHTML=panelTitles[name]||name;
+  renderPanel(name);
+}
+function renderPanel(name){
+  if(name==='dashboard') renderDashboard();
+  else if(name==='destinations') renderDests();
+  else if(name==='hotels') renderHotels();
+  else if(name==='offers') renderOffers();
+  else if(name==='users') renderUsers();
+  else if(name==='messages') renderMsgs();
+}
+
+function initAdmin(){
+  updateCounts();
+  renderDashboard();
+}
+
+function updateCounts(){
+  const d=getDests(),h=getHotels(),o=getOffers(),u=getUsers(),m=getMsgs();
+  document.getElementById('cnt-dest').textContent=d.length;
+  document.getElementById('cnt-hotel').textContent=h.length;
+  document.getElementById('cnt-offer').textContent=o.length;
+  document.getElementById('cnt-user').textContent=u.length;
+  document.getElementById('cnt-msg').textContent=m.length;
+  document.getElementById('s-dest').textContent=d.length;
+  document.getElementById('s-hotel').textContent=h.length;
+  document.getElementById('s-user').textContent=u.length;
+  document.getElementById('s-msg').textContent=m.length;
+}
+
+// ── Dashboard ──
+function renderDashboard(){
+  updateCounts();
+  const tbody=document.getElementById('dash-dest-list');
+  tbody.innerHTML=getDests().slice(0,5).map(d=>`
+    <tr>
+      <td><img class="td-img" src="${d.img}" onerror="this.src=''" alt=""/></td>
+      <td class="td-name">${d.name}</td>
+      <td><span class="badge badge-gold">${d.city}</span></td>
+      <td><div class="td-actions">
+        <button class="act-btn act-edit" onclick="editDest(${d.id})"><i class="fa-solid fa-pen"></i></button>
+        <button class="act-btn act-del" onclick="deleteDest(${d.id})"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('');
+}
+
+// ── Destinations ──
+function renderDests(){
+  document.getElementById('dest-list').innerHTML=getDests().map(d=>`
+    <tr data-search="${(d.name+d.city).toLowerCase()}">
+      <td><img class="td-img" src="${d.img}" onerror="this.style.display='none'" alt=""/></td>
+      <td class="td-name">${d.name}</td>
+      <td><span class="badge badge-gold">${d.city}</span></td>
+      <td><div class="td-actions">
+        <button class="act-btn act-edit" onclick="editDest(${d.id})"><i class="fa-solid fa-pen"></i></button>
+        <button class="act-btn act-del" onclick="deleteDest(${d.id})"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('');
+}
+function deleteDest(id){
+  if(!confirm('Supprimer cette destination ?')) return;
+  const d=getDests().filter(x=>x.id!==id);
+  setData('admin_dests',d); renderDests(); updateCounts(); toast('Destination supprimée','ok');
+}
+function editDest(id){ const d=getDests().find(x=>x.id===id); if(d) openModal('dest',d); }
+
+// ── Hotels ──
+function renderHotels(){
+  const h=getHotels();
+  document.getElementById('hotel-list').innerHTML=h.length ? h.map((x,i)=>`
+    <tr data-search="${(x.name+x.city).toLowerCase()}">
+      <td><img class="td-img" src="${x.img||''}" onerror="this.style.display='none'" alt=""/></td>
+      <td class="td-name">${x.name}</td>
+      <td><span class="badge badge-gold">${x.city}</span></td>
+      <td>${'⭐'.repeat(Math.min(x.stars||3,5))}</td>
+      <td><span class="badge badge-blue">${x.price||'—'} DA</span></td>
+      <td><div class="td-actions">
+        <button class="act-btn act-edit" onclick="editHotel(${i})"><i class="fa-solid fa-pen"></i></button>
+        <button class="act-btn act-del" onclick="deleteHotel(${i})"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('')
+  : '<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text-2)">Aucun hôtel</td></tr>';
+}
+function deleteHotel(i){
+  const h=getHotels(); h.splice(i,1); setData('admin_hotels',h);
+  renderHotels(); updateCounts(); toast('Hôtel supprimé','ok');
+}
+function editHotel(i){ openModal('hotel',getHotels()[i],i); }
+
+// ── Offers ──
+function renderOffers(){
+  const o=getOffers();
+  document.getElementById('offer-list').innerHTML=o.length ? o.map((x,i)=>`
+    <tr data-search="${(x.title+x.dest).toLowerCase()}">
+      <td class="td-name">${x.title}</td>
+      <td>${x.dest}</td>
+      <td><span class="badge badge-blue">${x.price||'—'} DA</span></td>
+      <td><span class="badge badge-green">-${x.discount||0}%</span></td>
+      <td><div class="td-actions">
+        <button class="act-btn act-edit" onclick="editOffer(${i})"><i class="fa-solid fa-pen"></i></button>
+        <button class="act-btn act-del" onclick="deleteOffer(${i})"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('')
+  : '<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-2)">Aucune offre</td></tr>';
+}
+function deleteOffer(i){ const o=getOffers(); o.splice(i,1); setData('admin_offers',o); renderOffers(); updateCounts(); toast('Offre supprimée','ok'); }
+function editOffer(i){ openModal('offer',getOffers()[i],i); }
+
+// ── Users ──
+function renderUsers(){
+  const u=getUsers();
+  document.getElementById('user-list').innerHTML=u.length ? u.map((x,i)=>`
+    <tr data-search="${(x.name+x.email).toLowerCase()}">
+      <td class="td-name">${x.name}</td>
+      <td>${x.email}</td>
+      <td><span class="badge ${x.role==='admin'?'badge-red':'badge-blue'}">${x.role||'user'}</span></td>
+      <td><div class="td-actions">
+        <button class="act-btn act-del" onclick="deleteUser(${i})"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('')
+  : '<tr><td colspan="4" style="text-align:center;padding:30px;color:var(--text-2)">Aucun utilisateur</td></tr>';
+}
+function deleteUser(i){ if(!confirm('Supprimer cet utilisateur ?')) return; const u=getUsers(); u.splice(i,1); setData('dztour_users',u); renderUsers(); updateCounts(); toast('Utilisateur supprimé','ok'); }
+
+// ── Messages ──
+function renderMsgs(){
+  const m=getMsgs();
+  document.getElementById('msg-list').innerHTML=m.length ? m.map((x,i)=>`
+    <tr>
+      <td class="td-name">${x.name||'—'}</td>
+      <td>${x.email||'—'}</td>
+      <td style="max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${x.msg||'—'}</td>
+      <td><div class="td-actions">
+        <button class="act-btn act-del" onclick="deleteMsg(${i})"><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('')
+  : '<tr><td colspan="4" style="text-align:center;padding:30px;color:var(--text-2)">Aucun message</td></tr>';
+}
+function deleteMsg(i){ const m=getMsgs(); m.splice(i,1); setData('dztour_msgs',m); renderMsgs(); updateCounts(); toast('Message supprimé','ok'); }
+
+// ══ MODAL ══
+let _modalType='', _editIndex=null;
+
+function openModal(type, data={}, idx=null){
+  _modalType=type; _editIndex=idx;
+  const modal=document.getElementById('adminModal');
+  const title=document.getElementById('amTitle');
+  const form=document.getElementById('amForm');
+
+  if(type==='dest'){
+    title.textContent=data.id?'Modifier la destination':'Nouvelle destination';
+    form.innerHTML=`
+      <div><label class="am-label">Nom</label><input class="am-input" id="f-name" value="${data.name||''}"/></div>
+      <div><label class="am-label">Ville</label><input class="am-input" id="f-city" value="${data.city||''}"/></div>
+      <div><label class="am-label">Chemin image</label><input class="am-input" id="f-img" value="${data.img||''}"/></div>
+      <button class="am-submit" onclick="saveDest(${data.id||'null'})">💾 Enregistrer</button>`;
+  }
+  else if(type==='hotel'){
+    title.textContent=idx!==null?'Modifier l\'hôtel':'Nouvel hôtel';
+    form.innerHTML=`
+      <div><label class="am-label">Nom de l'hôtel</label><input class="am-input" id="f-name" value="${data.name||''}"/></div>
+      <div class="am-row">
+        <div><label class="am-label">Ville</label><input class="am-input" id="f-city" value="${data.city||''}"/></div>
+        <div><label class="am-label">Étoiles</label>
+          <select class="am-select" id="f-stars">
+            ${[1,2,3,4,5].map(n=>`<option value="${n}" ${(data.stars||3)==n?'selected':''}>${n} ⭐</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div><label class="am-label">Prix/nuit (DA)</label><input class="am-input" id="f-price" type="number" value="${data.price||''}"/></div>
+      <div><label class="am-label">Chemin image</label><input class="am-input" id="f-img" value="${data.img||''}"/></div>
+      <button class="am-submit" onclick="saveHotel()">💾 Enregistrer</button>`;
+  }
+  else if(type==='offer'){
+    title.textContent=idx!==null?'Modifier l\'offre':'Nouvelle offre';
+    form.innerHTML=`
+      <div><label class="am-label">Titre</label><input class="am-input" id="f-title" value="${data.title||''}"/></div>
+      <div><label class="am-label">Destination</label><input class="am-input" id="f-dest" value="${data.dest||''}"/></div>
+      <div class="am-row">
+        <div><label class="am-label">Prix (DA)</label><input class="am-input" id="f-price" type="number" value="${data.price||''}"/></div>
+        <div><label class="am-label">Réduction (%)</label><input class="am-input" id="f-discount" type="number" value="${data.discount||''}"/></div>
+      </div>
+      <button class="am-submit" onclick="saveOffer()">💾 Enregistrer</button>`;
+  }
+  modal.classList.add('open');
+}
+
+function closeModal(){ document.getElementById('adminModal').classList.remove('open'); }
+document.getElementById('adminModal').addEventListener('click',e=>{ if(e.target===document.getElementById('adminModal')) closeModal(); });
+
+function saveDest(id){
+  const name=document.getElementById('f-name').value.trim();
+  const city=document.getElementById('f-city').value.trim();
+  const img=document.getElementById('f-img').value.trim();
+  if(!name||!city){ toast('Remplissez tous les champs','err'); return; }
+  let d=getDests();
+  if(id){ const idx=d.findIndex(x=>x.id===id); if(idx>=0) d[idx]={...d[idx],name,city,img}; }
+  else { d.push({id:Date.now(),name,city,img}); }
+  setData('admin_dests',d);
+  closeModal(); renderDests(); renderDashboard(); updateCounts();
+  toast(id?'Destination modifiée':'Destination ajoutée','ok');
+}
+
+function saveHotel(){
+  const name=document.getElementById('f-name').value.trim();
+  const city=document.getElementById('f-city').value.trim();
+  const stars=parseInt(document.getElementById('f-stars').value);
+  const price=document.getElementById('f-price').value.trim();
+  const img=document.getElementById('f-img').value.trim();
+  if(!name||!city){ toast('Remplissez tous les champs','err'); return; }
+  let h=getHotels();
+  const obj={name,city,stars,price,img};
+  if(_editIndex!==null) h[_editIndex]=obj; else h.push(obj);
+  setData('admin_hotels',h);
+  closeModal(); renderHotels(); updateCounts();
+  toast(_editIndex!==null?'Hôtel modifié':'Hôtel ajouté','ok');
+}
+
+function saveOffer(){
+  const title=document.getElementById('f-title').value.trim();
+  const dest=document.getElementById('f-dest').value.trim();
+  const price=document.getElementById('f-price').value.trim();
+  const discount=document.getElementById('f-discount').value.trim();
+  if(!title||!dest){ toast('Remplissez tous les champs','err'); return; }
+  let o=getOffers();
+  const obj={title,dest,price,discount};
+  if(_editIndex!==null) o[_editIndex]=obj; else o.push(obj);
+  setData('admin_offers',o);
+  closeModal(); renderOffers(); updateCounts();
+  toast(_editIndex!==null?'Offre modifiée':'Offre ajoutée','ok');
+}
+
+function filterTable(tbodyId,q){
+  document.getElementById(tbodyId)?.querySelectorAll('tr[data-search]')
+    .forEach(r=>{ r.style.display=r.dataset.search.includes(q.toLowerCase())?'':'none'; });
+}
+
+function toast(msg,type='ok'){
+  const t=document.getElementById('adminToast');
+  t.textContent=msg; t.className='show '+type;
+  clearTimeout(t._t); t._t=setTimeout(()=>{ t.className=''; },2800);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hôtels — DZ Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root {
+  --gold:#f59e0b;--gold-light:#fbbf24;--gold-dark:#d97706;
+  --bg:#f8f7f4;--surface:rgba(255,255,255,0.88);--surface-b:rgba(255,255,255,0.28);
+  --text:#0f172a;--text-2:#64748b;--border:rgba(255,255,255,0.45);
+  --sep:rgba(0,0,0,0.08);--dropdown-bg:#ffffff;--dropdown-b:rgba(0,0,0,0.05);
+  --pill:999px;--ease:cubic-bezier(.4,0,.2,1);--t:all 0.28s var(--ease);
+  --font-h:'Cormorant Garamond',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;
+}
+body.dark {
+  --bg:#0a0c14;--surface:rgba(15,20,38,0.90);--surface-b:rgba(255,255,255,0.07);
+  --text:#f1f5f9;--text-2:#94a3b8;--border:rgba(255,255,255,0.10);
+  --sep:rgba(255,255,255,0.09);--dropdown-bg:#131929;--dropdown-b:rgba(255,255,255,0.06);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;}
+
+/* NAVBAR */
+.site-header{position:fixed;top:16px;left:0;width:100%;z-index:1000;display:flex;flex-direction:column;align-items:center;}
+.header-wrapper{width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:var(--pill);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 24px rgba(0,0,0,0.08),inset 0 1px 0 var(--surface-b);border:1px solid var(--border);transition:var(--t);}
+.site-header.scrolled .header-wrapper{box-shadow:0 8px 36px rgba(0,0,0,0.14);padding:9px 18px;}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;transition:var(--t);flex-shrink:0;}
+.logo:hover{transform:scale(1.04);}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#1e3a5f,#0f2447);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,0.2);flex-shrink:0;}
+.logo-text{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.logo-text .dz{color:#1e3a8a;}
+body.dark .logo-text .dz{color:#60a5fa;}
+.logo-text .tour{color:var(--gold);font-style:italic;}
+.nav-menu{display:flex;align-items:center;gap:2px;}
+.nav-link{text-decoration:none;color:var(--text);font-size:14px;font-weight:500;padding:7px 13px;border-radius:var(--pill);position:relative;transition:var(--t);}
+.nav-link::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:0;height:3px;background:var(--gold);border-radius:2px;transition:width 0.25s var(--ease);}
+.nav-link:hover{color:var(--gold-dark);background:rgba(245,158,11,0.07);}
+.nav-link:hover::after,.nav-link.active::after{width:18px;}
+.nav-link.active{color:var(--gold-dark);font-weight:600;}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(245,158,11,0.3);background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.theme-toggle:hover{background:var(--gold);color:white;border-color:var(--gold);transform:rotate(22deg) scale(1.08);}
+.lang-wrapper{position:relative;}
+.lang-btn{display:flex;align-items:center;gap:6px;border:1.5px solid rgba(245,158,11,0.35);background:transparent;height:38px;padding:0 13px;border-radius:var(--pill);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;font-family:var(--font-b);transition:var(--t);}
+.lang-btn:hover{background:rgba(245,158,11,0.08);border-color:var(--gold);}
+.lang-btn .chevron{transition:transform 0.25s;}
+.lang-wrapper.open .chevron{transform:rotate(180deg);}
+.lang-dropdown{position:absolute;top:calc(100% + 10px);right:0;background:var(--dropdown-bg);border-radius:14px;padding:6px;box-shadow:0 16px 48px rgba(0,0,0,0.14);border:1px solid var(--dropdown-b);min-width:145px;display:none;flex-direction:column;gap:2px;animation:dropIn 0.2s ease;}
+.lang-wrapper.open .lang-dropdown{display:flex;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.lang-option{border:none;background:transparent;padding:8px 12px;border-radius:8px;font-size:13.5px;text-align:left;cursor:pointer;color:var(--text);font-family:var(--font-b);transition:var(--t);}
+.lang-option:hover,.lang-option.active{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+.icon-btn{width:38px;height:38px;border:1.5px solid rgba(245,158,11,0.3);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);position:relative;}
+.fav-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#ef4444;transform:scale(1.1);}
+.login-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;height:38px;padding:0 18px;border-radius:var(--pill);background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;font-size:13.5px;font-weight:600;box-shadow:0 4px 14px rgba(245,158,11,0.32);transition:var(--t);}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,158,11,0.42);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:23px;height:2px;background:var(--text);border-radius:2px;transition:var(--t);}
+.mobile-menu{display:none;flex-direction:column;width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(20px);border-radius:20px;margin-top:8px;padding:10px;border:1px solid var(--border);box-shadow:0 16px 48px rgba(0,0,0,0.12);}
+.mobile-menu.open{display:flex;}
+.mobile-link{text-decoration:none;color:var(--text);padding:11px 15px;border-radius:12px;font-size:15px;font-weight:500;transition:var(--t);}
+.mobile-link:hover,.mobile-link.active{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+@media(max-width:900px){.nav-menu{display:none;}.hamburger{display:flex;}}
+@media(max-width:600px){.login-btn span{display:none;}.login-btn{padding:0 13px;}}
+
+/* HERO */
+@keyframes heroZoom{from{transform:scale(1.06);}to{transform:scale(1.13);}}
+.page-header{position:relative;height:380px;margin-top:88px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.ph-bg{position:absolute;inset:0;background:url('images/Hôtel El Aurassi.jpg') center/cover no-repeat;animation:heroZoom 20s ease-in-out infinite alternate;}
+.ph-overlay{position:absolute;inset:0;background:linear-gradient(170deg,rgba(5,12,32,0.82) 0%,rgba(8,18,48,0.58) 45%,rgba(5,10,25,0.86) 100%);}
+.ph-content{position:relative;z-index:2;text-align:center;padding:0 24px;}
+.ph-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:12px;}
+.ph-title{font-family:var(--font-h);font-size:clamp(38px,6vw,68px);color:#fff;line-height:1.06;margin-bottom:12px;}
+.ph-title em{font-style:italic;font-weight:700;background:linear-gradient(120deg,var(--gold-light) 30%,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-sub{font-size:15px;color:rgba(255,255,255,0.70);}
+.ph-wave{position:absolute;bottom:-1px;left:0;right:0;z-index:3;line-height:0;}
+.ph-wave svg{display:block;width:100%;}
+
+/* FILTRES */
+.filter-bar{max-width:1300px;margin:36px auto 0;padding:0 32px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.filter-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--pill);border:1.5px solid var(--sep);background:var(--dropdown-bg);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-b);transition:var(--t);}
+.filter-btn:hover,.filter-btn.active{border-color:var(--gold);color:var(--gold-dark);background:rgba(245,158,11,0.07);}
+.filter-btn.active{background:rgba(245,158,11,0.12);}
+
+/* SECTION */
+.hotels-section{padding:32px 32px 80px;max-width:1300px;margin:0 auto;}
+.hotels-header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:10px;}
+.hotels-count{font-size:14px;color:var(--text-2);}
+.hotels-count strong{color:var(--text);}
+
+/* GRID */
+.hotels-grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+
+/* HOTEL CARD */
+.hcard{background:var(--dropdown-bg);border-radius:18px;overflow:hidden;border:1px solid var(--sep);transition:transform 0.32s var(--ease),box-shadow 0.32s var(--ease);cursor:pointer;display:flex;flex-direction:column;}
+.hcard:hover{transform:translateY(-7px);box-shadow:0 20px 48px rgba(0,0,0,0.13);}
+.hcard-img-wrap{position:relative;height:200px;overflow:hidden;flex-shrink:0;}
+.hcard-img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease);display:block;}
+.hcard:hover .hcard-img{transform:scale(1.07);}
+.hcard-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 35%,rgba(0,0,0,0.65) 100%);}
+.hcard-stars{position:absolute;top:12px;left:12px;display:flex;gap:2px;background:rgba(0,0,0,0.40);backdrop-filter:blur(8px);border-radius:var(--pill);padding:4px 9px;}
+.hcard-stars i{font-size:9px;color:#f59e0b;}
+.hcard-badge{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.22);border-radius:var(--pill);padding:3px 9px;color:white;font-size:10px;font-weight:600;}
+.hcard-price-badge{position:absolute;bottom:12px;right:12px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;border-radius:10px;padding:5px 10px;font-size:11px;font-weight:700;line-height:1.3;text-align:right;}
+.hcard-price-badge span{display:block;font-size:9px;font-weight:500;opacity:0.85;}
+.hcard-info{padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.hcard-name{font-family:var(--font-h);font-size:17px;font-weight:700;color:var(--text);line-height:1.2;}
+.hcard-city{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:4px;}
+.hcard-cta{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--sep);margin-top:auto;gap:8px;}
+.hcard-contact{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--gold-dark);text-decoration:none;transition:var(--t);}
+body.dark .hcard-contact{color:var(--gold-light);}
+.hcard-contact svg{transition:transform 0.22s;}
+.hcard-contact:hover svg{transform:translateX(3px);}
+.hcard-fav{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sep);background:transparent;color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);flex-shrink:0;}
+.hcard-fav:hover{background:#fee2e2;border-color:#fca5a5;color:#ef4444;}
+.hcard-fav.active{background:#fee2e2;border-color:#ef4444;color:#ef4444;}
+
+/* FOOTER */
+.site-footer{background:#080c1a;padding:70px 32px 0;}
+.footer-inner{max-width:1160px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:52px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.footer-logo .logo-icon{background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.22);}
+.footer-brand-txt{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.footer-brand-txt .dz{color:#fff;}
+.footer-brand-txt .tour{color:var(--gold);font-style:italic;font-family:var(--font-h);}
+.footer-desc{font-size:14px;color:rgba(255,255,255,0.38);line-height:1.85;margin-bottom:24px;max-width:240px;}
+.footer-socials{display:flex;gap:10px;}
+.ft-soc{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:var(--t);cursor:pointer;border:none;text-decoration:none;}
+.ft-soc i{font-size:15px;color:#fff;}
+.ft-soc-fb{background:#1877F2;}
+.ft-soc-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
+.ft-soc-tw{background:#1DA1F2;}
+.ft-soc:hover{transform:translateY(-3px) scale(1.1);box-shadow:0 6px 16px rgba(0,0,0,0.3);}
+.footer-col-title{font-size:11px;font-weight:800;color:#fff;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li{display:flex;align-items:center;gap:8px;}
+.footer-col ul li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.5;flex-shrink:0;}
+.footer-col ul li a{font-size:14px;color:rgba(255,255,255,0.40);text-decoration:none;transition:color .2s;}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-contact-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.footer-contact-item:last-child{border-bottom:none;}
+.footer-contact-icon{width:32px;height:32px;border-radius:9px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.footer-contact-icon i{font-size:13px;color:var(--gold);}
+.footer-contact-text a,.footer-contact-text span{font-size:13px;color:rgba(255,255,255,0.50);text-decoration:none;transition:color .2s;}
+.footer-contact-text a:hover{color:var(--gold);}
+.footer-bottom{padding:22px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,0.25);}
+.footer-bottom span{color:var(--gold);}
+.footer-badge{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.25);}
+.footer-badge i{color:#ef4444;}
+
+/* RESPONSIVE */
+@media(max-width:1200px){.hotels-grid-5{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:960px){.hotels-grid-5{grid-template-columns:repeat(3,1fr);}.footer-top{grid-template-columns:1fr 1fr;gap:36px;}}
+@media(max-width:640px){.hotels-grid-5{grid-template-columns:repeat(2,1fr);gap:10px;}.footer-top{grid-template-columns:1fr;}.hotels-section{padding:20px 16px 60px;}.filter-bar{padding:0 16px;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="site-header" id="siteHeader">
+  <div class="header-wrapper">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/>
+          <circle cx="12" cy="9" r="2.5" fill="white"/>
+        </svg>
+      </div>
+      <span class="logo-text"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="destinations.html" class="nav-link">Destinations</a>
+      <a href="hotels.html" class="nav-link active">Hôtels</a>
+      <a href="index.html#offres" class="nav-link">Offres</a>
+      <a href="about.html" class="nav-link">À propos</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <div class="lang-wrapper" id="langWrapper">
+        <button class="lang-btn" id="langBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langText">FR</span>
+          <svg class="chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <button class="lang-option active">🇫🇷 Français</button>
+          <button class="lang-option">🇬🇧 English</button>
+          <button class="lang-option">🇩🇿 العربية</button>
+        </div>
+      </div>
+      <button class="icon-btn fav-btn" aria-label="Favoris">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <a href="#" class="login-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Se connecter</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-link">Accueil</a>
+    <a href="destinations.html" class="mobile-link">Destinations</a>
+    <a href="hotels.html" class="mobile-link active">Hôtels</a>
+    <a href="index.html#offres" class="mobile-link">Offres</a>
+    <a href="about.html" class="mobile-link">À propos</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="page-header">
+  <div class="ph-bg"></div>
+  <div class="ph-overlay"></div>
+  <div class="ph-content">
+    <span class="ph-eyebrow">Séjours d'exception</span>
+    <h1 class="ph-title">Les Meilleurs <em>Hôtels</em><br>d'Algérie</h1>
+    <p class="ph-sub">Des adresses soigneusement sélectionnées pour un séjour inoubliable</p>
+  </div>
+  <div class="ph-wave">
+    <svg viewBox="0 0 1440 56" preserveAspectRatio="none" height="56">
+      <path d="M0,28 C240,56 480,0 720,28 C960,56 1200,0 1440,28 L1440,56 L0,56 Z" fill="var(--bg)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- FILTRES -->
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" data-filter="all">🏨 Tous</button>
+  <button class="filter-btn" data-filter="5">⭐⭐⭐⭐⭐ 5 étoiles</button>
+  <button class="filter-btn" data-filter="4">⭐⭐⭐⭐ 4 étoiles</button>
+  <button class="filter-btn" data-filter="3">⭐⭐⭐ 3 étoiles</button>
+</div>
+
+<!-- SECTION -->
+<section class="hotels-section">
+  <div class="hotels-header-row">
+    <p class="hotels-count"><strong id="hotelCount">34</strong> hôtels disponibles</p>
+  </div>
+
+  <div class="hotels-grid-5" id="hotelsGrid">
+
+    <!-- مساعد لإنشاء card -->
+    <!-- SVG pin مشترك -->
+
+    <!-- 1 Sheraton Annaba -->
+    <div class="hcard" data-stars="5" data-name="Sheraton Annaba Hotel" data-city="Annaba" data-img="images/Sheraton Annaba Hotel.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Sheraton Annaba Hotel.jpg" alt="Sheraton Annaba Hotel" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Annaba</div>
+        <div class="hcard-price-badge"><span>À partir de</span>11 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Sheraton Annaba Hotel</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Annaba</div>
+        <div class="hcard-cta">
+          <a href="tel:+213797421071" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Royal Tulip Skikda -->
+    <div class="hcard" data-stars="5" data-name="Hôtel Royal Tulip Skikda" data-city="Skikda" data-img="images/Hôtel Royal Tulip Skikda.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Royal Tulip Skikda.jpg" alt="Hôtel Royal Tulip Skikda" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Skikda</div>
+        <div class="hcard-price-badge"><span>À partir de</span>8 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Royal Tulip Skikda</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Skikda</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000002" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 El Aurassi -->
+    <div class="hcard" data-stars="5" data-name="Hôtel El Aurassi" data-city="Alger" data-img="images/Hôtel El Aurassi.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel El Aurassi.jpg" alt="Hôtel El Aurassi" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Alger</div>
+        <div class="hcard-price-badge"><span>À partir de</span>10 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel El Aurassi</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Alger</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000003" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Royal Oran -->
+    <div class="hcard" data-stars="5" data-name="Hôtel Royal Oran" data-city="Oran" data-img="images/Hôtel Royal Oran.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Royal Oran.jpg" alt="Hôtel Royal Oran" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Oran</div>
+        <div class="hcard-price-badge"><span>À partir de</span>8 500 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Royal Oran</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Oran</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000004" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Ben Aouda -->
+    <div class="hcard" data-stars="4" data-name="Hôtel Ben Aouda & Spa" data-city="Tipaza" data-img="images/Hôtel Ben Aouda & Spa.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Ben Aouda & Spa.jpg" alt="Hôtel Ben Aouda & Spa" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tipaza</div>
+        <div class="hcard-price-badge"><span>À partir de</span>8 500 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Ben Aouda & Spa</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Tipaza</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000005" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Chenoua -->
+    <div class="hcard" data-stars="3" data-name="Chenoua Hôtel" data-city="Tipaza" data-img="images/Chenoua Hôtel.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Chenoua Hôtel.jpg" alt="Chenoua Hôtel" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tipaza</div>
+        <div class="hcard-price-badge"><span>À partir de</span>8 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Chenoua Hôtel</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Tipaza</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000006" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 Mraguen Hotel -->
+    <div class="hcard" data-stars="4" data-name="Mraguen Hotel" data-city="Adrar" data-img="images/Mraguen Hotel.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Mraguen Hotel.jpg" alt="Mraguen Hotel" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Adrar</div>
+        <div class="hcard-price-badge"><span>À partir de</span>8 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Mraguen Hotel</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Adrar</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000007" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 Hôtel Messaoudi -->
+    <div class="hcard" data-stars="4" data-name="Hôtel Messaoudi" data-city="Batna" data-img="images/Hôtel Messaoudi.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Messaoudi.jpg" alt="Hôtel Messaoudi" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Batna</div>
+        <div class="hcard-price-badge"><span>À partir de</span>13 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Messaoudi</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Batna</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000008" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 AB Hôtel -->
+    <div class="hcard" data-stars="4" data-name="AB Hôtel" data-city="Bouira" data-img="images/AB Hôtel.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/AB Hôtel.jpg" alt="AB Hôtel" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Bouira</div>
+        <div class="hcard-price-badge"><span>À partir de</span>12 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">AB Hôtel</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Bouira</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000009" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 Hotel Touat Adrar -->
+    <div class="hcard" data-stars="4" data-name="Hotel Touat Adrar" data-city="Adrar" data-img="images/Hotel Touat Adrar.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hotel Touat Adrar.jpg" alt="Hotel Touat Adrar" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Adrar</div>
+        <div class="hcard-price-badge"><span>À partir de</span>8 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hotel Touat Adrar</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Adrar</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000010" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 Hôtel El Arz Tala Guilef -->
+    <div class="hcard" data-stars="4" data-name="Hôtel El Arz Tala Guilef" data-city="Bouira" data-img="images/Hôtel El Arz Tala Guilef.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel El Arz Tala Guilef.jpg" alt="Hôtel El Arz Tala Guilef" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Bouira</div>
+        <div class="hcard-price-badge"><span>À partir de</span>20 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel El Arz Tala Guilef</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Bouira</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000011" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 Hotel Ziban -->
+    <div class="hcard" data-stars="4" data-name="Hotel Ziban" data-city="Biskra" data-img="images/Hotel Ziban.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hotel Ziban.jpg" alt="Hotel Ziban" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Biskra</div>
+        <div class="hcard-price-badge"><span>À partir de</span>9 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hotel Ziban</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Biskra</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000012" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13 Hotel Mermoura -->
+    <div class="hcard" data-stars="3" data-name="Hotel Mermoura" data-city="Guelma" data-img="images/Hotel Mermoura.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hotel Mermoura.jpg" alt="Hotel Mermoura" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Guelma</div>
+        <div class="hcard-price-badge"><span>À partir de</span>7 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hotel Mermoura</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Guelma</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000013" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14 Hôtel Mellasse -->
+    <div class="hcard" data-stars="3" data-name="Hôtel Mellasse" data-city="Tissemsilt" data-img="images/Hôtel Mellasse.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Mellasse.jpg" alt="Hôtel Mellasse" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tissemsilt</div>
+        <div class="hcard-price-badge"><span>À partir de</span>7 500 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Mellasse</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Tissemsilt</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000014" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 Hôtel Eden Stop -->
+    <div class="hcard" data-stars="3" data-name="Hôtel Eden Stop" data-city="Aïn Témouchent" data-img="images/Hôtel Eden Stop.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Eden Stop.jpg" alt="Hôtel Eden Stop" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Aïn Témouchent</div>
+        <div class="hcard-price-badge"><span>À partir de</span>7 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Eden Stop</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Aïn Témouchent</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000015" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16 Park Mall Sétif -->
+    <div class="hcard" data-stars="4" data-name="Park Mall" data-city="Sétif" data-img="images/Park Mall.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Park Mall.jpg" alt="Park Mall" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Sétif</div>
+        <div class="hcard-price-badge"><span>À partir de</span>11 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Park Mall</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Sétif</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000016" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17 Hôtel Grand Bassin Tlemcen -->
+    <div class="hcard" data-stars="4" data-name="Hôtel Grand Bassin Tlemcen" data-city="Tlemcen" data-img="images/Hôtel Grand Bassin Tlemcen.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Grand Bassin Tlemcen.jpg" alt="Hôtel Grand Bassin Tlemcen" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tlemcen</div>
+        <div class="hcard-price-badge"><span>À partir de</span>6 500 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Grand Bassin Tlemcen</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Tlemcen</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000017" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18 Hôtel Aures -->
+    <div class="hcard" data-stars="4" data-name="Hôtel Aures" data-city="Khenchela" data-img="images/Hôtel Aures.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Aures.jpg" alt="Hôtel Aures" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Khenchela</div>
+        <div class="hcard-price-badge"><span>À partir de</span>5 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Aures</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Khenchela</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000018" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 19 HÔTEL BAYAZID -->
+    <div class="hcard" data-stars="4" data-name="HÔTEL BAYAZID" data-city="Sétif" data-img="images/HÔTEL BAYAZID.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/HÔTEL BAYAZID.jpg" alt="HÔTEL BAYAZID" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Sétif</div>
+        <div class="hcard-price-badge"><span>À partir de</span>10 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">HÔTEL BAYAZID</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Sétif</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000019" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20 Hôtel Ibiris -->
+    <div class="hcard" data-stars="4" data-name="Hôtel Ibiris" data-city="Oran" data-img="images/Hôtel Ibiris.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Ibiris.jpg" alt="Hôtel Ibiris" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Oran</div>
+        <div class="hcard-price-badge"><span>À partir de</span>7 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Ibiris</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Oran</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000020" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 21 HOTEL YOUCEF -->
+    <div class="hcard" data-stars="3" data-name="HOTEL YOUCEF" data-city="Khenchela" data-img="images/HOTEL YOUCEF.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/HOTEL YOUCEF.jpg" alt="HOTEL YOUCEF" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Khenchela</div>
+        <div class="hcard-price-badge"><span>À partir de</span>6 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">HOTEL YOUCEF</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Khenchela</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000021" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 22 Renaissance Tlemcen -->
+    <div class="hcard" data-stars="5" data-name="Renaissance" data-city="Tlemcen" data-img="images/Renaissance.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Renaissance.jpg" alt="Renaissance" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tlemcen</div>
+        <div class="hcard-price-badge"><span>À partir de</span>22 200 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Renaissance</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Tlemcen</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000022" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 23 Hotel de la Plage d'or -->
+    <div class="hcard" data-stars="4" data-name="Hotel de la Plage d'or" data-city="Jijel" data-img="images/Hotel de la Plage d'or.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hotel de la Plage d'or.jpg" alt="Hotel de la Plage d'or" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Jijel</div>
+        <div class="hcard-price-badge"><span>À partir de</span>4 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hotel de la Plage d'or</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Jijel</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000023" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 24 Hôtel Vescera sud -->
+    <div class="hcard" data-stars="4" data-name="Hôtel Vescera sud" data-city="Biskra" data-img="images/Hôtel Vescera sud.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Vescera sud.jpg" alt="Hôtel Vescera sud" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Biskra</div>
+        <div class="hcard-price-badge"><span>À partir de</span>11 200 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Vescera sud</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Biskra</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000024" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 25 Marriott Constantine -->
+    <div class="hcard" data-stars="5" data-name="Marriott" data-city="Constantine" data-img="images/Marriott.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Marriott.jpg" alt="Marriott" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Constantine</div>
+        <div class="hcard-price-badge"><span>À partir de</span>24 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Marriott</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Constantine</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000025" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 26 Hôtel Dar El Aaz -->
+    <div class="hcard" data-stars="4" data-name="Hôtel Dar El Aaz" data-city="Jijel" data-img="images/Hôtel Dar El Aaz.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Dar El Aaz.jpg" alt="Hôtel Dar El Aaz" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Jijel</div>
+        <div class="hcard-price-badge"><span>À partir de</span>9 500 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Dar El Aaz</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Jijel</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000026" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 27 Hotel El Khayem -->
+    <div class="hcard" data-stars="4" data-name="Hotel El Khayem" data-city="Constantine" data-img="images/Hotel El Khayem.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hotel El Khayem.jpg" alt="Hotel El Khayem" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Constantine</div>
+        <div class="hcard-price-badge"><span>À partir de</span>6 200 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hotel El Khayem</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Constantine</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000027" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 28 Sofitel Algiers -->
+    <div class="hcard" data-stars="5" data-name="Sofitel Algiers Hamma Garden" data-city="Alger" data-img="images/Sofitel Algiers Hamma Garden.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Sofitel Algiers Hamma Garden.jpg" alt="Sofitel Algiers Hamma Garden" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Alger</div>
+        <div class="hcard-price-badge"><span>À partir de</span>26 500 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Sofitel Algiers Hamma Garden</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Alger</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000028" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 29 La Gazelle d'Or -->
+    <div class="hcard" data-stars="4" data-name="La Gazelle d'Or" data-city="Oued Souf" data-img="images/La Gazelle d'Or.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/La Gazelle d'Or.jpg" alt="La Gazelle d'Or" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Oued Souf</div>
+        <div class="hcard-price-badge"><span>À partir de</span>12 500 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">La Gazelle d'Or</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Oued Souf</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000029" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30 Boumerdes Plaza -->
+    <div class="hcard" data-stars="4" data-name="Boumerdes Plaza Hotel & Spa" data-city="Boumerdes" data-img="images/Boumerdes Plaza Hotel & Spa.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Boumerdes Plaza Hotel & Spa.jpg" alt="Boumerdes Plaza Hotel & Spa" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Boumerdes</div>
+        <div class="hcard-price-badge"><span>À partir de</span>10 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Boumerdes Plaza Hotel & Spa</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Boumerdes</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000030" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 31 Hotel Amraoua -->
+    <div class="hcard" data-stars="3" data-name="Hotel Amraoua" data-city="Tizi Ouzou" data-img="images/Hotel Amraoua.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hotel Amraoua.jpg" alt="Hotel Amraoua" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tizi Ouzou</div>
+        <div class="hcard-price-badge"><span>À partir de</span>7 800 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hotel Amraoua</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Tizi Ouzou</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000031" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 32 Grand Hôtel du Souf -->
+    <div class="hcard" data-stars="3" data-name="Grand Hôtel du Souf" data-city="Oued Souf" data-img="images/Grand Hôtel du Souf.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Grand Hôtel du Souf.jpg" alt="Grand Hôtel du Souf" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Oued Souf</div>
+        <div class="hcard-price-badge"><span>À partir de</span>9 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Grand Hôtel du Souf</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Oued Souf</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000032" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 33 Hotel Lalla Khedidja -->
+    <div class="hcard" data-stars="3" data-name="Hotel Lalla Khedidja" data-city="Tizi Ouzou" data-img="images/Hotel Lalla Khedidja.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hotel Lalla Khedidja.jpg" alt="Hotel Lalla Khedidja" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Tizi Ouzou</div>
+        <div class="hcard-price-badge"><span>À partir de</span>8 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hotel Lalla Khedidja</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Tizi Ouzou</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000033" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 34 Hôtel Rym El Djamil -->
+    <div class="hcard" data-stars="3" data-name="Hôtel Rym El Djamil" data-city="Annaba" data-img="images/Hôtel Rym El Djamil.jpg">
+      <div class="hcard-img-wrap">
+        <img src="images/Hôtel Rym El Djamil.jpg" alt="Hôtel Rym El Djamil" class="hcard-img" loading="lazy"/>
+        <div class="hcard-ov"></div>
+        <div class="hcard-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>Annaba</div>
+        <div class="hcard-price-badge"><span>À partir de</span>5 000 DA/nuit</div>
+      </div>
+      <div class="hcard-info">
+        <div class="hcard-name">Hôtel Rym El Djamil</div>
+        <div class="hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> Annaba</div>
+        <div class="hcard-cta">
+          <a href="tel:+213000000034" class="hcard-contact">Contacter <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="hcard-fav" aria-label="Favori"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg></div>
+          <span class="footer-brand-txt"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+        </div>
+        <p class="footer-desc">Votre guide de confiance pour explorer la beauté, la culture et l'histoire de l'Algérie.</p>
+        <div class="footer-socials">
+          <a class="ft-soc ft-soc-fb" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a class="ft-soc ft-soc-ig" href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a class="ft-soc ft-soc-tw" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Navigation</div>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="hotels.html">Hôtels</a></li>
+          <li><a href="index.html#offres">Offres</a></li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Explorer</div>
+        <ul>
+          <li><a href="#">Sahara</a></li>
+          <li><a href="#">Alger</a></li>
+          <li><a href="#">Oran</a></li>
+          <li><a href="#">Kabylie</a></li>
+          <li><a href="#">Timgad</a></li>
+          <li><a href="#">Annaba</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="footer-contact-text"><a href="mailto:contact@dztour.com">contact@dztour.com</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="footer-contact-text"><a href="tel:+213211234567">+213 21 123 456</a></div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="footer-contact-text"><span>Alger, Algérie</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>DZ Tour</span>. Tous droits réservés.</p>
+      <div class="footer-badge"><i class="fa-solid fa-heart"></i><span>Fait avec passion pour <span style="color:var(--gold)">l'Algérie</span></span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* DARK MODE */
+(function(){const btn=document.getElementById('themeToggle');const moon=btn?.querySelector('.icon-moon');const sun=btn?.querySelector('.icon-sun');if(!btn)return;if(localStorage.getItem('dztour-theme')==='dark'){document.body.classList.add('dark');if(moon)moon.style.display='none';if(sun)sun.style.display='block';}btn.addEventListener('click',()=>{const d=document.body.classList.toggle('dark');localStorage.setItem('dztour-theme',d?'dark':'light');if(moon)moon.style.display=d?'none':'block';if(sun)sun.style.display=d?'block':'none';});})();
+
+/* NAVBAR SCROLL */
+const hdr=document.getElementById('siteHeader');
+window.addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>50),{passive:true});
+
+/* LANGUAGE */
+(function(){const w=document.getElementById('langWrapper');const btn=document.getElementById('langBtn');const lt=document.getElementById('langText');if(!btn)return;const map={'Français':'FR','English':'EN','العربية':'AR'};btn.addEventListener('click',e=>{e.stopPropagation();w.classList.toggle('open');});document.querySelectorAll('.lang-option').forEach(o=>{o.addEventListener('click',()=>{document.querySelectorAll('.lang-option').forEach(x=>x.classList.remove('active'));o.classList.add('active');const f=Object.keys(map).find(k=>o.textContent.includes(k));if(lt&&f)lt.textContent=map[f];w.classList.remove('open');});});document.addEventListener('click',()=>w?.classList.remove('open'));})();
+
+/* HAMBURGER */
+(function(){const btn=document.getElementById('hamburger');const menu=document.getElementById('mobileMenu');if(!btn||!menu)return;btn.addEventListener('click',()=>{menu.classList.toggle('open');const s=btn.querySelectorAll('span');const op=menu.classList.contains('open');s[0].style.transform=op?'translateY(7px) rotate(45deg)':'';s[1].style.opacity=op?'0':'1';s[2].style.transform=op?'translateY(-7px) rotate(-45deg)':'';});})();
+
+/* FILTER */
+const cards=[...document.querySelectorAll('.hcard')];
+const countEl=document.getElementById('hotelCount');
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    let visible=0;
+    cards.forEach(c=>{
+      const show=f==='all'||c.dataset.stars===f;
+      c.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    countEl.textContent=visible;
+  });
+});
+/* BOUMERDES HOTEL REDIRECT */
+document.getElementById('hotelsGrid').addEventListener('click', function(e) {
+  const card = e.target.closest('.hcard');
+  if (!card) return;
+  const city = card.dataset.city;
+  if (city === 'Boumerdes' || city === 'Boumerdès') {
+    window.location.href = 'Boumerdes.html?open=plaza&tab=hotels';
+    e.preventDefault();
+  }
+});
+</script>
+
+<script src="auth.js"></script>
+<script src="favorites.js"></script>
+</body>
+</html>

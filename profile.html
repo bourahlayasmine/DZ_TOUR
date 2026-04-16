@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mon Profil — DZ Tour</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --gold:#f59e0b;--gold-light:#fbbf24;--gold-dark:#d97706;
+  --bg:#f8f7f4;--surface:rgba(255,255,255,0.95);
+  --text:#0f172a;--text-2:#64748b;--sep:rgba(0,0,0,0.08);
+  --border:rgba(255,255,255,0.45);--pill:999px;
+  --ease:cubic-bezier(.4,0,.2,1);--t:all 0.28s var(--ease);
+  --font-h:'Cormorant Garamond',serif;--font-b:'DM Sans',system-ui,sans-serif;
+}
+body.dark{
+  --bg:#0a0c14;--surface:rgba(15,20,38,0.95);
+  --text:#f1f5f9;--text-2:#94a3b8;--sep:rgba(255,255,255,0.09);
+  --border:rgba(255,255,255,0.10);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);min-height:100vh;transition:background 0.4s,color 0.4s;}
+a{text-decoration:none;}
+
+/* NAVBAR — identique */
+.site-header{position:fixed;top:16px;left:0;width:100%;z-index:1000;display:flex;flex-direction:column;align-items:center;}
+.header-wrapper{width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(22px);border-radius:var(--pill);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 24px rgba(0,0,0,0.08);border:1px solid var(--border);transition:var(--t);}
+.logo{display:flex;align-items:center;gap:9px;}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#1e3a5f,#0f2447);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.logo-text{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.logo-text .dz{color:#1e3a8a;}
+body.dark .logo-text .dz{color:#60a5fa;}
+.logo-text .tour{color:var(--gold);font-style:italic;}
+.nav-menu{display:flex;align-items:center;gap:2px;}
+.nav-link{color:var(--text);font-size:14px;font-weight:500;padding:7px 13px;border-radius:var(--pill);transition:var(--t);}
+.nav-link:hover{color:var(--gold-dark);background:rgba(245,158,11,0.07);}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(245,158,11,0.3);background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.theme-toggle:hover{background:var(--gold);color:white;}
+.icon-btn{width:38px;height:38px;border:1.5px solid rgba(245,158,11,0.3);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);position:relative;}
+.fav-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#ef4444;}
+.login-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:var(--pill);background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;font-size:13.5px;font-weight:600;transition:var(--t);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:23px;height:2px;background:var(--text);border-radius:2px;}
+.mobile-menu{display:none;flex-direction:column;width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(20px);border-radius:20px;margin-top:8px;padding:10px;border:1px solid var(--border);}
+.mobile-menu.open{display:flex;}
+.mobile-link{color:var(--text);padding:11px 15px;border-radius:12px;font-size:15px;font-weight:500;transition:var(--t);}
+.mobile-link:hover{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+@media(max-width:900px){.nav-menu{display:none;}.hamburger{display:flex;}}
+
+/* PAGE */
+.profile-page{
+  margin-top:130px;
+  max-width:700px;
+  margin-left:auto;margin-right:auto;
+  padding:0 20px 80px;
+}
+
+/* COVER + AVATAR */
+.profile-cover{
+  height:160px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#1e3a5f 0%,#0f2447 50%,#1a1a2e 100%);
+  position:relative;
+  overflow:hidden;
+  margin-bottom:0;
+}
+.cover-pattern{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle at 20% 50%,rgba(245,158,11,0.15) 0%,transparent 50%),
+                   radial-gradient(circle at 80% 20%,rgba(245,158,11,0.10) 0%,transparent 40%);
+}
+.cover-text{
+  position:absolute;bottom:20px;left:24px;
+  font-family:var(--font-h);font-size:28px;font-weight:700;
+  color:rgba(255,255,255,0.12);letter-spacing:2px;
+}
+
+.profile-avatar-wrap{
+  display:flex;align-items:flex-end;gap:18px;
+  padding:0 24px;
+  margin-top:-40px;
+  margin-bottom:20px;
+}
+.profile-avatar{
+  width:84px;height:84px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:700;color:white;
+  border:4px solid var(--bg);
+  flex-shrink:0;
+  box-shadow:0 4px 16px rgba(245,158,11,0.35);
+  font-family:var(--font-b);
+  transition:border-color 0.4s;
+}
+.profile-name-row{
+  padding-bottom:6px;
+}
+.profile-name{
+  font-family:var(--font-h);font-size:26px;font-weight:700;color:var(--text);line-height:1.1;
+}
+.profile-email{font-size:13px;color:var(--text-2);margin-top:3px;}
+
+/* CARD */
+.p-card{
+  background:var(--surface);border-radius:18px;
+  border:1px solid var(--sep);
+  padding:24px;margin-bottom:16px;
+}
+.p-card-title{
+  font-size:13px;font-weight:700;color:var(--text-2);
+  text-transform:uppercase;letter-spacing:1.5px;
+  margin-bottom:18px;display:flex;align-items:center;gap:8px;
+}
+.p-card-title i{color:var(--gold);}
+
+/* STATS */
+.profile-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.ps-item{
+  background:var(--bg);border-radius:14px;padding:16px;
+  text-align:center;border:1px solid var(--sep);
+}
+.ps-num{
+  font-family:var(--font-h);font-size:28px;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.ps-label{font-size:12px;color:var(--text-2);margin-top:4px;}
+
+/* FORM */
+.p-field{margin-bottom:14px;}
+.p-label{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px;display:block;}
+.p-input{
+  width:100%;height:44px;border-radius:11px;
+  border:1.5px solid var(--sep);background:var(--bg);
+  color:var(--text);padding:0 14px;font-size:14px;
+  font-family:var(--font-b);outline:none;transition:border-color 0.2s;
+}
+.p-input:focus{border-color:var(--gold);}
+.p-input:disabled{opacity:0.6;cursor:not-allowed;}
+.p-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.p-save{
+  display:inline-flex;align-items:center;gap:8px;
+  height:44px;padding:0 24px;border-radius:var(--pill);
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:white;font-size:14px;font-weight:700;border:none;
+  cursor:pointer;font-family:var(--font-b);transition:var(--t);
+  margin-top:4px;
+}
+.p-save:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,158,11,0.38);}
+
+/* DANGER ZONE */
+.danger-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid var(--sep);
+}
+.danger-item:last-child{border-bottom:none;}
+.danger-label{font-size:14px;font-weight:600;color:var(--text);}
+.danger-desc{font-size:12px;color:var(--text-2);margin-top:2px;}
+.danger-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 16px;border-radius:var(--pill);border:1.5px solid;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:var(--font-b);transition:var(--t);background:transparent;
+}
+.btn-logout-d{border-color:#fca5a5;color:#ef4444;}
+.btn-logout-d:hover{background:#fee2e2;}
+
+/* NOT LOGGED */
+#notLoggedMsg{
+  text-align:center;padding:80px 20px;margin-top:108px;
+}
+#notLoggedMsg h2{font-family:var(--font-h);font-size:32px;margin-bottom:10px;}
+#notLoggedMsg p{color:var(--text-2);margin-bottom:20px;}
+#notLoggedMsg a{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 28px;border-radius:var(--pill);
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  color:white;font-size:14px;font-weight:700;transition:var(--t);
+}
+#notLoggedMsg a:hover{transform:translateY(-2px);}
+
+/* TOAST */
+#profileToast{
+  position:fixed;bottom:24px;left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:#059669;color:white;
+  padding:11px 22px;border-radius:40px;
+  font-size:13.5px;font-weight:500;
+  z-index:9999;opacity:0;transition:all 0.3s;
+  pointer-events:none;font-family:var(--font-b);
+}
+#profileToast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="site-header" id="siteHeader">
+  <div class="header-wrapper">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg>
+      </div>
+      <span class="logo-text"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="destinations.html" class="nav-link">Destinations</a>
+      <a href="index.html#hotels" class="nav-link">Hôtels</a>
+      <a href="index.html#offres" class="nav-link">Offres</a>
+      <a href="about.html" class="nav-link">À propos</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="icon-btn fav-btn" aria-label="Favoris">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <a href="#" class="login-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Se connecter</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-link">Accueil</a>
+    <a href="destinations.html" class="mobile-link">Destinations</a>
+    <a href="index.html#hotels" class="mobile-link">Hôtels</a>
+    <a href="index.html#offres" class="mobile-link">Offres</a>
+    <a href="about.html" class="mobile-link">À propos</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+  </div>
+</header>
+
+<!-- غير مسجل -->
+<div id="notLoggedMsg" style="display:none">
+  <h2>Accès refusé</h2>
+  <p>Veuillez vous connecter pour accéder à votre profil.</p>
+  <a href="index.html">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Se connecter
+  </a>
+</div>
+
+<!-- PROFILE PAGE -->
+<div class="profile-page" id="profilePage" style="display:none">
+
+ 
+
+  <!-- AVATAR + NOM -->
+  <div class="profile-avatar-wrap">
+    <div class="profile-avatar" id="profileAvatar">?</div>
+    <div class="profile-name-row">
+      <div class="profile-name" id="profileName">—</div>
+      <div class="profile-email" id="profileEmail">—</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="p-card">
+    <div class="p-card-title"><i class="fa-solid fa-chart-simple"></i> Statistiques</div>
+    <div class="profile-stats">
+      <div class="ps-item">
+        <div class="ps-num" id="statFavs">0</div>
+        <div class="ps-label">Favoris</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-num" id="statCities">0</div>
+        <div class="ps-label">Villes explorées</div>
+      </div>
+      <div class="ps-item">
+        <div class="ps-num">1</div>
+        <div class="ps-label">Compte actif</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODIFIER PROFIL -->
+  <div class="p-card">
+    <div class="p-card-title"><i class="fa-solid fa-pen"></i> Modifier mon profil</div>
+    <div class="p-field">
+      <label class="p-label">Nom complet</label>
+      <input class="p-input" id="editName" type="text" placeholder="Votre nom"/>
+    </div>
+    <div class="p-field">
+      <label class="p-label">Adresse e-mail</label>
+      <input class="p-input" id="editEmail" type="email" disabled/>
+    </div>
+    <div class="p-field">
+      <label class="p-label">Nouveau mot de passe <span style="color:var(--text-2);font-weight:400">(laisser vide = inchangé)</span></label>
+      <input class="p-input" id="editPass" type="password" placeholder="Nouveau mot de passe"/>
+    </div>
+    <button class="p-save" onclick="saveProfile()">
+      <i class="fa-solid fa-floppy-disk"></i> Enregistrer
+    </button>
+  </div>
+
+  <!-- DANGER ZONE -->
+  <div class="p-card">
+    <div class="p-card-title"><i class="fa-solid fa-shield"></i> Compte</div>
+    <div class="danger-item">
+      <div>
+        <div class="danger-label">Se déconnecter</div>
+        <div class="danger-desc">Déconnectez-vous de votre session actuelle</div>
+      </div>
+      <button class="danger-btn btn-logout-d" onclick="logoutProfile()">
+        <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+      </button>
+    </div>
+    <div class="danger-item">
+      <div>
+        <div class="danger-label">Mes favoris</div>
+        <div class="danger-desc">Accédez à toutes vos destinations sauvegardées</div>
+      </div>
+      <a href="favorites.html" class="danger-btn" style="border-color:rgba(245,158,11,0.4);color:var(--gold-dark);">
+        <i class="fa-solid fa-heart"></i> Voir
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<div id="profileToast"></div>
+
+<script>
+// Dark mode
+(function(){const btn=document.getElementById('themeToggle');const moon=btn?.querySelector('.icon-moon');const sun=btn?.querySelector('.icon-sun');if(!btn)return;if(localStorage.getItem('dztour-theme')==='dark'){document.body.classList.add('dark');if(moon)moon.style.display='none';if(sun)sun.style.display='block';}btn.addEventListener('click',()=>{const d=document.body.classList.toggle('dark');localStorage.setItem('dztour-theme',d?'dark':'light');if(moon)moon.style.display=d?'none':'block';if(sun)sun.style.display=d?'block':'none';});})();
+const hdr=document.getElementById('siteHeader');window.addEventListener('scroll',()=>hdr?.classList.toggle('scrolled',scrollY>50),{passive:true});
+(function(){const btn=document.getElementById('hamburger');const menu=document.getElementById('mobileMenu');if(!btn||!menu)return;btn.addEventListener('click',()=>menu.classList.toggle('open'));})();
+
+function getSession(){ try{ return JSON.parse(localStorage.getItem('dztour_session')||'null'); }catch{ return null; } }
+function saveSession(s){ localStorage.setItem('dztour_session', JSON.stringify(s)); }
+function getFavs(){ try{ return JSON.parse(localStorage.getItem('dztour_favs')||'[]'); }catch{ return []; } }
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('dztour_users')||'[]'); }catch{ return []; } }
+function saveUsers(u){ localStorage.setItem('dztour_users', JSON.stringify(u)); }
+
+function initProfile(){
+  const session = getSession();
+  if(!session){
+    document.getElementById('notLoggedMsg').style.display='block';
+    return;
+  }
+  document.getElementById('profilePage').style.display='block';
+
+  // Avatar initiales
+  const initials = session.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('profileAvatar').textContent = initials;
+  document.getElementById('profileName').textContent = session.name;
+  document.getElementById('profileEmail').textContent = session.email;
+  document.getElementById('editName').value = session.name;
+  document.getElementById('editEmail').value = session.email;
+
+  // Stats
+  const favs = getFavs();
+  document.getElementById('statFavs').textContent = favs.length;
+  const cities = new Set(favs.map(f=>f.city)).size;
+  document.getElementById('statCities').textContent = cities;
+}
+
+function saveProfile(){
+  const session = getSession();
+  if(!session) return;
+  const newName = document.getElementById('editName').value.trim();
+  const newPass = document.getElementById('editPass').value;
+  if(!newName){ showToast('Le nom ne peut pas être vide'); return; }
+
+  // Mettre à jour session
+  session.name = newName;
+  saveSession(session);
+
+  // Mettre à jour dans users list
+  let users = getUsers();
+  const idx = users.findIndex(u => u.email === session.email);
+  if(idx >= 0){
+    users[idx].name = newName;
+    if(newPass && newPass.length >= 6) users[idx].pass = newPass;
+    saveUsers(users);
+  }
+
+  // Refresh avatar et nom
+  const initials = newName.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('profileAvatar').textContent = initials;
+  document.getElementById('profileName').textContent = newName;
+  document.getElementById('editPass').value = '';
+  showToast('✅ Profil mis à jour !');
+}
+
+function logoutProfile(){
+  localStorage.removeItem('dztour_session');
+  window.location.href = 'index.html';
+}
+
+function showToast(msg){
+  const t = document.getElementById('profileToast');
+  t.textContent = msg; t.className = 'show';
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>{ t.className=''; }, 2800);
+}
+
+initProfile();
+</script>
+
+<script src="auth.js"></script>
+<script src="favorites.js"></script>
+</body>
+</html>

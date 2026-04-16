@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mes Favoris — DZ Tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{--gold:#f59e0b;--gold-light:#fbbf24;--gold-dark:#d97706;--bg:#f8f7f4;--surface:rgba(255,255,255,0.88);--surface-b:rgba(255,255,255,0.28);--text:#0f172a;--text-2:#64748b;--border:rgba(255,255,255,0.45);--sep:rgba(0,0,0,0.08);--dropdown-bg:#ffffff;--dropdown-b:rgba(0,0,0,0.05);--pill:999px;--ease:cubic-bezier(.4,0,.2,1);--t:all 0.28s var(--ease);--font-h:'Cormorant Garamond',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;}
+body.dark{--bg:#0a0c14;--surface:rgba(15,20,38,0.90);--surface-b:rgba(255,255,255,0.07);--text:#f1f5f9;--text-2:#94a3b8;--border:rgba(255,255,255,0.10);--sep:rgba(255,255,255,0.09);--dropdown-bg:#131929;--dropdown-b:rgba(255,255,255,0.06);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);overflow-x:hidden;transition:background 0.4s,color 0.4s;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;}
+
+.site-header{position:fixed;top:16px;left:0;width:100%;z-index:1000;display:flex;flex-direction:column;align-items:center;}
+.header-wrapper{width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(22px);border-radius:var(--pill);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 24px rgba(0,0,0,0.08);border:1px solid var(--border);transition:var(--t);}
+.logo{display:flex;align-items:center;gap:9px;}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#1e3a5f,#0f2447);border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.logo-text{font-family:var(--font-b);font-size:19px;font-weight:700;}
+.logo-text .dz{color:#1e3a8a;}
+body.dark .logo-text .dz{color:#60a5fa;}
+.logo-text .tour{color:var(--gold);font-style:italic;}
+.nav-menu{display:flex;align-items:center;gap:2px;}
+.nav-link{color:var(--text);font-size:14px;font-weight:500;padding:7px 13px;border-radius:var(--pill);transition:var(--t);}
+.nav-link:hover,.nav-link.active{color:var(--gold-dark);background:rgba(245,158,11,0.07);}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(245,158,11,0.3);background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);}
+.theme-toggle:hover{background:var(--gold);color:white;}
+.icon-btn{width:38px;height:38px;border:1.5px solid rgba(245,158,11,0.3);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--t);position:relative;}
+.fav-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#ef4444;}
+.login-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:var(--pill);background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;font-size:13.5px;font-weight:600;transition:var(--t);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:23px;height:2px;background:var(--text);border-radius:2px;}
+.mobile-menu{display:none;flex-direction:column;width:92%;max-width:1300px;background:var(--surface);backdrop-filter:blur(20px);border-radius:20px;margin-top:8px;padding:10px;border:1px solid var(--border);}
+.mobile-menu.open{display:flex;}
+.mobile-link{color:var(--text);padding:11px 15px;border-radius:12px;font-size:15px;font-weight:500;transition:var(--t);}
+.mobile-link:hover{background:rgba(245,158,11,0.09);color:var(--gold-dark);}
+@media(max-width:900px){.nav-menu{display:none;}.hamburger{display:flex;}}
+
+.fav-hero{margin-top:88px;padding:60px 32px 48px;background:linear-gradient(135deg,rgba(245,158,11,0.06) 0%,transparent 60%);border-bottom:1px solid var(--sep);text-align:center;}
+.fav-hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:10px;}
+.fav-hero-title{font-family:var(--font-h);font-size:clamp(32px,5vw,56px);color:var(--text);line-height:1.1;}
+.fav-hero-title em{font-style:italic;background:linear-gradient(120deg,var(--gold-light),var(--gold-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.fav-hero-sub{font-size:15px;color:var(--text-2);margin-top:8px;}
+
+.fav-stats{display:flex;justify-content:center;gap:32px;padding:24px 32px;border-bottom:1px solid var(--sep);flex-wrap:wrap;}
+.fav-stat{text-align:center;}
+.fav-stat-num{font-family:var(--font-h);font-size:32px;font-weight:700;color:var(--gold);}
+.fav-stat-label{font-size:12px;color:var(--text-2);margin-top:2px;}
+
+.fav-toolbar{max-width:1200px;margin:28px auto 0;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.fav-count-txt{font-size:14px;color:var(--text-2);}
+.fav-count-txt strong{color:var(--text);}
+.fav-clear-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--pill);border:1.5px solid #fca5a5;background:transparent;color:#ef4444;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-b);transition:var(--t);}
+.fav-clear-btn:hover{background:#fee2e2;}
+
+/* Section labels */
+.fav-section{padding:28px 24px 80px;max-width:1200px;margin:0 auto;}
+.fav-section-title{font-family:var(--font-h);font-size:26px;font-weight:700;color:var(--text);margin:28px 0 16px;display:flex;align-items:center;gap:10px;}
+.fav-section-title span{font-size:12px;font-weight:600;font-family:var(--font-b);background:rgba(245,158,11,0.12);color:var(--gold-dark);padding:3px 10px;border-radius:20px;}
+
+/* Grid destinations */
+.fav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:12px;}
+
+/* Grid hotels */
+.fav-hotel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+
+/* dcard */
+.dcard{border-radius:14px;overflow:hidden;position:relative;cursor:pointer;aspect-ratio:3/3.8;background:#1a1a2e;display:block;}
+.dcard img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease);display:block;}
+.dcard:hover img{transform:scale(1.07);}
+.dcard-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,10,25,0.80) 0%,rgba(5,10,25,0.10) 50%,transparent 100%);}
+.dcard-badge{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.20);border-radius:var(--pill);padding:3px 9px;color:white;font-size:10px;font-weight:600;}
+.dcard-info{position:absolute;bottom:0;left:0;right:0;padding:10px 12px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:6px;}
+.dcard-name{font-family:var(--font-h);font-size:15px;font-weight:700;color:white;line-height:1.2;}
+.dcard-btn{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--t);color:white;}
+.dcard:hover .dcard-btn{background:var(--gold);border-color:var(--gold);}
+
+/* hcard favori */
+.fav-hcard{
+  background:var(--dropdown-bg);border-radius:16px;overflow:hidden;
+  border:1px solid var(--sep);transition:transform 0.3s var(--ease),box-shadow 0.3s;
+  display:flex;flex-direction:column;
+}
+.fav-hcard:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.11);}
+.fav-hcard-img-wrap{position:relative;height:160px;overflow:hidden;flex-shrink:0;}
+.fav-hcard-img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease);display:block;}
+.fav-hcard:hover .fav-hcard-img{transform:scale(1.06);}
+.fav-hcard-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,0.55) 100%);}
+.fav-hcard-stars{position:absolute;top:10px;left:10px;display:flex;gap:2px;background:rgba(0,0,0,0.40);backdrop-filter:blur(8px);border-radius:var(--pill);padding:3px 8px;}
+.fav-hcard-stars i{font-size:9px;color:#f59e0b;}
+.fav-hcard-badge{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.22);border-radius:var(--pill);padding:3px 9px;color:white;font-size:10px;font-weight:600;}
+.fav-hcard-info{padding:12px 14px;display:flex;flex-direction:column;gap:4px;}
+.fav-hcard-name{font-family:var(--font-h);font-size:16px;font-weight:700;color:var(--text);}
+.fav-hcard-city{font-size:12px;color:var(--text-2);}
+.fav-hcard-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--sep);}
+.fav-hcard-remove{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#ef4444;background:transparent;border:1.5px solid #fca5a5;border-radius:var(--pill);padding:5px 12px;cursor:pointer;font-family:var(--font-b);transition:var(--t);}
+.fav-hcard-remove:hover{background:#fee2e2;}
+
+.fav-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px;text-align:center;gap:16px;}
+.fav-empty-state svg{opacity:0.2;}
+.fav-empty-state h3{font-family:var(--font-h);font-size:28px;color:var(--text);}
+.fav-empty-state p{font-size:15px;color:var(--text-2);max-width:340px;line-height:1.7;}
+.fav-empty-state a{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:12px 28px;border-radius:var(--pill);background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;font-size:14px;font-weight:700;transition:var(--t);}
+.fav-empty-state a:hover{transform:translateY(-2px);}
+
+.site-footer{background:#080c1a;padding:50px 32px 0;}
+.footer-inner{max-width:1160px;margin:0 auto;}
+.footer-bottom{padding:22px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:13px;color:rgba(255,255,255,0.25);}
+.footer-bottom span{color:var(--gold);}
+.footer-badge{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.25);}
+.footer-badge i{color:#ef4444;}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-wrapper">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#f59e0b"/><circle cx="12" cy="9" r="2.5" fill="white"/></svg></div>
+      <span class="logo-text"><span class="dz">DZ</span><em class="tour"> Tour</em></span>
+    </a>
+    <nav class="nav-menu">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="destinations.html" class="nav-link">Destinations</a>
+      <a href="hotels.html" class="nav-link">Hôtels</a>
+      <a href="index.html#offres" class="nav-link">Offres</a>
+      <a href="about.html" class="nav-link">À propos</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <button class="icon-btn fav-btn" aria-label="Favoris">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <a href="#" class="login-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Se connecter</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mobile-link">Accueil</a>
+    <a href="destinations.html" class="mobile-link">Destinations</a>
+    <a href="hotels.html" class="mobile-link">Hôtels</a>
+    <a href="index.html#offres" class="mobile-link">Offres</a>
+    <a href="about.html" class="mobile-link">À propos</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+  </div>
+</header>
+
+<div class="fav-hero">
+  <span class="fav-hero-eyebrow">Ma collection</span>
+  <h1 class="fav-hero-title">Mes <em>Favoris</em></h1>
+  <p class="fav-hero-sub">Destinations et hôtels que vous avez sauvegardés</p>
+</div>
+
+<div class="fav-stats">
+  <div class="fav-stat"><div class="fav-stat-num" id="statTotal">0</div><div class="fav-stat-label">Total favoris</div></div>
+  <div class="fav-stat"><div class="fav-stat-num" id="statDests">0</div><div class="fav-stat-label">Destinations</div></div>
+  <div class="fav-stat"><div class="fav-stat-num" id="statHotels">0</div><div class="fav-stat-label">Hôtels</div></div>
+  <div class="fav-stat"><div class="fav-stat-num" id="statCities">0</div><div class="fav-stat-label">Villes</div></div>
+</div>
+
+<div class="fav-toolbar">
+  <p class="fav-count-txt"><strong id="toolbarCount">0</strong> élément(s) sauvegardé(s)</p>
+  <button class="fav-clear-btn" id="clearAllBtn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+    Tout effacer
+  </button>
+</div>
+
+<section class="fav-section" id="favSection"></section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-bottom">
+      <p>© 2026 <span>DZ Tour</span>. Tous droits réservés.</p>
+      <div class="footer-badge"><i class="fa-solid fa-heart"></i><span>Fait avec passion pour <span style="color:var(--gold)">l'Algérie</span></span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){const btn=document.getElementById('themeToggle');const moon=btn?.querySelector('.icon-moon');const sun=btn?.querySelector('.icon-sun');if(!btn)return;if(localStorage.getItem('dztour-theme')==='dark'){document.body.classList.add('dark');if(moon)moon.style.display='none';if(sun)sun.style.display='block';}btn.addEventListener('click',()=>{const d=document.body.classList.toggle('dark');localStorage.setItem('dztour-theme',d?'dark':'light');if(moon)moon.style.display=d?'none':'block';if(sun)sun.style.display=d?'block':'none';});})();
+const hdr=document.getElementById('siteHeader');window.addEventListener('scroll',()=>hdr?.classList.toggle('scrolled',scrollY>50),{passive:true});
+(function(){const btn=document.getElementById('hamburger');const menu=document.getElementById('mobileMenu');if(!btn||!menu)return;btn.addEventListener('click',()=>menu.classList.toggle('open'));})();
+
+function getFavs(){try{return JSON.parse(localStorage.getItem('dztour_favs')||'[]');}catch{return[];}}
+function saveFavs(f){localStorage.setItem('dztour_favs',JSON.stringify(f));}
+
+function removeFav(name){
+  saveFavs(getFavs().filter(x=>x.name!==name));
+  renderPage();
+}
+
+function renderPage(){
+  const favs = getFavs();
+  const dests  = favs.filter(f => !f.type || f.type==='destination');
+  const hotels = favs.filter(f => f.type==='hotel');
+  const cities = new Set(favs.map(f=>f.city)).size;
+
+  document.getElementById('statTotal').textContent   = favs.length;
+  document.getElementById('statDests').textContent   = dests.length;
+  document.getElementById('statHotels').textContent  = hotels.length;
+  document.getElementById('statCities').textContent  = cities;
+  document.getElementById('toolbarCount').textContent= favs.length;
+
+  const section = document.getElementById('favSection');
+  section.innerHTML = '';
+
+  if(!favs.length){
+    section.innerHTML=`
+      <div class="fav-empty-state">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <h3>Aucun favori encore</h3>
+        <p>Parcourez nos destinations et hôtels et cliquez sur ❤️ pour sauvegarder.</p>
+        <a href="destinations.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>Explorer les destinations</a>
+      </div>`;
+    return;
+  }
+
+  // ── Destinations ──
+  if(dests.length){
+    const h = document.createElement('div');
+    h.className='fav-section-title';
+    h.innerHTML=`🗺️ Destinations <span>${dests.length}</span>`;
+    section.appendChild(h);
+
+    const grid = document.createElement('div');
+    grid.className='fav-grid';
+    dests.forEach(f=>{
+      const card=document.createElement('div');
+      card.className='dcard';
+      card.innerHTML=`
+        <img src="${f.img||'images/placeholder.jpg'}" alt="${f.name}" loading="lazy" onerror="this.src='images/placeholder.jpg'"/>
+        <div class="dcard-ov"></div>
+        <div class="dcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>${f.city}</div>
+        <div class="dcard-info">
+          <div class="dcard-name">${f.name}</div>
+          <button class="dcard-btn" onclick="removeFav('${f.name.replace(/'/g,"\\'")}')" title="Retirer">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>`;
+      grid.appendChild(card);
+    });
+    section.appendChild(grid);
+  }
+
+  // ── Hôtels ──
+  if(hotels.length){
+    const h = document.createElement('div');
+    h.className='fav-section-title';
+    h.innerHTML=`🏨 Hôtels <span>${hotels.length}</span>`;
+    section.appendChild(h);
+
+    const grid = document.createElement('div');
+    grid.className='fav-hotel-grid';
+    hotels.forEach(f=>{
+      const card=document.createElement('div');
+      card.className='fav-hcard';
+      card.innerHTML=`
+        <div class="fav-hcard-img-wrap">
+          <img class="fav-hcard-img" src="${f.img||'images/placeholder.jpg'}" alt="${f.name}" loading="lazy" onerror="this.src='images/placeholder.jpg'"/>
+          <div class="fav-hcard-ov"></div>
+          <div class="fav-hcard-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>${f.city}</div>
+        </div>
+        <div class="fav-hcard-info">
+          <div class="fav-hcard-name">${f.name}</div>
+          <div class="fav-hcard-city"><i class="fa-solid fa-location-dot" style="color:var(--gold);font-size:10px;"></i> ${f.city}</div>
+        </div>
+        <div class="fav-hcard-footer">
+          <a href="hotels.html" style="font-size:12px;font-weight:600;color:var(--gold-dark);">Voir l'hôtel →</a>
+          <button class="fav-hcard-remove" onclick="removeFav('${f.name.replace(/'/g,"\\'")}')" title="Retirer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Retirer
+          </button>
+        </div>`;
+      grid.appendChild(card);
+    });
+    section.appendChild(grid);
+  }
+}
+
+document.getElementById('clearAllBtn').addEventListener('click',()=>{
+  if(confirm('Supprimer tous les favoris ?')){ saveFavs([]); renderPage(); }
+});
+
+renderPage();
+</script>
+<script src="auth.js"></script>
+<script src="favorites.js"></script>
+</body>
+</html>
